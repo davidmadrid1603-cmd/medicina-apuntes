@@ -132,6 +132,11 @@
    "text": "Las larvas pasan por **corazón y SNC** pero no pueden enquistarse ahí: su paso y los eosinófilos causan **miocarditis** y **encefalitis**."
   },
   {
+   "type": "wave",
+   "color": "P",
+   "opacity": 0.12
+  },
+  {
    "type": "section",
    "num": "3",
    "title": "Clínica",
@@ -154,46 +159,12 @@
    ]
   },
   {
-   "type": "cards",
-   "cols": 2,
-   "items": [
-    {
-     "icon": "FaThermometer",
-     "title": "Fiebre",
-     "lines": [
-      "Puede ser alta"
-     ],
-     "color": "P"
-    },
-    {
-     "icon": "GiMuscleUp",
-     "title": "Mialgias",
-     "lines": [
-      "Maseteros, extraoculares, diafragma"
-     ],
-     "color": "S"
-    },
-    {
-     "icon": "FaEye",
-     "title": "Edema periorbitario",
-     "lines": [
-      "Por vasculitis y fuga capilar"
-     ],
-     "color": "S"
-    },
-    {
-     "icon": "FaVial",
-     "title": "Eosinofilia",
-     "lines": [
-      "**> 20 %**, pico en semanas 2–4"
-     ],
-     "color": "P"
-    }
-   ]
-  },
-  {
-   "type": "note",
-   "text": "La tétrada: fiebre + mialgias + edema periorbitario + eosinofilia"
+   "type": "image",
+   "image": {
+    "src": "Triquinosis_ilustraciones/tetrada.svg",
+    "shape": "full",
+    "alt": "La tétrada de la triquinosis: fiebre, mialgias, edema periorbitario y eosinofilia"
+   }
   },
   {
    "type": "cards",
@@ -226,6 +197,11 @@
    ]
   },
   {
+   "type": "wave",
+   "color": "P",
+   "opacity": 0.12
+  },
+  {
    "type": "section",
    "num": "4",
    "title": "Diagnóstico",
@@ -238,6 +214,15 @@
    "icon": "FaMagnifyingGlass",
    "text": "No hay un signo patognomónico. La mejor pista es el **brote**: varias personas enfermas que comieron **la misma carne**.",
    "color": "P2"
+  },
+  {
+   "type": "image",
+   "image": {
+    "src": "Triquinosis_ilustraciones/ventana.svg",
+    "shape": "full",
+    "alt": "Ventana diagnóstica por semanas: fases del parásito, eosinofilia, anticuerpos, biopsia y momento óptimo del tratamiento"
+   },
+   "caption": "**Ventana diagnóstica**: qué esperar y qué pedir según la semana"
   },
   {
    "type": "milestones",
@@ -342,26 +327,43 @@
    ]
   },
   {
+   "type": "wave",
+   "color": "P",
+   "opacity": 0.12
+  },
+  {
    "type": "section",
    "num": "5",
    "title": "Tratamiento de elección",
    "subtitle": "Antihelmíntico lo antes posible"
   },
   {
-   "type": "cards",
-   "cols": 3,
+   "type": "stats",
    "items": [
     {
+     "value": "400 mg",
+     "label": "albendazol VO por toma",
      "icon": "GiPill",
-     "title": "Albendazol",
-     "lines": [
-      "**400 mg VO c/12 h**",
-      "**8–14 días**",
-      "Con comida grasa"
-     ],
-     "tag": "Elección",
      "color": "P"
     },
+    {
+     "value": "c/12 h",
+     "label": "dos tomas al día, con comida grasa",
+     "icon": "FaClock",
+     "color": "S"
+    },
+    {
+     "value": "8–14 d",
+     "label": "duración del tratamiento",
+     "icon": "FaCalendarDays",
+     "color": "P2"
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "cols": 2,
+   "items": [
     {
      "icon": "FaPills",
      "title": "Mebendazol",

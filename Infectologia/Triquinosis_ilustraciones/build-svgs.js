@@ -128,3 +128,34 @@ const lead=(x1,y1,x2,y2)=>`<path d="M${x1},${y1} L${x2},${y2}" stroke="${C.ink}"
  s+=L2(675,700,780,700,795,688,'Músculos de miembros',['mialgias y debilidad'],'start',C.p);
  s+='</svg>';fs.writeFileSync(OUT+'/cuerpo.svg',s);}
 console.log('ok');
+// 6) Tétrada en rueda
+{const Wd=1100,Hd=640;let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Wd} ${Hd}" width="${Wd}" height="${Hd}">${defs}<rect width="${Wd}" height="${Hd}" rx="28" fill="#FFFDFC"/>`;
+ const cx=550,cy=320;
+ const items=[[380,130,C.em,'FaThermometer','Fiebre',['puede ser alta'],'end',265],[720,130,C.p,'GiMuscleUp','Mialgias',['maseteros,','extraoculares,','diafragma'],'start',835],[380,510,C.s,'FaEye','Edema',['periorbitario,','por vasculitis'],'end',265],[720,510,C.a,'FaVial','Eosinofilia',['> 20 %, pico en','semanas 2–4'],'start',835]];
+ for(const [x,y,c] of items) s+=`<path d="M${cx},${cy} L${x},${y}" stroke="${c}" stroke-width="10" stroke-linecap="round" opacity=".35"/>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="150" fill="#FBEDEE" stroke="${C.s}" stroke-width="4" stroke-dasharray="12 10"/>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="118" fill="${C.p2}"/>`+T(cx,cy-18,'LA',{a:'middle',w:800,s:30,f:'#F4C7CF'})+T(cx,cy+26,'TÉTRADA',{a:'middle',w:900,s:40,f:'#FFFFFF'})+T(cx,cy+60,'sem 2–6',{a:'middle',w:600,s:22,f:'#F4C7CF'});
+ for(const [x,y,c,icn,t,sub,anc,tx] of items){const dark=c===C.a;s+=`<circle cx="${x}" cy="${y}" r="92" fill="#fff"/><circle cx="${x}" cy="${y}" r="80" fill="${c}"/>`+ic(icn,x-40,y-40,80,dark?C.p2:'#FFFFFF');
+  s+=T(tx,y-14,t.toUpperCase(),{a:anc,w:900,s:30,f:dark?'#9A6516':c})+lines(tx,y+18,sub,{a:anc,s:22,f:C.ink,lh:28});}
+ s+='</svg>';fs.writeFileSync(OUT+'/tetrada.svg',s);}
+// 7) Ventana diagnóstica (semanas 0–8)
+{const Wd=1100,Hd=700;let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Wd} ${Hd}" width="${Wd}" height="${Hd}">${defs}
+<linearGradient id="geo" x1="0" x2="1"><stop offset="0" stop-color="${C.a}" stop-opacity=".35"/><stop offset=".18" stop-color="${C.a}"/><stop offset=".45" stop-color="${C.a}"/><stop offset="1" stop-color="${C.a}" stop-opacity=".45"/></linearGradient>
+<linearGradient id="gab" x1="0" x2="1"><stop offset="0" stop-color="${C.s}" stop-opacity=".25"/><stop offset=".35" stop-color="${C.s}"/><stop offset="1" stop-color="${C.s}"/></linearGradient>
+<rect width="${Wd}" height="${Hd}" rx="28" fill="#FFFDFC"/>`;
+ const X0=330,X1=1060,wk=(X1-X0)/8,X=w=>X0+w*wk;
+ // rejilla
+ for(let w=0;w<=8;w++){s+=`<path d="M${X(w)},70 L${X(w)},610" stroke="#EAD7DA" stroke-width="2"/>`+T(X(w),645,'Sem '+w,{a:'middle',s:20,w:700,f:C.soft});}
+ const rows=[['GRUPO','EL PARÁSITO'],['Fase intestinal',0,1,C.p,'adultos'],['Migración',1,4,C.s,'larvas en sangre'],['Enquistada',3,8,C.p2,'célula nodriza →'],['GRUPO','LO QUE MIDO'],['Eosinofilia',0.7,8,'url(#geo)','pico sem 2–4',C.p2],['Anticuerpos ELISA',2,8,'url(#gab)','aparecen sem 2–5 →'],['Biopsia positiva',2.5,8,C.p2,'larvas visibles →'],['GRUPO','EL TRATAMIENTO'],['Antihelmíntico',0,3.5,C.em,'más eficaz']];
+ let y=70;for(const r of rows){
+  if(r[0]==='GRUPO'){s+=T(20,y+34,r[1],{w:900,s:20,f:C.s});y+=46;continue;}
+  const [lab,a,b,col,txt,tc]=r;s+=T(20,y+34,lab,{w:700,s:24,f:C.ink});
+  if(lab==='Anticuerpos ELISA'){s+=`<rect x="${X(2)}" y="${y+8}" width="${X(8)-X(2)}" height="38" rx="19" fill="${C.s}" opacity=".3"/><rect x="${X(5)-19}" y="${y+8}" width="${X(8)-X(5)+19}" height="38" rx="19" fill="${C.s}"/>`+T(X(2)+18,y+34,'sem 2–5',{s:20,w:700,f:C.p2})+T(X(5)+8,y+34,'positivos por meses →',{s:20,w:700,f:'#FFFFFF'});y+=54;continue;}
+  s+=`<rect x="${X(a)}" y="${y+8}" width="${X(b)-X(a)}" height="38" rx="19" fill="${col}"/>`;
+  if(X(b)-X(a)<txt.length*12+36) s+=T(X(b)+12,y+34,txt,{s:20,w:700,f:C.ink}); else s+=T(X(a)+18,y+34,txt,{s:20,w:700,f:tc||'#FFFFFF'});y+=54;}
+ // pico de eosinofilia
+ s+=`<rect x="${X(2)}" y="64" width="${X(4)-X(2)}" height="546" fill="${C.a}" opacity=".08"/>`;
+ // nota de repetir ELISA
+ s+=T(X(5),672,'Si la ELISA sale negativa antes de la semana 3–5, repetir',{a:'middle',s:20,w:600,f:C.em}).replace('y="672"','y="685"');
+ s+='</svg>';fs.writeFileSync(OUT+'/ventana.svg',s);}
+console.log('ok2');
