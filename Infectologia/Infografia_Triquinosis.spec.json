@@ -218,11 +218,11 @@
   {
    "type": "image",
    "image": {
-    "src": "Triquinosis_ilustraciones/ventana.svg",
+    "src": "Triquinosis_ilustraciones/embudo.svg",
     "shape": "full",
-    "alt": "Ventana diagnóstica por semanas: fases del parásito, eosinofilia, anticuerpos, biopsia y momento óptimo del tratamiento"
+    "alt": "Embudo diagnóstico: sospecha, clínica, laboratorio, ELISA-ES, Western blot y biopsia; caso probable y caso confirmado"
    },
-   "caption": "**Ventana diagnóstica**: qué esperar y qué pedir según la semana"
+   "caption": "**Embudo diagnóstico**: de la sospecha a la confirmación"
   },
   {
    "type": "milestones",

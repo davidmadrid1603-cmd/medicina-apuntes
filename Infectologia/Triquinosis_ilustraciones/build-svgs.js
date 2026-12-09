@@ -159,3 +159,18 @@ console.log('ok');
  s+=T(X(5),672,'Si la ELISA sale negativa antes de la semana 3–5, repetir',{a:'middle',s:20,w:600,f:C.em}).replace('y="672"','y="685"');
  s+='</svg>';fs.writeFileSync(OUT+'/ventana.svg',s);}
 console.log('ok2');
+// 8) Embudo diagnóstico
+{const Wd=1100,Hd=790;let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Wd} ${Hd}" width="${Wd}" height="${Hd}">${defs}<rect width="${Wd}" height="${Hd}" rx="28" fill="#FFFDFC"/>`;
+ const cx=450,top=40,H=104,G=10,W0=860,W1=290,N=6;
+ const lv=[['SOSPECHA','brote: varias personas, la misma carne','#F2D3D8',C.p2,'GiSausage'],['CLÍNICA','tétrada: fiebre, mialgias, edema, eosinofilia','#E7AEB8',C.p2,'FaThermometer'],['LABORATORIO','eosinofilia > 20 % · CPK y LDH altas','#C96E80','#FFFFFF','FaVial'],['ELISA-ES · DE ELECCIÓN','si es negativa: repetir después','#AD4760','#FFFFFF','FaMicroscope'],['WESTERN BLOT','confirma la ELISA','#7A1F2E','#FFFFFF','FaCheck'],['BIOPSIA','definitiva','#4A1220','#FFFFFF','GiMuscleUp']];
+ const w=k=>W0-(W0-W1)*k/N;
+ lv.forEach(([t,sub,fill,tc,icn],i)=>{const y=top+i*(H+G),a=w(i)/2,b=w(i+1)/2;
+  s+=`<path d="M${cx-a},${y} L${cx+a},${y} L${cx+b},${y+H} L${cx-b},${y+H} Z" fill="${fill}"/>`;
+  s+=T(cx,y+46,t,{a:'middle',w:900,s:26,f:tc})+T(cx,y+78,sub,{a:'middle',w:500,s:21,f:tc});});
+ // llaves de clasificación (ECDC)
+ const br=(y1,y2,x,lab,sub,col)=>`<path d="M${x},${y1} L${x+16},${y1} L${x+16},${y2} L${x},${y2}" fill="none" stroke="${col}" stroke-width="4"/>`+lines(x+32,(y1+y2)/2-30,lab,{w:900,s:26,f:col,lh:30})+lines(x+32,(y1+y2)/2+40,sub,{s:20,f:C.soft,lh:25});
+ s+=br(top,top+3*(H+G)-G,900,['Caso','probable'],['clínica +','vínculo con','el brote'],C.s);
+ s+=br(top+3*(H+G),top+6*(H+G)-G,900,['Caso','confirmado'],['serología o','biopsia +','clínica'],C.p2);
+ s+=T(cx,Hd-24,'Cada nivel es más específico: de lo que sospecho a lo que confirmo',{a:'middle',s:20,w:600,f:C.soft});
+ s+='</svg>';fs.writeFileSync(OUT+'/embudo.svg',s);}
+console.log('ok3');
