@@ -1,0 +1,654 @@
+{
+ "title": "Fasciolasis hepática",
+ "theme": "infecto-gram",
+ "colors": {
+  "p": "7A3B16",
+  "p2": "4A230C",
+  "s": "3F7D3A",
+  "a": "E8A33D",
+  "ink": "2A1A10",
+  "bg": "FBF5EE",
+  "em": "C62828"
+ },
+ "style": "pop",
+ "background": "motif",
+ "blocks": [
+  {
+   "type": "header",
+   "style": "diagonal",
+   "kicker": "Trematodiasis de transmisión alimentaria",
+   "pill": "Fasciolasis",
+   "title": "Fasciola hepatica",
+   "subtitle": "Ciclo de vida · Patogenia · Clínica · Diagnóstico · Tratamiento · Avances",
+   "image": {
+    "src": "Fasciolasis_ilustraciones/cabecera.svg",
+    "shape": "circle",
+    "alt": "Adulto de Fasciola hepatica sobre tejido hepático"
+   }
+  },
+  {
+   "type": "intro",
+   "icon": "GiSprout",
+   "color": "P",
+   "text": "Zoonosis **hepatobiliar**: se adquiere al comer **berros, alfalfa** o agua con larvas enquistadas. **Latinoamérica** concentra la mayor carga del mundo."
+  },
+  {
+   "type": "stats",
+   "items": [
+    {
+     "value": "2,4–17 M",
+     "label": "personas infectadas en el mundo",
+     "icon": "FaUsers",
+     "color": "P"
+    },
+    {
+     "value": "180 M",
+     "label": "personas en riesgo",
+     "icon": "FaEarthAmericas",
+     "color": "S"
+    },
+    {
+     "value": "> 60 %",
+     "label": "prevalencia en escolares del Altiplano boliviano",
+     "icon": "FaChild",
+     "color": "P2"
+    }
+   ]
+  },
+  {
+   "type": "section",
+   "num": "1",
+   "title": "Ciclo de vida",
+   "subtitle": "Indirecto: necesita un caracol de agua dulce"
+  },
+  {
+   "type": "image",
+   "image": {
+    "src": "Fasciolasis_ilustraciones/ciclo.svg",
+    "shape": "full",
+    "alt": "Ciclo de vida circular de Fasciola hepatica"
+   }
+  },
+  {
+   "type": "chevrons",
+   "items": [
+    {
+     "value": "Horas",
+     "label": "cruza la pared intestinal"
+    },
+    {
+     "value": "Sem 1–8",
+     "label": "excava el hígado"
+    },
+    {
+     "value": "Mes 3–4",
+     "label": "adulto pone huevos"
+    },
+    {
+     "value": "9–13 años",
+     "label": "vive en la vía biliar",
+     "color": "P2"
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "icon": "FaTriangleExclamation",
+   "title": "La trampa del ciclo",
+   "text": "Durante los primeros **3–4 meses no hay huevos** en las heces. Un coproparasitológico negativo **no descarta** la fase aguda."
+  },
+  {
+   "type": "section",
+   "num": "2",
+   "title": "Patogenia",
+   "subtitle": "Mismo parásito, dos lugares",
+   "color": "S",
+   "band": "tint"
+  },
+  {
+   "type": "cards",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "GiChemicalDrop",
+     "title": "Catepsinas L y B",
+     "lines": [
+      "Proteasas que **perforan** intestino, peritoneo y cápsula de Glisson"
+     ],
+     "tag": "Invasión",
+     "color": "P"
+    },
+    {
+     "icon": "FaShieldVirus",
+     "title": "Respuesta Th2",
+     "lines": [
+      "IL-5 → **eosinofilia**",
+      "IgE alta, urticaria"
+     ],
+     "tag": "Inflamación",
+     "color": "S"
+    },
+    {
+     "icon": "GiLiver",
+     "title": "Adulto en el conducto",
+     "lines": [
+      "Trauma, **prolina** y obstrucción",
+      "Come sangre"
+     ],
+     "tag": "Colangiopatía",
+     "color": "P2"
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "image": {
+    "src": "Fasciolasis_ilustraciones/patogenia.svg",
+    "shape": "full",
+    "alt": "Fase aguda con túneles en el parénquima y fase crónica con conducto biliar obstruido"
+   }
+  },
+  {
+   "type": "callout",
+   "icon": "FaDna",
+   "title": "Sobrevive años porque engaña al sistema inmune",
+   "text": "Sus moléculas desvían la respuesta hacia **Th2 y regulatoria** (macrófagos M2): más fibrosis que eliminación. A diferencia de *Clonorchis*, **no** se asocia de forma consistente con colangiocarcinoma."
+  },
+  {
+   "type": "wave",
+   "color": "P",
+   "opacity": 0.12
+  },
+  {
+   "type": "section",
+   "num": "3",
+   "title": "Clínica",
+   "subtitle": "Primero fiebre y dolor, después cólico e ictericia"
+  },
+  {
+   "type": "hero",
+   "value": "20–60 %",
+   "kicker": "Eosinófilos en fase aguda",
+   "text": "la pista que más hace sospechar: hasta **80 %** en niños",
+   "icon": "FaVial",
+   "color": "P"
+  },
+  {
+   "type": "rueda",
+   "center": {
+    "kicker": "Fase",
+    "title": "Aguda",
+    "text": "2–4 meses"
+   },
+   "items": [
+    {
+     "title": "Fiebre",
+     "text": [
+      "prolongada,",
+      "vespertina"
+     ],
+     "icon": "FaTemperatureHigh",
+     "color": "EM"
+    },
+    {
+     "title": "Dolor HD",
+     "text": [
+      "el juvenil irrita",
+      "la cápsula"
+     ],
+     "icon": "FaHandDots",
+     "color": "P"
+    },
+    {
+     "title": "Hepatomegalia",
+     "text": [
+      "dolorosa,",
+      "puñopercusión +"
+     ],
+     "icon": "GiLiver",
+     "color": "P2"
+    },
+    {
+     "title": "Eosinofilia",
+     "text": [
+      "1.000–5.000/µL",
+      "respuesta Th2"
+     ],
+     "icon": "FaVial",
+     "color": "A"
+    },
+    {
+     "title": "Urticaria",
+     "text": [
+      "IgE y",
+      "mastocitos"
+     ],
+     "icon": "GiSprout",
+     "color": "S"
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "left": "Aguda",
+   "right": "Crónica",
+   "rows": [
+    {
+     "label": "Dónde está",
+     "left": "Parénquima hepático",
+     "right": "Conductos biliares"
+    },
+    {
+     "label": "Síntoma guía",
+     "left": "Fiebre + dolor HD",
+     "right": "**Ictericia intermitente** y cólico"
+    },
+    {
+     "label": "Eosinofilia",
+     "left": "**Marcada** (20–60 %)",
+     "right": "Leve o ausente"
+    },
+    {
+     "label": "Laboratorio",
+     "left": "Transaminasas < 3× LSN",
+     "right": "**FA y GGT 2–5× LSN**"
+    },
+    {
+     "label": "Huevos en heces",
+     "left": "**Ausentes**",
+     "right": "Presentes, intermitentes"
+    },
+    {
+     "label": "Complicaciones",
+     "left": "Hematoma subcapsular",
+     "right": "Colangitis, pancreatitis, anemia"
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "cols": 2,
+   "items": [
+    {
+     "icon": "FaChild",
+     "title": "Niños en zonas hiperendémicas",
+     "lines": [
+      "Infección crónica: **anemia**",
+      "y retraso del crecimiento"
+     ],
+     "color": "S"
+    },
+    {
+     "icon": "FaPersonWalking",
+     "title": "Formas ectópicas",
+     "lines": [
+      "**Nódulos subcutáneos migratorios**,",
+      "pulmón, ojo, cerebro (raro)"
+     ],
+     "color": "P"
+    }
+   ]
+  },
+  {
+   "type": "wave",
+   "color": "P",
+   "opacity": 0.12
+  },
+  {
+   "type": "section",
+   "num": "4",
+   "title": "Diagnóstico",
+   "subtitle": "La prueba correcta depende de la fase",
+   "color": "S",
+   "band": "tint"
+  },
+  {
+   "type": "embudo",
+   "items": [
+    {
+     "label": "Sospecha",
+     "text": "berros crudos + fiebre + dolor HD + eosinofilia"
+    },
+    {
+     "label": "Imagen",
+     "text": "TC: túneles · eco: parásito sin sombra"
+    },
+    {
+     "label": "Fas2-ELISA",
+     "text": "anticuerpos desde la semana 2–4"
+    },
+    {
+     "label": "Coproantígeno",
+     "text": "MM3-COPRO: infección activa"
+    },
+    {
+     "label": "Heces × 3",
+     "text": "Lumbreras + Kato-Katz"
+    },
+    {
+     "label": "CPRE",
+     "text": "ve y extrae el parásito"
+    }
+   ],
+   "groups": [
+    {
+     "label": "Fase\naguda",
+     "text": [
+      "serología",
+      "+ imagen"
+     ],
+     "from": 1,
+     "to": 2,
+     "color": "S"
+    },
+    {
+     "label": "Fase\ncrónica",
+     "text": [
+      "huevos o",
+      "parásito"
+     ],
+     "from": 3,
+     "to": 5,
+     "color": "P2"
+    }
+   ],
+   "footer": "Cada nivel es más específico: de la sospecha a la certeza"
+  },
+  {
+   "type": "milestones",
+   "items": [
+    {
+     "tag": "Fase aguda",
+     "title": "TC con contraste",
+     "color": "P",
+     "text": "Lesiones **hipodensas, tubulares y subcapsulares** en racimo que **cambian de lugar** entre controles.",
+     "images": [
+      {
+       "need": "TC abdominal con contraste: lesiones hipodensas tubulares y ramificadas subcapsulares (túneles) en el hígado",
+       "size": "600×600 px",
+       "shape": "circle"
+      }
+     ]
+    },
+    {
+     "tag": "Fase crónica",
+     "title": "Huevo en heces",
+     "color": "S",
+     "text": "Grande (**130–150 µm**), operculado, no embrionado. Pedir **≥ 3 muestras** con sedimentación.",
+     "images": [
+      {
+       "need": "Microscopía: huevo de Fasciola hepatica en heces (grande, ovalado, operculado, amarillo-pardo)",
+       "size": "600×600 px",
+       "shape": "circle"
+      }
+     ]
+    },
+    {
+     "tag": "Certeza",
+     "title": "Parásito en la vía biliar",
+     "color": "P2",
+     "text": "Eco: imagen **móvil sin sombra acústica**. La CPRE lo **ve y lo extrae**.",
+     "images": [
+      {
+       "need": "Foto del parásito adulto de Fasciola hepatica (hoja de 2–3 cm) o extraído por CPRE",
+       "size": "600×600 px",
+       "shape": "circle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "bars",
+   "title": "Rendimiento de las pruebas específicas",
+   "items": [
+    {
+     "label": "Fas2-ELISA · sensibilidad",
+     "value": 95,
+     "display": "95 %",
+     "color": "P"
+    },
+    {
+     "label": "Fas2-ELISA · especificidad",
+     "value": 93,
+     "display": "87–100 %",
+     "color": "S"
+    },
+    {
+     "label": "MM3-COPRO · sensibilidad",
+     "value": 94.7,
+     "display": "94,7 %",
+     "color": "P"
+    },
+    {
+     "label": "MM3-COPRO · especificidad",
+     "value": 98.5,
+     "display": "98,5 %",
+     "color": "S"
+    }
+   ],
+   "max": 100
+  },
+  {
+   "type": "callout",
+   "icon": "FaMagnifyingGlass",
+   "title": "Serología positiva no es infección activa",
+   "text": "Sigue positiva **6–12 meses** tras la cura. Para controlar el tratamiento usa **coproantígeno** o coprología. ¿Huevos y comió hígado crudo? Puede ser **pseudofasciolasis**: dieta sin hígado 3 días y repetir."
+  },
+  {
+   "type": "wave",
+   "color": "P",
+   "opacity": 0.12
+  },
+  {
+   "type": "section",
+   "num": "5",
+   "title": "Tratamiento",
+   "subtitle": "Triclabendazol: mata juveniles y adultos"
+  },
+  {
+   "type": "stats",
+   "items": [
+    {
+     "value": "10 mg/kg",
+     "label": "triclabendazol VO, dosis única",
+     "icon": "GiPill",
+     "color": "P"
+    },
+    {
+     "value": "× 2–3",
+     "label": "absorción si se toma con comida grasa",
+     "icon": "FaUtensils",
+     "color": "S"
+    },
+    {
+     "value": "2 dosis",
+     "label": "c/12–24 h si es grave o falla la primera",
+     "icon": "FaClock",
+     "color": "P2"
+    }
+   ]
+  },
+  {
+   "type": "donuts",
+   "items": [
+    {
+     "value": 85,
+     "display": "80–90 %",
+     "label": "Curación con\n**1 dosis**",
+     "color": "P"
+    },
+    {
+     "value": 92,
+     "display": "> 90 %",
+     "label": "Curación con\n**2 dosis**",
+     "color": "S"
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "cols": 2,
+   "items": [
+    {
+     "icon": "FaPills",
+     "title": "Nitazoxanida",
+     "lines": [
+      "500 mg c/12 h × 7 días",
+      "Eficacia 40–60 %"
+     ],
+     "tag": "Alternativa",
+     "color": "S"
+    },
+    {
+     "icon": "GiMedicines",
+     "title": "CPRE + antibiótico",
+     "lines": [
+      "Obstrucción o colangitis:",
+      "esfinterotomía y extracción"
+     ],
+     "tag": "+ triclabendazol",
+     "color": "P2"
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "icon": "FaBan",
+   "title": "Praziquantel NO sirve",
+   "text": "Funciona en casi todos los trematodos, pero en *Fasciola* **un solo aminoácido distinto** en su canal blanco (TRPM-PZQ) lo vuelve inútil. Tampoco albendazol ni mebendazol."
+  },
+  {
+   "type": "intro",
+   "icon": "FaTriangleExclamation",
+   "color": "S",
+   "text": "**Cólico biliar entre los días 2 y 7**: los parásitos muertos salen por la vía biliar; suele indicar respuesta. Vigilar **QT largo**."
+  },
+  {
+   "type": "chevrons",
+   "items": [
+    {
+     "value": "Semanas",
+     "label": "coproantígeno negativo"
+    },
+    {
+     "value": "2–3 meses",
+     "label": "eosinófilos normales, heces sin huevos"
+    },
+    {
+     "value": "6–12 meses",
+     "label": "la serología recién baja",
+     "color": "P2"
+    }
+   ]
+  },
+  {
+   "type": "section",
+   "num": "6",
+   "title": "¿Qué hay de nuevo?",
+   "subtitle": "Avances 2011–2025",
+   "color": "S",
+   "band": "tint"
+  },
+  {
+   "type": "timeline",
+   "items": [
+    {
+     "year": "2011",
+     "text": "SeroFluke: tira rápida de anticuerpos"
+    },
+    {
+     "year": "2012",
+     "text": "MM3-COPRO validado en los Andes"
+    },
+    {
+     "year": "2019",
+     "text": "FDA aprueba el triclabendazol"
+    },
+    {
+     "year": "2023",
+     "text": "Locus de resistencia: herencia dominante"
+    },
+    {
+     "year": "2024",
+     "text": "BZQ: nuevo flukicida en ratones"
+    },
+    {
+     "year": "2025",
+     "text": "Perú: resistencia de origen propio"
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "icon": "FaTriangleExclamation",
+   "title": "El gran problema: la resistencia",
+   "text": "Es amplia en el ganado y ya hay **fracasos terapéuticos en humanos** en Perú y Chile. Con un solo fármaco disponible, vigilarla con marcadores genéticos es la prioridad."
+  },
+  {
+   "type": "cards",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "FaFlask",
+     "title": "Nuevos fármacos",
+     "lines": [
+      "**BZQ** paraliza juveniles y adultos en laboratorio",
+      "Prodrogas de triclabendazol"
+     ],
+     "tag": "Preclínico",
+     "color": "P"
+    },
+    {
+     "icon": "FaSyringe",
+     "title": "Vacunas",
+     "lines": [
+      "Cócteles de catepsinas y LAP protegen hasta **78 %** en ovejas",
+      "Ninguna comercial"
+     ],
+     "tag": "Experimental",
+     "color": "S"
+    },
+    {
+     "icon": "FaMicroscope",
+     "title": "Diagnóstico rápido",
+     "lines": [
+      "**LAMP** en heces",
+      "Tira de antígeno (2024): 37 de 38 positivos"
+     ],
+     "tag": "En validación",
+     "color": "P2"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Prevención: enfoque Una Salud",
+   "items": [
+    "No comer berros, alfalfa ni plantas acuáticas **crudas**: lavarlas **no basta**, cocinarlas sí",
+    "Hervir o tratar el agua en zonas endémicas",
+    "Tratar a los convivientes: los **brotes familiares** son frecuentes",
+    "Bolivia: el mayor programa de triclabendazol masivo del mundo, más control del ganado y del caracol"
+   ]
+  },
+  {
+   "type": "footer",
+   "source": "OMS · CDC · Caravedo y Cabada 2020 · Gandhi 2019",
+   "authors": [
+    "David Madrid"
+   ],
+   "references": [
+    "OMS. Foodborne trematode infections – Fact sheet. who.int",
+    "CDC. Clinical Overview of Fasciola. cdc.gov/liver-flukes, 2024.",
+    "Caravedo MA, Cabada MM. Human fascioliasis: current epidemiological status and strategies for diagnosis, treatment, and control. Res Rep Trop Med. 2020;11:149–158.",
+    "Gandhi P, et al. Triclabendazole in the treatment of human fascioliasis: a review. Trans R Soc Trop Med Hyg. 2019;113(12):797–804.",
+    "Espinoza JR, et al. Evaluation of Fas2-ELISA for the serological detection of Fasciola hepatica in humans. Am J Trop Med Hyg. 2007;76(5):977–982.",
+    "Valero MA, et al. Field evaluation of a coproantigen detection test for fascioliasis in Andean countries. PLoS Negl Trop Dis. 2012;6(9):e1812.",
+    "Beesley NJ, et al. A major locus confers triclabendazole resistance in Fasciola hepatica and shows dominant inheritance. PLoS Pathog. 2023;19(1):e1011081.",
+    "Sprague DJ, et al. Target-based discovery of a broad-spectrum flukicide. Nat Struct Mol Biol. 2024.",
+    "Independent origins and non-parallel selection signatures of triclabendazole resistance in Fasciola hepatica. Nat Commun. 2025;16:2996.",
+    "Rufino-Moya PJ, et al. Advancement in diagnosis, treatment, and vaccines against Fasciola hepatica. Pathogens. 2024;13(8):669."
+   ]
+  }
+ ]
+}

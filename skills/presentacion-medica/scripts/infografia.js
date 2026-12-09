@@ -310,6 +310,7 @@ svg text{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .tli{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;position:relative}.tli.dn{flex-direction:column-reverse}
 .tly{z-index:1;background:var(--p2);color:#fff;font:400 30px/1 'Bebas Neue';padding:8px 14px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 0 3px var(--p)}
 .tlt{font-size:16px;line-height:1.25;height:96px;display:flex;align-items:flex-end;padding:0 6px}.tli.dn .tlt{align-items:flex-start}
+.tli::after{content:'';height:96px;flex:none}
 /* Hitos en zigzag */
 .ms{position:relative;display:flex;flex-direction:column;gap:6px}
 .ms::before{content:'';position:absolute;left:50%;top:10px;bottom:10px;width:6px;margin-left:-3px;background:repeating-linear-gradient(180deg,var(--p) 0 18px,color-mix(in srgb,var(--p) 50%,#fff) 18px 26px);border-radius:3px}
