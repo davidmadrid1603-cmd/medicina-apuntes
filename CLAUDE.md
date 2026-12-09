@@ -24,6 +24,7 @@ Antes de responder cualquier solicitud médica, invocar el skill correspondiente
 | "Revísame X", "explícame X", "fisiopatología de X", "semiología de X", "clínica de X", "cómo se presenta X" | `revision-clinica` |
 | "Imágenes de X", "hallazgos en TC/RMN/eco de X", "signos radiológicos de X" | `imagen-medica` |
 | Libro de texto o resumen bibliográfico | `book-summary` |
+| "Infografía de X", "póster de X", "presentación de X", "láminas de X", "seminario de X", "presentar el caso de X", PPT/slides | `presentacion-medica` |
 
 **Regla:** Si hay >1% de probabilidad de que un skill aplique, debe invocarse. No racionalizar por qué no aplicaría.
 
