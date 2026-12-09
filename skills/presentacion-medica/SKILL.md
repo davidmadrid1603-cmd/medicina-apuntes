@@ -1,15 +1,57 @@
 ---
 name: presentacion-medica
-description: Crea presentaciones PowerPoint (.pptx) de medicina con diseño profesional y consistente (estilo claro tipo NotebookLM) para exponer en clase, seminarios o presentar casos clínicos. Usar SIEMPRE que el usuario pida una presentación, láminas, diapositivas, slides, PPT/PPTX, "un seminario de X", "exponer X", "presentar el caso de X" o "hazme una lámina de X" sobre cualquier tema médico, aunque no diga "PowerPoint". También para convertir apuntes .md del repo (revisiones, planes de trabajo) o contenido que el usuario pegue en láminas. Usa la librería propia scripts/medslides.js en lugar de diseñar cada lámina desde cero.
+description: Crea material visual médico con diseño profesional, en dos modos. (1) INFOGRAFÍAS verticales de divulgación científica (póster PNG/PDF de alta resolución, estilo concurso de divulgación, con cifras gigantes, líneas de tiempo, donas, antes/ahora, fondos con trama y tipografía de póster) y (2) PRESENTACIONES PowerPoint (.pptx, láminas 16:9) para exponer en clase, seminarios o casos clínicos. Usar SIEMPRE que el usuario pida una infografía, póster, afiche, lámina de divulgación, presentación, láminas, diapositivas, slides, PPT/PPTX, "un seminario de X", "exponer X" o "presentar el caso de X" sobre cualquier tema médico, aunque no nombre el formato. También para convertir apuntes .md del repo o contenido que el usuario pegue en material visual. Usa los motores propios scripts/infografia.js y scripts/medslides.js en lugar de diseñar desde cero.
 ---
 
-# Presentación médica
+# Presentación médica — infografías y láminas
+
+Dos modos, con un mismo estándar de diseño y de rigor médico:
+
+| Modo | Salida | Cuándo |
+|---|---|---|
+| **Infografía** | Póster vertical PNG (2160 px de ancho) + PDF + HTML editable | Divulgación, concursos, redes, afiches, "una lámina que resuma X" |
+| **Presentación** | `.pptx` 16:9 editable | Exponer en clase o seminario, presentar casos clínicos |
+
+Si el pedido es ambiguo ("hazme una lámina de X"), pregunta qué modo quiere. Responde siempre en español.
+
+**Antes de diseñar, lee las guías de diseño:** `references/diseno-grafico.md` (jerarquía, recorrido de lectura, retícula, tipografía, imágenes) y `references/colorimetria.md` (armonías, regla 60-30-10, contraste, semántica del color médico). El usuario quiere piezas **impactantes**, no sencillas: fondos con detalle, tipografía con carácter, imágenes de calidad y color con intención.
+
+---
+
+# MODO INFOGRAFÍA
+
+## I-1. Contenido
+Igual que en la presentación (ver sección 1): el contenido lo da el usuario o se investiga en guías vigentes. Las cifras siempre van exactas, con unidades y fuente.
+
+## I-2. Planificar
+1. Escribe el **mensaje de nivel 1**: título + UNA cifra o imagen que resuma el tema en 3 segundos.
+2. Divide en **4-7 secciones**, cada una con un título en forma de pregunta ("¿Qué tan frecuente es?", "¿Qué cambió?").
+3. Asigna a cada sección el bloque visual que mejor cuente su dato (`references/infografia.md` → tabla de bloques y recetas). Alterna bloques densos y ligeros.
+4. Elige el `theme` según la especialidad y el tono (`references/colorimetria.md` §6).
+5. Decide qué **imágenes** aportan de verdad (retratos, imagen clínica, ilustración del mecanismo) y su forma de recorte.
+
+## I-3. Construir y renderizar
+```bash
+<skill>/scripts/setup.sh                       # una vez: dependencias y fuentes de póster
+node <skill>/scripts/infografia.js spec.json /ruta/salida/nombre
+```
+Escribe el `spec.json` en el scratchpad, partiendo del ejemplo completo `scripts/ejemplo-infografia.json` (litiasis renal, usa casi todos los bloques). Revisa el PNG por partes: recórtalo en tramos de unos 1000 px de alto con PIL y mira cada tramo. Busca texto partido, cifras separadas de su unidad, tarjetas con huecos vacíos, contraste pobre y desbordes. Corrige el spec y vuelve a renderizar.
+
+## I-4. Imágenes: el flujo con el usuario
+El motor **no genera ilustraciones**. Usa íconos, gráficos e imágenes reales que aporte el usuario.
+1. En la primera versión, cada imagen deseada va como hueco (`"need"` sin `src`). El motor imprime la lista **IMÁGENES PENDIENTES**.
+2. Entrega la infografía con los huecos visibles y **pásale al usuario esa lista** en una tabla: número, qué imagen buscar (concreta: "corte axial de TC con cálculo ureteral hiperdenso"), forma, tamaño mínimo, si conviene fondo transparente (PNG) y dónde conseguirla (Canva, Freepik, BioRender, Wikimedia Commons, Radiopaedia, NotebookLM).
+3. Cuando el usuario sube las imágenes, cópialas junto al spec, pon `"src"` en cada hueco y vuelve a renderizar.
+4. Si el usuario prefiere no poner imágenes, cambia los huecos por íconos grandes (`icon`) o quita el bloque. Nunca entregues la versión final con huecos sin avisar.
+
+## I-5. Entregar
+Envía el PNG (y el PDF si lo pide para imprimir), la lista de imágenes pendientes si queda alguna y 2-3 líneas sobre qué cifras conviene verificar. El HTML queda como fuente editable.
+
+---
+
+# MODO PRESENTACIÓN (.pptx)
 
 Genera presentaciones `.pptx` para que David **exponga** un tema o un **caso clínico** frente a un público (clase, seminario, docentes). Las láminas son apoyo visual: poco texto, letra grande y un elemento visual por lámina. La explicación completa va en las **notas del orador**, que es donde David lee el "por qué" mientras expone.
-
-Responde siempre en español.
-
----
 
 ## 1. Antes de construir: aclarar lo mínimo
 
