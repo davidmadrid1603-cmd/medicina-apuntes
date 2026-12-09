@@ -1,70 +1,82 @@
 {
  "title": "Triquinosis",
  "theme": "infecto-gram",
+ "colors": {
+  "p": "7A1F2E",
+  "p2": "4A1220",
+  "s": "AD4760",
+  "a": "E8A33D",
+  "ink": "2A1418",
+  "bg": "FBF4F1",
+  "em": "C62828"
+ },
  "style": "pop",
  "background": "motif",
  "blocks": [
   {
    "type": "header",
    "style": "diagonal",
-   "kicker": "Zoonosis tisulares y alimentarias · Grupo 2",
+   "kicker": "Zoonosis tisulares y alimentarias",
    "pill": "Triquinosis",
-   "title": "la larva que se muda a tu músculo",
-   "subtitle": "Trichinella spiralis · ciclo, patogenia, clínica, diagnóstico y tratamiento",
+   "title": "Trichinella spiralis",
+   "subtitle": "Ciclo de vida · Patogenia · Clínica · Diagnóstico · Tratamiento de elección",
    "image": {
-    "need": "Larva de Trichinella enrollada dentro de la célula nodriza (biopsia muscular H-E o triquinoscopía)",
+    "src": "Triquinosis_ilustraciones/larva-cabecera.svg",
     "shape": "circle",
-    "size": "800×800 px"
+    "alt": "Larva L1 de Trichinella enrollada dentro de la célula nodriza, rodeada de capilares y fibras musculares"
    }
   },
   {
    "type": "intro",
    "icon": "GiSausage",
-   "text": "Se adquiere al comer **carne de cerdo o de caza cruda o poco cocida**, sobre todo embutidos caseros. Llega en **brotes**: varias personas que comieron la misma carne.",
+   "text": "Zoonosis **alimentaria**: se adquiere al comer carne de cerdo o de caza cruda o poco cocida. Y **tisular**: la larva vive enquistada en el músculo estriado.",
    "color": "P"
   },
   {
    "type": "section",
    "num": "1",
-   "title": "¿Cómo completa su ciclo?",
-   "subtitle": "Directo: el mismo hospedero es definitivo e intermediario"
+   "title": "Ciclo de vida",
+   "subtitle": "Directo: todo ocurre dentro de un mismo hospedero"
+  },
+  {
+   "type": "image",
+   "image": {
+    "src": "Triquinosis_ilustraciones/ciclo.svg",
+    "shape": "full",
+    "alt": "Ciclo de vida de Trichinella: cerdo y rata, carne con larvas, y en el humano estómago, intestino, sangre y músculo"
+   }
   },
   {
    "type": "chevrons",
    "items": [
     {
      "value": "Día 0",
-     "label": "Come carne con larvas L1; el ácido gástrico las libera"
+     "label": "Ingiere larvas L1"
     },
     {
      "value": "1–2 días",
-     "label": "Adultos en el intestino delgado"
+     "label": "Adultos en el intestino"
     },
     {
      "value": "Día 5–7",
-     "label": "Las hembras paren larvas"
+     "label": "Nacen las larvas"
     },
     {
      "value": "Sem 1–4",
-     "label": "Migran por linfa y sangre"
+     "label": "Migración"
     },
     {
      "value": "Día 15–20",
-     "label": "Célula nodriza en el músculo",
+     "label": "Enquistada en músculo",
      "color": "P2"
     }
    ]
   },
   {
-   "type": "note",
-   "text": "El humano es un callejón sin salida: el ciclo solo sigue si otro carnívoro come ese músculo",
-   "align": "right"
-  },
-  {
    "type": "section",
    "num": "2",
-   "title": "¿Cómo daña?",
-   "subtitle": "Tres fases, tres lesiones",
+   "title": "Patogenia",
+   "subtitle": "La gravedad depende de cuántas larvas se ingieren",
    "color": "S",
    "band": "tint"
   },
@@ -73,20 +85,20 @@
    "cols": 3,
    "items": [
     {
-     "icon": "GiStomach",
-     "title": "Intestinal",
+     "icon": "GiBowels",
+     "title": "Fase intestinal",
      "lines": [
-      "Adultos invaden el epitelio",
-      "Respuesta **Th2** e IgE los expulsan en semanas"
+      "Adultos invaden el epitelio del intestino delgado",
+      "Respuesta **Th2**, mastocitos e IgE los expulsan"
      ],
      "tag": "Enteritis",
      "color": "P"
     },
     {
-     "icon": "GiBlood",
-     "title": "Migración",
+     "icon": "GiDrop",
+     "title": "Fase de migración",
      "lines": [
-      "Larvas recorren capilares de todo el cuerpo",
+      "Las larvas atraviesan capilares de todo el cuerpo",
       "Antígenos ES → **eosinofilia** e IgE alta"
      ],
      "tag": "Vasculitis",
@@ -94,10 +106,10 @@
     },
     {
      "icon": "GiMuscleUp",
-     "title": "Muscular",
+     "title": "Fase muscular",
      "lines": [
-      "La larva reprograma la fibra: **célula nodriza** con capilares y cápsula",
-      "Daño de fibras → CPK y LDH altas"
+      "La larva reprograma la fibra en **célula nodriza**",
+      "Fibras dañadas liberan CPK y LDH"
      ],
      "tag": "Miositis",
      "color": "P2"
@@ -105,15 +117,24 @@
    ]
   },
   {
+   "type": "image",
+   "image": {
+    "src": "Triquinosis_ilustraciones/nodriza.svg",
+    "shape": "full",
+    "alt": "Modelo rotulado de la célula nodriza: larva L1 enrollada, cápsula de colágeno, capilares nuevos, núcleos agrandados y eosinófilos"
+   },
+   "caption": "**Modelo de la célula nodriza**: así se esconde la larva del sistema inmune"
+  },
+  {
    "type": "callout",
    "icon": "FaHeartPulse",
    "title": "Lo que mata",
-   "text": "Las larvas pasan por **corazón y SNC** sin poder enquistarse ahí: **miocarditis** y **encefalitis** son las complicaciones mortales."
+   "text": "Las larvas pasan por **corazón y SNC** pero no pueden enquistarse ahí: su paso y los eosinófilos causan **miocarditis** y **encefalitis**."
   },
   {
    "type": "section",
    "num": "3",
-   "title": "¿Cómo se presenta?",
+   "title": "Clínica",
    "subtitle": "Primero el intestino, después todo el cuerpo"
   },
   {
@@ -127,9 +148,9 @@
   {
    "type": "flow",
    "items": [
-    "Sem 1 · diarrea, dolor abdominal",
-    "Sem 2–6 · fase sistémica",
-    "Sem 6+ · mialgias y fatiga por meses"
+    "Sem 1 · intestinal",
+    "Sem 2–6 · sistémica",
+    "Sem 6+ · convalecencia"
    ]
   },
   {
@@ -156,7 +177,7 @@
      "icon": "FaEye",
      "title": "Edema periorbitario",
      "lines": [
-      "+ hemorragias en astilla y subconjuntivales"
+      "Por vasculitis y fuga capilar"
      ],
      "color": "S"
     },
@@ -175,9 +196,18 @@
    "text": "La tétrada: fiebre + mialgias + edema periorbitario + eosinofilia"
   },
   {
+   "type": "image",
+   "image": {
+    "src": "Triquinosis_ilustraciones/cuerpo.svg",
+    "shape": "full",
+    "alt": "Silueta humana con los sitios afectados: SNC, ojos, maseteros, deltoides, corazón, diafragma, intestino, uñas y músculos de miembros"
+   },
+   "caption": "**¿Dónde golpea?** En rojo, las complicaciones graves"
+  },
+  {
    "type": "section",
    "num": "4",
-   "title": "¿Cómo lo confirmo?",
+   "title": "Diagnóstico",
    "subtitle": "Epidemiología + clínica + laboratorio",
    "color": "S",
    "band": "tint"
@@ -200,12 +230,13 @@
     {
      "tag": "Definitivo",
      "title": "Biopsia muscular",
-     "text": "Deltoides, 0,2–0,5 g: **larvas en célula nodriza**. Se reserva si la serología no es concluyente.",
+     "text": "Deltoides, 0,2–0,5 g: **larvas en célula nodriza** en la triquinoscopía. Se reserva si la serología no es concluyente.",
      "color": "P2",
      "images": [
       {
-       "need": "Triquinoscopía o corte H-E con larvas enrolladas en el músculo",
-       "size": "600×600 px"
+       "src": "Triquinosis_ilustraciones/triquinoscopia.svg",
+       "shape": "circle",
+       "alt": "Triquinoscopía: larvas enrolladas en sus cápsulas entre fibras musculares"
       }
      ]
     }
@@ -226,7 +257,7 @@
   {
    "type": "section",
    "num": "5",
-   "title": "¿Con qué lo trato?",
+   "title": "Tratamiento de elección",
    "subtitle": "Antihelmíntico lo antes posible"
   },
   {
@@ -268,6 +299,24 @@
    ]
   },
   {
+   "type": "chevrons",
+   "items": [
+    {
+     "value": "Intestinal",
+     "label": "Máxima eficacia"
+    },
+    {
+     "value": "Migración",
+     "label": "Aún eficaz"
+    },
+    {
+     "value": "Enquistada",
+     "label": "> 3–4 sem: eficacia parcial",
+     "color": "P2"
+    }
+   ]
+  },
+  {
    "type": "callout",
    "icon": "FaTriangleExclamation",
    "title": "Nunca corticoide solo",
@@ -281,7 +330,8 @@
    "type": "footer",
    "source": "CDC · Gottstein et al. 2009 · ICT 2002",
    "authors": [
-    "Grupo 2"
+    "David Madrid",
+    "Jaileidy Franco"
    ],
    "references": [
     "CDC. Clinical Care of Trichinellosis. cdc.gov/trichinellosis",
