@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Fasciolasis Hepática — Investigación</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 16mm 13mm; }
+  :root { --ink:#1d2530; --muted:#5b6673; --acc:#7a3b16; --acc2:#b4602a; --soft:#fbf3ec; --line:#e3d6cb; --blue:#1f4e79; --bsoft:#eef4fa; --red:#9b1c1c; --rsoft:#fdf0f0; }
+  * { box-sizing:border-box; }
+  body { font-family:"Noto Sans","DejaVu Sans","Liberation Sans",Arial,sans-serif; color:var(--ink); font-size:10.2pt; line-height:1.45; margin:0; }
+  h1 { font-size:24pt; margin:0 0 4px; color:var(--acc); letter-spacing:-.3px; }
+  h2 { font-size:15pt; color:var(--acc); border-bottom:2px solid var(--acc2); padding-bottom:3px; margin:20px 0 9px; page-break-after:avoid; }
+  h3 { font-size:11.5pt; color:var(--blue); margin:13px 0 5px; page-break-after:avoid; }
+  p { margin:5px 0 7px; text-align:justify; }
+  ul, ol { margin:4px 0 8px; padding-left:20px; } li { margin:2px 0; }
+  .cover { background:linear-gradient(135deg,#7a3b16,#b4602a); color:#fff; padding:22px 24px 18px; border-radius:10px; margin-bottom:14px; }
+  .cover h1 { color:#fff; } .cover .sub { font-size:11.5pt; opacity:.95; } .cover .meta { font-size:8.8pt; opacity:.85; margin-top:8px; }
+  .box { border-radius:8px; padding:9px 13px; margin:9px 0; page-break-inside:avoid; }
+  .case { background:var(--bsoft); border-left:5px solid var(--blue); }
+  .oneliner { background:var(--soft); border-left:5px solid var(--acc2); font-style:italic; }
+  .alert { background:var(--rsoft); border-left:5px solid var(--red); }
+  .alert b:first-child { color:var(--red); }
+  .key { background:#f3f7ee; border-left:5px solid #4d7a2a; }
+  table { width:100%; border-collapse:collapse; margin:7px 0 4px; font-size:9pt; page-break-inside:auto; }
+  tr { page-break-inside:avoid; }
+  th { background:var(--acc); color:#fff; text-align:left; padding:5px 7px; font-weight:600; }
+  td { border-bottom:1px solid var(--line); padding:5px 7px; vertical-align:top; }
+  tr:nth-child(even) td { background:#fcf8f5; }
+  .legend { font-size:8pt; color:var(--muted); margin:2px 0 10px; }
+  pre { background:#f7f7f9; border:1px solid #dde; border-radius:6px; padding:9px 11px; font-family:"DejaVu Sans Mono","Liberation Mono",monospace; font-size:8.1pt; line-height:1.38; white-space:pre-wrap; page-break-inside:avoid; margin:7px 0; }
+  .star { color:#c98a00; }
+  .fig { text-align:center; margin:6px 0 4px; page-break-inside:avoid; }
+  .cap { font-size:8.3pt; color:var(--muted); text-align:center; margin-top:2px; }
+  .two { display:flex; gap:12px; } .two > div { flex:1; }
+  .pb { page-break-before:always; }
+  .toc { columns:2; font-size:9.5pt; margin:4px 0 0; }
+  .src li { font-size:8.6pt; margin:3px 0; }
+  .tag { display:inline-block; background:var(--acc2); color:#fff; border-radius:4px; padding:0 6px; font-size:8pt; font-weight:600; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Fasciolasis hepática</h1>
+  <div class="sub"><i>Fasciola hepatica</i> y <i>Fasciola gigantica</i>: ciclo de vida, patogenia, clínica, diagnóstico y tratamiento</div>
+  <div class="meta">Investigación para presentación · Medicina Interna / Infectología · Diciembre 2026</div>
+</div>
+
+<div class="box case">
+<b>Caso prototipo.</b> Mujer de 34 años, de zona rural andina, consulta por 5 semanas de fiebre vespertina de 38,5 °C, dolor sordo en hipocondrio derecho, baja de peso y episodios de urticaria. Refiere consumo habitual de ensalada de berros y jugo de alfalfa crudos. Examen: hepatomegalia dolorosa 3 cm bajo reborde costal, sin ictericia. Hemograma: leucocitos 16.800/µL con 42 % de eosinófilos (≈7.000/µL). TC: lesiones hipodensas subcapsulares, tubulares y ramificadas en lóbulo derecho.
+</div>
+
+<div class="box oneliner">
+<b>Representación del problema:</b> “Adulto joven de zona rural endémica, consumidor de vegetales acuáticos crudos, con síndrome febril subagudo, dolor en hipocondrio derecho, hepatomegalia dolorosa y eosinofilia marcada, con lesiones hepáticas hipodensas en túnel de distribución subcapsular.”
+</div>
+
+<p><b>Contenido:</b></p>
+<ol class="toc">
+  <li>Generalidades y epidemiología</li>
+  <li>El parásito</li>
+  <li>Ciclo de vida</li>
+  <li>Patogenia</li>
+  <li>Clínica (fases y manifestaciones)</li>
+  <li>Diagnóstico</li>
+  <li>Tratamiento y seguimiento</li>
+  <li>Prevención y control</li>
+  <li>Errores frecuentes y “¿qué no encaja?”</li>
+  <li>Cuadro de identificación rápida</li>
+  <li>Fuentes</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2>1. Generalidades y epidemiología</h2>
+<p>La fasciolasis (o fascioliasis) es una <b>zoonosis parasitaria de transmisión alimentaria</b> causada por trematodos del género <i>Fasciola</i>, cuyo hábitat definitivo son los <b>conductos biliares</b> de herbívoros (ovinos y bovinos principalmente) y, accidentalmente, del ser humano. La OMS la clasifica entre las <b>enfermedades tropicales desatendidas</b> dentro del grupo de las trematodiasis de transmisión alimentaria, junto a clonorquiasis, opistorquiasis y paragonimiasis.</p>
+<ul>
+  <li><b>Carga global:</b> estimaciones de entre 2,4 y 17 millones de personas infectadas y ~180 millones en riesgo, en más de 70 países. Las cifras reales probablemente estén subestimadas por la naturaleza asintomática o inespecífica de gran parte de los casos.</li>
+  <li><b>Especies:</b> <i>F. hepatica</i> es cosmopolita (climas templados, incluida Sudamérica y Europa); <i>F. gigantica</i> predomina en África y Asia tropical. Ambas coexisten en zonas como Egipto, Irán y el Sudeste asiático.</li>
+  <li><b>Latinoamérica concentra la mayor carga mundial.</b> El Altiplano Norte de Bolivia registra las prevalencias humanas más altas descritas (en algunas comunidades &gt;60–70 % por coprología, especialmente en escolares). En Perú son hiperendémicos Cajamarca, Puno, Junín (valle del Mantaro) y Arequipa; también hay transmisión en Ecuador, Chile (zona central y centro-sur), Argentina y Venezuela.</li>
+  <li><b>Patrón epidemiológico:</b> en zonas hiperendémicas andinas la enfermedad afecta sobre todo a <b>niños y escolares</b> (infección crónica, anemia, retraso del crecimiento); en zonas de baja endemia o países no endémicos aparecen <b>brotes familiares</b> en adultos vinculados al consumo de berros silvestres.</li>
+  <li><b>Fuente de infección:</b> <b>berros (<i>Nasturtium officinale</i>)</b>, lechuga, alfalfa (incluido el jugo de alfalfa), menta, hierbas acuáticas y agua no tratada contaminada con metacercarias flotantes. Comer hígado crudo de animal infectado <u>no</u> produce infección verdadera, pero sí puede producir <b>pseudofasciolasis</b> (huevos “en tránsito” en heces).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>2. El parásito</h2>
+<table>
+<tr><th style="width:22%">Estadio</th><th>Características relevantes para la clínica y el diagnóstico</th></tr>
+<tr><td><b>Adulto</b></td><td>Platelminto hermafrodita foliáceo, 20–30 × 8–13 mm (<i>F. gigantica</i> hasta 75 mm), con <b>cono cefálico</b> y tegumento cubierto de <b>espinas</b> (traumatismo mecánico del epitelio biliar). Hematófago. Vive en conductos biliares <b>9–13 años</b> en el humano si no se trata.</td></tr>
+<tr><td><b>Huevo</b></td><td>Grande (130–150 × 60–90 µm), elipsoidal, <b>operculado</b>, amarillo-pardo y <b>no embrionado</b> al ser eliminado. Indistinguible del de <i>Fasciolopsis buski</i> (dato clave en el laboratorio). Eliminación intermitente y en bajo número.</td></tr>
+<tr><td><b>Miracidio</b></td><td>Larva ciliada que eclosiona en agua dulce y busca activamente al caracol hospedero intermediario.</td></tr>
+<tr><td><b>Esporocisto → redias → cercarias</b></td><td>Fases de multiplicación asexual dentro del caracol (un miracidio genera cientos de cercarias).</td></tr>
+<tr><td><b>Metacercaria</b></td><td><b>Forma infectante</b>. Quiste de ~0,2 mm adherido a vegetación acuática o flotante; resiste meses en ambiente húmedo y frío. Muere con la cocción y la desecación; <b>el lavado simple no la elimina de forma confiable</b>.</td></tr>
+<tr><td><b>Juvenil (NEJ)</b></td><td>“Newly excysted juvenile”: forma migratoria tisular responsable de la <b>fase aguda</b>; secreta proteasas que digieren tejido.</td></tr>
+</table>
+<p class="legend">NEJ: <i>newly excysted juvenile</i> (juvenil recién desenquistado).</p>
+
+<!-- ============================================================ -->
+<h2 class="pb">3. Ciclo de vida (resumido)</h2>
+
+<div class="fig">
+<svg width="100%" style="max-width:690px" viewBox="0 0 700 470" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a3b16"/></marker>
+  </defs>
+  <!-- zones -->
+  <rect x="5" y="5" width="690" height="200" rx="12" fill="#fbf3ec" stroke="#e3d6cb"/>
+  <text x="18" y="25" font-size="12" font-weight="bold" fill="#7a3b16">MEDIO AMBIENTE · AGUA DULCE · CARACOL (hospedero intermediario)</text>
+  <rect x="5" y="215" width="690" height="250" rx="12" fill="#eef4fa" stroke="#cfdceb"/>
+  <text x="18" y="455" font-size="12" font-weight="bold" fill="#1f4e79">HOSPEDERO DEFINITIVO (ovino, bovino · humano accidental)</text>
+
+  <!-- nodes top -->
+  <g font-size="11">
+    <rect x="20" y="45" width="150" height="70" rx="8" fill="#fff" stroke="#b4602a" stroke-width="1.6"/>
+    <text x="95" y="65" text-anchor="middle" font-weight="bold">① Huevo</text>
+    <text x="95" y="82" text-anchor="middle">no embrionado, sale</text>
+    <text x="95" y="98" text-anchor="middle">con heces al agua</text>
+
+    <rect x="195" y="45" width="150" height="70" rx="8" fill="#fff" stroke="#b4602a" stroke-width="1.6"/>
+    <text x="270" y="65" text-anchor="middle" font-weight="bold">② Miracidio</text>
+    <text x="270" y="82" text-anchor="middle">embriona en 9–15 días</text>
+    <text x="270" y="98" text-anchor="middle">(22–25 °C); nada libre</text>
+
+    <rect x="370" y="45" width="150" height="85" rx="8" fill="#fff" stroke="#b4602a" stroke-width="1.6"/>
+    <text x="445" y="65" text-anchor="middle" font-weight="bold">③ Caracol Lymnaeidae</text>
+    <text x="445" y="82" text-anchor="middle">(Galba truncatula y otros)</text>
+    <text x="445" y="98" text-anchor="middle">esporocisto → redias</text>
+    <text x="445" y="114" text-anchor="middle">→ cercarias (6–7 sem)</text>
+
+    <rect x="545" y="45" width="140" height="85" rx="8" fill="#fff" stroke="#b4602a" stroke-width="1.6"/>
+    <text x="615" y="65" text-anchor="middle" font-weight="bold">④ Metacercaria</text>
+    <text x="615" y="82" text-anchor="middle">cercaria se enquista</text>
+    <text x="615" y="98" text-anchor="middle">en berros, alfalfa,</text>
+    <text x="615" y="114" text-anchor="middle">agua · INFECTANTE</text>
+  </g>
+
+  <!-- nodes bottom -->
+  <g font-size="11">
+    <rect x="545" y="240" width="140" height="85" rx="8" fill="#fff" stroke="#1f4e79" stroke-width="1.6"/>
+    <text x="615" y="260" text-anchor="middle" font-weight="bold">⑤ Ingestión</text>
+    <text x="615" y="277" text-anchor="middle">desenquistamiento</text>
+    <text x="615" y="293" text-anchor="middle">en duodeno (bilis,</text>
+    <text x="615" y="309" text-anchor="middle">tripsina, CO2)</text>
+
+    <rect x="370" y="240" width="150" height="85" rx="8" fill="#fff" stroke="#1f4e79" stroke-width="1.6"/>
+    <text x="445" y="260" text-anchor="middle" font-weight="bold">⑥ Juvenil atraviesa</text>
+    <text x="445" y="277" text-anchor="middle">pared intestinal</text>
+    <text x="445" y="293" text-anchor="middle">→ cavidad peritoneal</text>
+    <text x="445" y="309" text-anchor="middle">→ cápsula de Glisson</text>
+
+    <rect x="195" y="240" width="150" height="85" rx="8" fill="#fff" stroke="#9b1c1c" stroke-width="2"/>
+    <text x="270" y="260" text-anchor="middle" font-weight="bold" fill="#9b1c1c">⑦ Migración por</text>
+    <text x="270" y="277" text-anchor="middle" font-weight="bold" fill="#9b1c1c">parénquima hepático</text>
+    <text x="270" y="293" text-anchor="middle">6–8 semanas</text>
+    <text x="270" y="309" text-anchor="middle" font-weight="bold" fill="#9b1c1c">= FASE AGUDA</text>
+
+    <rect x="20" y="240" width="150" height="85" rx="8" fill="#fff" stroke="#9b1c1c" stroke-width="2"/>
+    <text x="95" y="260" text-anchor="middle" font-weight="bold" fill="#9b1c1c">⑧ Adulto en</text>
+    <text x="95" y="277" text-anchor="middle" font-weight="bold" fill="#9b1c1c">conductos biliares</text>
+    <text x="95" y="293" text-anchor="middle">ovipone a los 3–4 meses</text>
+    <text x="95" y="309" text-anchor="middle" font-weight="bold" fill="#9b1c1c">= FASE CRÓNICA</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#7a3b16" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <line x1="170" y1="80" x2="192" y2="80"/>
+    <line x1="345" y1="80" x2="367" y2="80"/>
+    <line x1="520" y1="88" x2="542" y2="88"/>
+    <path d="M615,130 L615,237"/>
+    <line x1="545" y1="282" x2="523" y2="282"/>
+    <line x1="370" y1="282" x2="348" y2="282"/>
+    <line x1="195" y1="282" x2="173" y2="282"/>
+    <path d="M95,240 L95,118"/>
+  </g>
+  <text x="102" y="180" font-size="10" fill="#7a3b16">huevos → bilis → intestino → heces</text>
+  <text x="607" y="170" font-size="10" fill="#7a3b16" text-anchor="end">consumo de vegetales</text>
+  <text x="607" y="183" font-size="10" fill="#7a3b16" text-anchor="end">acuáticos crudos</text>
+
+  <!-- timeline -->
+  <g font-size="10">
+    <text x="20" y="358" font-weight="bold" fill="#1f4e79">Línea de tiempo en el humano</text>
+    <rect x="20" y="366" width="90" height="20" fill="#d9e5f2"/><text x="65" y="380" text-anchor="middle">Incubación</text>
+    <rect x="110" y="366" width="230" height="20" fill="#f3c9b0"/><text x="225" y="380" text-anchor="middle">Fase aguda/hepática (≈ sem 1–12)</text>
+    <rect x="340" y="366" width="120" height="20" fill="#e8e1d6"/><text x="400" y="380" text-anchor="middle">Latente</text>
+    <rect x="460" y="366" width="225" height="20" fill="#e3a3a3"/><text x="572" y="380" text-anchor="middle">Crónica/biliar (meses–&gt;10 años)</text>
+    <text x="20" y="404">Serología (+) desde ~2–4 semanas</text>
+    <text x="20" y="420">Coproantígeno (+) cuando hay parásitos en vía biliar · Huevos en heces (+) desde ~3–4 meses (periodo prepatente)</text>
+  </g>
+</svg>
+<div class="cap">Figura 1. Ciclo de vida de <i>Fasciola hepatica</i> y correlación temporal con las fases clínicas y las pruebas diagnósticas.</div>
+</div>
+
+<h3>Narrativa del ciclo en 6 pasos</h3>
+<ol>
+  <li><b>Salida:</b> el adulto en la vía biliar pone huevos no embrionados que descienden con la bilis al intestino y salen con las heces.</li>
+  <li><b>Agua:</b> en agua dulce embrionan (9–15 días a 22–25 °C; más lento en frío) y liberan el <b>miracidio</b>, que penetra un caracol de la familia <b>Lymnaeidae</b> (<i>Galba truncatula</i>, <i>Pseudosuccinea columella</i>, <i>Lymnaea neotropica</i>, <i>Galba cubensis</i> en América).</li>
+  <li><b>Caracol:</b> multiplicación asexual (esporocisto → redias → cercarias) en ~6–7 semanas; un solo miracidio produce cientos de cercarias.</li>
+  <li><b>Enquistamiento:</b> las cercarias salen del caracol, nadan y se enquistan como <b>metacercarias</b> sobre vegetación acuática o en la superficie del agua.</li>
+  <li><b>Ingestión y migración:</b> tras ingerirlas, se desenquistan en el duodeno; el juvenil atraviesa la pared intestinal en horas, cruza la cavidad peritoneal, perfora la cápsula de Glisson y migra <b>6–8 semanas</b> por el parénquima hepático comiendo tejido (fase aguda).</li>
+  <li><b>Maduración:</b> alcanza los conductos biliares, madura y empieza a ovipositar a los <b>3–4 meses</b> de la infección (fin del período prepatente). Puede persistir &gt;10 años.</li>
+</ol>
+<div class="box key"><b>Implicancia clínica clave del ciclo:</b> durante los primeros 3–4 meses <b>no hay huevos en las heces</b>. Un coproparasitológico negativo en un paciente con fiebre, dolor en hipocondrio derecho y eosinofilia <u>no descarta</u> fasciolasis: en fase aguda el diagnóstico es serológico + imagenológico.</div>
+
+<!-- ============================================================ -->
+<h2>4. Patogenia</h2>
+<p><b>Fisiopatología en 4 oraciones.</b> (1) El juvenil desenquistado atraviesa la pared intestinal y la cápsula de Glisson gracias a <b>catepsinas L y B</b> que secreta, y luego “excava” el parénquima hepático alimentándose de hepatocitos y sangre, dejando trayectos de necrosis hemorrágica. (2) Estos trayectos y los antígenos excretores-secretores desencadenan una respuesta inflamatoria intensa de <b>tipo Th2</b> (IL-4, IL-5, IL-13, IgE), con eosinofilia periférica marcada, microabscesos eosinofílicos y granulomas a lo largo de los túneles — esto es la fase aguda. (3) Al llegar a los conductos biliares el parásito adulto produce <b>daño mecánico</b> (espinas tegumentarias, ventosas), <b>hematofagia</b> y secreción de <b>prolina</b> que induce hiperplasia del epitelio biliar y fibrosis periductal, mientras el propio parásito y sus huevos ocluyen la luz. (4) La consecuencia es una <b>colangiopatía obstructiva crónica</b> con colestasis, sobreinfección bacteriana (colangitis), litiasis, colecistitis y, en infecciones intensas y prolongadas, fibrosis periportal; paralelamente, el parásito modula el sistema inmune (macrófagos alternativamente activados, células T reguladoras) para sobrevivir años.</p>
+
+<h3>4.1 Mecanismos de daño por fase</h3>
+<table>
+<tr><th style="width:18%">Fase</th><th style="width:30%">Mecanismo</th><th>Lesión histológica / consecuencia</th></tr>
+<tr><td><b>Invasión intestinal y peritoneal</b></td><td>Proteasas del juvenil (catepsina B, L3) digieren colágeno y matriz extracelular</td><td>Microperforaciones; ocasional peritonitis eosinofílica leve, ascitis eosinofílica</td></tr>
+<tr><td><b>Hepática (aguda)</b></td><td>Migración y alimentación tisular (catepsina L1/L2) + respuesta Th2/eosinofílica</td><td>Trayectos tortuosos de necrosis hemorrágica, microabscesos eosinofílicos, granulomas con cristales de Charcot-Leyden; hematoma subcapsular; ocasional hemobilia</td></tr>
+<tr><td><b>Biliar (crónica)</b></td><td>Espinas y ventosas (trauma), hematofagia, prolina (hiperplasia), obstrucción física</td><td>Hiperplasia adenomatosa del epitelio, fibrosis y engrosamiento ductal, dilatación, colestasis, colangitis bacteriana, litiasis; anemia ferropénica por pérdida crónica de sangre</td></tr>
+<tr><td><b>Ectópica</b></td><td>Juveniles que se desvían de la ruta hepática</td><td>Nódulos subcutáneos migratorios, compromiso pulmonar/pleural, y raramente ocular, cerebral, pancreático o de pared gástrica</td></tr>
+</table>
+
+<h3>4.2 Inmunomodulación: por qué el parásito sobrevive años</h3>
+<p>Las moléculas excretoras-secretoras de <i>Fasciola</i> (catepsinas, peroxirredoxina, FhHDM-1, glutatión-S-transferasa) <b>polarizan la respuesta hacia Th2/regulatoria</b> y suprimen la respuesta Th1 que podría ser eficaz contra el parásito. Los macrófagos adquieren un fenotipo alternativamente activado (M2) que favorece la reparación tisular y la fibrosis más que la eliminación del parásito. Clínicamente esto explica la <b>eosinofilia</b> y la elevación de <b>IgE</b>, y tiene una implicancia epidemiológica: la co-infección puede reducir la respuesta Th1 frente a otros patógenos (p. ej., tuberculosis en ganado).</p>
+<div class="box key"><b>Diferencia con otros trematodos hepáticos:</b> <i>Clonorchis sinensis</i> y <i>Opisthorchis viverrini</i> son carcinógenos del grupo 1 (IARC) para colangiocarcinoma. <i>Fasciola</i> <b>no</b> ha demostrado asociación consistente con colangiocarcinoma, aunque sí produce fibrosis biliar crónica.</div>
+
+<!-- ============================================================ -->
+<h2 class="pb">5. Clínica</h2>
+<p>La infección puede ser <b>asintomática</b> (frecuente en zonas endémicas, descubierta solo por eosinofilia o coprología) o seguir un curso en fases. La intensidad depende de la carga parasitaria (número de metacercarias ingeridas) y de las reinfecciones.</p>
+
+<table>
+<tr><th style="width:15%">Fase</th><th style="width:13%">Tiempo</th><th style="width:40%">Manifestaciones</th><th>Laboratorio / imagen</th></tr>
+<tr><td><b>Incubación</b></td><td>Días a semanas</td><td>Asintomática o molestias abdominales vagas</td><td>—</td></tr>
+<tr><td><b>Aguda / invasiva (hepática)</b></td><td>2–4 meses</td><td><span class="star">★</span> Fiebre prolongada, <span class="star">★</span> dolor en hipocondrio derecho/epigastrio, <span class="star">★</span> hepatomegalia dolorosa, urticaria, anorexia, baja de peso, mialgias, tos o disnea</td><td><span class="star">★</span> Eosinofilia marcada (a menudo 20–60 %, &gt;1.000–5.000/µL), leucocitosis, VHS elevada, anemia leve; transaminasas normales o levemente ↑; TC con lesiones en túnel. <b>Huevos ausentes</b></td></tr>
+<tr><td><b>Latente</b></td><td>Meses a años</td><td>Asintomática o dispepsia inespecífica</td><td>Eosinofilia variable; huevos intermitentes</td></tr>
+<tr><td><b>Crónica / obstructiva (biliar)</b></td><td>Años (&gt;10)</td><td>Cólico biliar, ictericia intermitente, colangitis (Charcot), colecistitis, pancreatitis, prurito; en niños: anemia, retraso de crecimiento</td><td>FA y GGT ↑, bilirrubina directa ↑ en obstrucción; eosinofilia leve o ausente; ecografía/CPRM: dilatación y parásitos en vía biliar o vesícula. <b>Huevos presentes</b></td></tr>
+</table>
+
+<h3>5.1 Manifestaciones por sistema y su “por qué”</h3>
+<p><b>Hepático:</b></p>
+<ul>
+  <li><span class="star">★</span> <b>Dolor en hipocondrio derecho con hepatomegalia dolorosa</b> — <i>la migración del juvenil por el parénquima y la distensión e irritación de la cápsula de Glisson generan dolor visceral y somático.</i></li>
+  <li><b>Hematoma subcapsular / hemobilia</b> (raro) — <i>los túneles de necrosis hemorrágica pueden romper vasos o comunicarse con la vía biliar.</i></li>
+</ul>
+<p><b>Sistémico / inmunoalérgico:</b></p>
+<ul>
+  <li><span class="star">★</span> <b>Fiebre prolongada + eosinofilia</b> — <i>necrosis tisular y antígenos parasitarios con respuesta Th2 (IL-5 estimula la eosinopoyesis medular).</i></li>
+  <li><b>Urticaria, prurito, dermografismo</b> — <i>activación de mastocitos mediada por IgE.</i></li>
+  <li><b>Tos, infiltrados pulmonares transitorios, derrame pleural eosinofílico</b> — <i>paso de juveniles a través del diafragma o reacción de hipersensibilidad.</i></li>
+</ul>
+<p><b>Biliar (crónica):</b></p>
+<ul>
+  <li><span class="star">★</span> <b>Cólico biliar e ictericia intermitente</b> — <i>el parásito (móvil, 2–3 cm) ocluye de forma transitoria el colédoco y se desplaza; por eso la ictericia fluctúa.</i></li>
+  <li><b>Colangitis aguda y colecistitis</b> — <i>estasis biliar + daño epitelial favorecen sobreinfección por entéricas.</i></li>
+  <li><b>Pancreatitis aguda</b> — <i>obstrucción de la ampolla de Vater por el parásito.</i></li>
+  <li><b>Coledocolitiasis</b> — <i>el parásito y sus huevos actúan como nido de precipitación de bilirrubinato.</i></li>
+</ul>
+<p><b>Hematológico / pediátrico:</b></p>
+<ul>
+  <li><b>Anemia ferropénica</b> — <i>los adultos son hematófagos (pérdida estimada ~0,2–0,5 mL de sangre/parásito/día en ovinos) y producen hemobilia microscópica crónica.</i></li>
+  <li><b>Desnutrición y retraso del crecimiento en niños de zonas hiperendémicas</b> — <i>infección crónica con cargas altas, anemia e inflamación persistente.</i></li>
+</ul>
+<p><b>Formas ectópicas y variantes:</b></p>
+<ul>
+  <li><b>Nódulos subcutáneos migratorios</b> (pared abdominal, tórax), eosinofílicos, a veces con parásito vivo en su interior.</li>
+  <li><b>Fasciolasis ectópica</b> pulmonar, ocular, cerebral, cardíaca o de pared gástrica/colónica (puede simular neoplasia).</li>
+  <li><b>Halzoun</b> (Medio Oriente): edema faringolaríngeo tras ingerir hígado crudo con adultos adheridos a la mucosa faríngea; la etiología es discutida (también se atribuye a <i>Linguatula serrata</i>).</li>
+</ul>
+
+<h3>5.2 Semiología</h3>
+<p><b>Palpación hepática</b><br>→ Técnica: paciente en decúbito supino, rodillas flexionadas; mano derecha plana paralela al reborde costal derecho, ascendiendo desde fosa ilíaca derecha mientras el paciente inspira profundamente (o maniobra de enganche de Mathieu).<br>→ Positivo cuando: borde hepático palpable &gt;2 cm bajo el reborde, romo, de consistencia normal o aumentada y <b>doloroso</b>.<br>→ Por qué: inflamación parenquimatosa y distensión capsular por los trayectos migratorios.</p>
+<p><b>Puñopercusión hepática</b><br>→ Técnica: mano izquierda apoyada sobre la parrilla costal derecha inferior; se percute con el borde cubital del puño derecho.<br>→ Positivo cuando: dolor intenso a la percusión.<br>→ Por qué: irritación de la cápsula de Glisson por necrosis y microabscesos subcapsulares (los túneles son característicamente periféricos).</p>
+<p><b>Signo de Murphy</b> (fase crónica)<br>→ Técnica: presión sostenida bajo el reborde costal derecho en la línea medioclavicular pidiendo inspiración profunda.<br>→ Positivo cuando: el paciente detiene bruscamente la inspiración por dolor.<br>→ Por qué: colecistitis por obstrucción del cístico o colédoco por parásitos.</p>
+<p><b>Inspección de piel y mucosas</b>: ictericia fluctuante (fase crónica), lesiones de rascado, habones urticariales, nódulos subcutáneos migratorios.</p>
+
+<!-- ============================================================ -->
+<h2 class="pb">6. Diagnóstico</h2>
+
+<h3>6.1 Lista rápida de exámenes</h3>
+<pre>
+URGENTES / INICIALES
+  · Hemograma con recuento absoluto de eosinófilos
+  · Perfil hepático: AST, ALT, FA, GGT, bilirrubina total y directa
+  · PCR / VHS · Lipasa (si dolor epigástrico/obstrucción)
+  · Ecografía abdominal
+
+MARCADORES ESPECÍFICOS
+  · Serología IgG anti-Fasciola (Fas2-ELISA, ELISA ES/CL1, Western blot)
+  · Coproantígeno (MM3-COPRO ELISA)
+  · Coproparasitológico seriado: sedimentación rápida (Lumbreras) + Kato-Katz (×3)
+  · PCR en heces (centros de referencia)
+  · IgE total
+
+IMAGENOLOGÍA
+  · Urgente:        Ecografía abdominal
+  · Complementaria: TC abdominal con contraste · RM / colangio-RM
+
+ESPECIALES
+  · CPRE (diagnóstica y terapéutica: extracción de parásitos)
+  · Aspirado duodenal / bilis (huevos)
+  · Biopsia hepática solo si duda con neoplasia (no rutinaria)
+</pre>
+
+<h3>6.2 Gold standard</h3>
+<p>No existe un único gold standard válido para ambas fases, porque el ciclo determina qué se puede detectar:</p>
+<ul>
+  <li><b>Fase crónica:</b> el diagnóstico de certeza es <b>parasitológico</b>: hallazgo de <b>huevos en heces, bilis o aspirado duodenal</b>, o visualización/extracción del <b>parásito adulto</b> (CPRE, cirugía). Su especificidad es ~100 %, pero la <b>sensibilidad de una sola muestra es baja</b> por la ovipostura intermitente y la baja carga: se requieren ≥3 muestras y técnicas de concentración (sedimentación rápida de Lumbreras, Kato-Katz).</li>
+  <li><b>Fase aguda:</b> como no hay huevos, la confirmación se basa en <b>serología</b> en el contexto clínico-epidemiológico y de imagen. El <b>Fas2-ELISA</b> (IgG contra cisteín-proteinasa del adulto) mostró <b>S 95 % / E 87–100 %</b> según el estudio (validación inicial S 95 %, E 100 %; tamizaje en 664 niños peruanos S 95,5 %, E 86,6 % contra coprología). Las revisiones reportan rangos de 65–100 % para las pruebas basadas en este antígeno.</li>
+  <li><b>Coproantígeno MM3-COPRO:</b> detecta antígenos excretores-secretores del parásito en heces; en campo andino S 94,7 % / E 98,5 % frente a Kato-Katz (combinado con Kato-Katz: S 95,7 % / E 100 %). Ventaja: indica <b>infección activa</b>, se negativiza tras la curación y sirve para control post tratamiento; la versión mejorada detecta incluso un solo parásito.</li>
+</ul>
+<div class="box alert"><b>Limitación serológica:</b> la serología no distingue infección actual de pasada (puede persistir positiva 6–12 meses o más tras la cura). Para confirmar curación usar coproantígeno o coprología, no serología aislada.</div>
+
+<h3>6.3 Algoritmo diagnóstico</h3>
+<pre>
+Sospecha clínica: fiebre ± dolor HD ± hepatomegalia ± ictericia
++ EOSINOFILIA + epidemiología (berros/alfalfa crudos, zona endémica)
+                         │
+          ┌──────────────┴──────────────┐
+   ¿Duración &lt;3–4 meses,          ¿Síntomas biliares
+   predominio febril/hepático?    (cólico, ictericia, colangitis)?
+          │                              │
+     FASE AGUDA                     FASE CRÓNICA
+          │                              │
+   Serología (Fas2-ELISA)          Coprología seriada ×3
+   + Ecografía / TC                (Lumbreras + Kato-Katz)
+          │                        + Coproantígeno + Eco / CPRM
+   ┌──────┴──────┐                 ┌──────┴──────┐
+ POSITIVA      NEGATIVA          HUEVOS (+)    HUEVOS (−)
+ + túneles        │                 │              │
+ hipodensos   Repetir en 2–4 sem  ¿Comió hígado    Serología +
+   │          (seroconversión);    en 3 días      coproantígeno;
+ FASCIOLASIS  si persiste (−):     previos?        si (+) → CPRM/CPRE
+ AGUDA        buscar otra causa    │     │        (parásito en vía
+   │          de eosinofilia      SÍ    NO         biliar)
+   │          hepática            │     │
+   │                         Dieta sin  FASCIOLASIS
+   │                         hígado 3d  CRÓNICA
+   │                         y repetir     │
+   └──────────────┬──────────────────────┘
+                  ▼
+     TRICLABENDAZOL ± CPRE si obstrucción/colangitis
+     Control: coproantígeno/coprología + eosinófilos a 2–3 meses
+</pre>
+<div class="box alert"><b>¿Qué resultado NO se esperaría?</b><br>
+• <b>Eosinófilos normales en fase aguda sintomática</b>: la fase invasiva sin eosinofilia es excepcional; obliga a buscar absceso piógeno, absceso amebiano o metástasis (salvo uso de corticoides).<br>
+• <b>Lesión hepática única, redonda, grande y con nivel o pared gruesa que no cambia de posición en controles</b>: las lesiones de <i>Fasciola</i> son múltiples, subcapsulares, tubulares y “migran” entre estudios; una masa estática sugiere absceso, hidatidosis o neoplasia.</div>
+
+<h3>6.4 Plan detallado por examen</h3>
+<p><b>Hemograma con recuento absoluto de eosinófilos.</b> Es el examen que con más frecuencia hace sospechar la enfermedad. La respuesta Th2 frente a los antígenos del juvenil, mediada por IL-5, produce una eosinofilia que en la fase aguda es habitualmente marcada (20–60 % del recuento, con valores absolutos de 1.000 a &gt;5.000/µL; en series pediátricas se describen hasta 80 %). En la fase crónica la eosinofilia disminuye y puede estar ausente, por lo que su normalidad no descarta infección biliar establecida. Hay leucocitosis y anemia leve-moderada. Su normalización a los 2–3 meses del tratamiento es un marcador útil de respuesta.</p>
+<p><b>Perfil hepático.</b> En la fase aguda el daño es focal (túneles), por lo que las transaminasas son normales o se elevan poco (&lt;2–3 veces el LSN); una hipertransaminasemia &gt;10 veces el LSN no encaja y orienta a hepatitis viral, isquémica o tóxica. En la fase crónica el patrón es <b>colestásico</b>: FA y GGT elevadas (a menudo 2–5 veces el LSN) y bilirrubina directa elevada durante los episodios obstructivos, fluctuando según el parásito se desplace en el colédoco.</p>
+<p><b>Serología IgG anti-<i>Fasciola</i> (Fas2-ELISA, ELISA con productos ES o catepsina L1, Western blot).</b> Detecta anticuerpos desde las 2–4 semanas de la infección, es decir, mucho antes de que aparezcan huevos en las heces: es <b>la prueba diagnóstica de elección en fase aguda</b>. Fas2-ELISA S ~95 %, E 87–100 %. Puede haber reacción cruzada con otros helmintos (esquistosomas, hidátide, <i>Fasciolopsis</i>); el Western blot (bandas de 25–28 kDa de catepsina L) mejora la especificidad. Al no distinguir infección actual de pasada, debe interpretarse junto con la clínica y la imagen.</p>
+<p><b>Coproparasitológico seriado con técnicas de concentración.</b> Útil solo en fase crónica (después de 3–4 meses). Los huevos son escasos e intermitentes, por lo que el examen directo es poco sensible: se usan la <b>sedimentación rápida de Lumbreras</b> (más sensible) y <b>Kato-Katz</b> (cuantifica huevos por gramo de heces e intensidad de infección), con al menos 3 muestras en días distintos. El huevo de <i>Fasciola</i> es indistinguible del de <i>Fasciolopsis buski</i>; la epidemiología y la imagen ayudan a diferenciarlos. Si el paciente comió hígado de vacuno u ovino en los días previos, los huevos pueden ser “en tránsito” (<b>pseudofasciolasis</b>): repetir tras 3 días de dieta sin hígado.</p>
+<p><b>Coproantígeno (MM3-COPRO ELISA).</b> Detecta antígenos del parásito en heces, independientemente de la ovipostura. Es más sensible que la coprología, confirma infección <b>activa</b> (a diferencia de la serología) y se negativiza a las pocas semanas de la curación, por lo que es la mejor herramienta para control post tratamiento y para detectar <b>fracaso terapéutico/resistencia</b>.</p>
+<p><b>Ecografía abdominal.</b> Primer estudio de imagen por disponibilidad. En fase aguda muestra áreas hipoecogénicas, mal definidas y periféricas, a veces con hematoma subcapsular; es menos sensible que la TC para los túneles. En fase crónica es muy útil: <b>estructuras ecogénicas, foliáceas, sin sombra acústica y móviles</b> (a veces se ve el movimiento del parásito) en vesícula o colédoco, engrosamiento de la pared vesicular y dilatación de la vía biliar.</p>
+<p><b>TC abdominal con contraste.</b> Estudio de imagen más característico en fase aguda: <b>lesiones hipodensas múltiples, pequeñas (2–10 mm), en racimo, de disposición tubular/ramificada y subcapsular</b>, que se dirigen desde la cápsula hacia el hilio (signo de “túneles y cavernas”). Con el tiempo las lesiones cambian de localización (migración), lo que ayuda a diferenciarlas de metástasis o abscesos. Puede mostrar engrosamiento y realce capsular, hematoma subcapsular y adenopatías hiliares.</p>
+<p><b>RM / colangio-RM.</b> Las lesiones son hipointensas en T1 e hiperintensas en T2, con realce periférico. La colangio-RM detecta dilatación ductal y defectos de llenado lineales o en media luna (parásitos) en la fase crónica, sin radiación ni invasividad.</p>
+<p><b>CPRE.</b> Indicada en fase crónica con obstrucción biliar, colangitis o pancreatitis. Es diagnóstica (defectos de llenado; extracción del parásito vivo, que da diagnóstico de certeza) y terapéutica (esfinterotomía y extracción con balón/canastillo), y permite obtener bilis para buscar huevos.</p>
+
+<h3>6.5 Valores normales vs. hallazgo esperado</h3>
+<table>
+<tr><th>Parámetro</th><th>Valor normal</th><th>Hallazgo en fasciolasis aguda</th><th>Hallazgo en fasciolasis crónica</th></tr>
+<tr><td>Leucocitos</td><td>4.500–11.000/µL</td><td>12.000–25.000/µL</td><td>Normal (4.500–11.000/µL) o leve ↑</td></tr>
+<tr><td>Eosinófilos</td><td>&lt;500/µL (&lt;5 %)</td><td>1.000–&gt;5.000/µL (20–60 %, hasta 80 %)</td><td>500–1.500/µL (5–15 %) o normal</td></tr>
+<tr><td>Hemoglobina</td><td>12–16 g/dL (M), 13,5–17,5 g/dL (H)</td><td>10–12 g/dL</td><td>8–11 g/dL (ferropénica, sobre todo en niños)</td></tr>
+<tr><td>VHS</td><td>&lt;20 mm/h</td><td>40–100 mm/h</td><td>20–40 mm/h</td></tr>
+<tr><td>AST / ALT</td><td>&lt;40 U/L</td><td>40–120 U/L (normal o &lt;3× LSN)</td><td>40–80 U/L; ↑ transitorio en obstrucción</td></tr>
+<tr><td>Fosfatasa alcalina</td><td>40–130 U/L</td><td>Normal a 200 U/L</td><td>250–600 U/L (2–5× LSN)</td></tr>
+<tr><td>GGT</td><td>&lt;50 U/L</td><td>50–150 U/L</td><td>150–500 U/L</td></tr>
+<tr><td>Bilirrubina total / directa</td><td>&lt;1,2 / &lt;0,3 mg/dL</td><td>Normal (&lt;1,2 mg/dL)</td><td>2–8 mg/dL (directa predominante) en episodios obstructivos</td></tr>
+<tr><td>IgE total</td><td>&lt;100 UI/mL</td><td>200–1.000 UI/mL</td><td>100–300 UI/mL</td></tr>
+<tr><td>Serología Fas2-ELISA</td><td>Negativa</td><td>Positiva desde 2–4 sem</td><td>Positiva</td></tr>
+<tr><td>Huevos en heces</td><td>0 huevos/g</td><td>0 (período prepatente)</td><td>Habitualmente 24–400 hpg (Kato-Katz)*</td></tr>
+</table>
+<p class="legend">LSN: límite superior normal; hpg: huevos por gramo de heces; VHS: velocidad de sedimentación globular; M/H: mujer/hombre. *En zonas hiperendémicas se describen infecciones de alta intensidad (&gt;400 hpg), sobre todo en niños. Los rangos patológicos son valores típicos reportados en series clínicas; varían con la carga parasitaria y el tiempo de evolución.</p>
+
+<h3>6.6 Diagnóstico diferencial</h3>
+<table>
+<tr><th style="width:24%">Entidad</th><th style="width:36%">Lo que comparte</th><th>Discriminador clave</th></tr>
+<tr><td>Absceso hepático amebiano</td><td>Fiebre, dolor HD, hepatomegalia, lesión hipodensa</td><td>Lesión <b>única</b>, grande, redonda, lóbulo derecho; <b>sin eosinofilia</b>; serología <i>E. histolytica</i>; neutrofilia</td></tr>
+<tr><td>Absceso piógeno</td><td>Fiebre, dolor HD, lesiones hipodensas múltiples</td><td>Neutrofilia sin eosinofilia, PCR muy alta, hemocultivos (+), foco biliar/portal</td></tr>
+<tr><td>Toxocariasis visceral (larva migrans)</td><td>Eosinofilia marcada, hepatomegalia, lesiones hepáticas hipodensas</td><td>Niños con geofagia y perros; serología <i>Toxocara</i>; lesiones ovaladas sin patrón en túnel; sin fase biliar</td></tr>
+<tr><td>Metástasis hepáticas / colangiocarcinoma</td><td>Lesiones múltiples, colestasis</td><td>Sin eosinofilia ni fiebre; lesiones estáticas; primario conocido; CA 19-9</td></tr>
+<tr><td>Clonorquiasis / opistorquiasis</td><td>Colangiopatía parasitaria crónica, huevos en heces</td><td>Pescado crudo de agua dulce (Asia); huevos pequeños (~30 µm) con opérculo y hombros; parásitos pequeños en ductos intrahepáticos periféricos</td></tr>
+<tr><td>Hidatidosis hepática</td><td>Lesión quística hepática, eosinofilia leve, zona rural ganadera</td><td>Quiste con vesículas hijas/membrana flotante; serología <i>Echinococcus</i>; perros</td></tr>
+<tr><td>Coledocolitiasis</td><td>Cólico biliar, ictericia, colangitis</td><td>Cálculo con <b>sombra acústica</b> (el parásito no la tiene); sin eosinofilia</td></tr>
+</table>
+<p class="legend">HD: hipocondrio derecho; PCR: proteína C reactiva.</p>
+
+<!-- ============================================================ -->
+<h2 class="pb">7. Tratamiento</h2>
+
+<h3>7.1 Triclabendazol: fármaco de elección</h3>
+<p>El <b>triclabendazol</b> es el único fármaco recomendado por la OMS para la fasciolasis humana y el de elección en todas las fases (aprobado por la FDA en 2019 para ≥6 años). Es un benzimidazol halogenado que, a diferencia de otros, es <b>activo contra juveniles inmaduros y adultos</b>, por lo que sirve tanto en fase aguda como crónica. Su metabolito activo (sulfóxido) se une a la β-tubulina del parásito, altera los microtúbulos y daña el tegumento, inhibiendo además la síntesis proteica y la motilidad.</p>
+<table>
+<tr><th style="width:30%">Esquema</th><th>Dosis</th></tr>
+<tr><td><b>Estándar (OMS)</b></td><td><b>10 mg/kg VO dosis única</b>, administrada <b>con alimentos</b> (la comida, especialmente con grasa, aumenta 2–3 veces la absorción)</td></tr>
+<tr><td><b>Infección intensa o fracaso terapéutico</b></td><td>20 mg/kg en total: <b>2 dosis de 10 mg/kg separadas por 12–24 h</b> (es el esquema de la ficha FDA, Egaten®)</td></tr>
+<tr><td>Población pediátrica</td><td>Misma dosis por kg (≥6 años según ficha FDA; la OMS lo usa en quimioterapia preventiva escolar en zonas endémicas)</td></tr>
+</table>
+<p><b>Eficacia:</b> tasas de curación ~80–90 % con una dosis y &gt;90 % con dos dosis en la mayoría de las series.</p>
+<p><b>Efectos adversos:</b> generalmente leves y transitorios, en los primeros 2–7 días: <b>cólico biliar</b>, dolor abdominal, náuseas, sudoración, cefalea, urticaria, ictericia transitoria y elevación de enzimas hepáticas. El cólico biliar refleja la <b>expulsión de parásitos muertos o moribundos a través de la vía biliar</b> (es esperable y suele indicar respuesta); puede manejarse con antiespasmódicos y, si hay obstrucción persistente, CPRE. La ficha FDA advierte <b>prolongación del QT</b>: precaución con otros fármacos que lo prolongan y ECG basal en pacientes de riesgo.</p>
+<div class="box alert"><b>Error frecuente:</b> el <b>praziquantel</b>, eficaz contra casi todos los trematodos (esquistosomas, <i>Clonorchis</i>, <i>Paragonimus</i>), <b>NO es eficaz contra <i>Fasciola</i></b>. Tampoco albendazol ni mebendazol tienen eficacia adecuada.</div>
+
+<h3>7.2 Alternativas (si no hay triclabendazol o hay fracaso)</h3>
+<ul>
+  <li><b>Nitazoxanida:</b> 500 mg VO c/12 h × 7 días en adultos (niños 1–3 años 100 mg, 4–11 años 200 mg c/12 h × 7 días). Eficacia variable (~40–60 % en fase crónica en distintas series); alternativa de segunda línea.</li>
+  <li><b>Bitionol:</b> 30–50 mg/kg en días alternos × 10–15 dosis. Históricamente usado; actualmente de muy difícil disponibilidad.</li>
+  <li><b>Artesunato/artemetero:</b> resultados experimentales y ensayos pequeños con eficacia limitada; no recomendados de rutina.</li>
+</ul>
+
+<h3>7.3 Resistencia al triclabendazol</h3>
+<p>La resistencia está ampliamente documentada en ganado (Australia, Europa, Sudamérica) por el uso veterinario masivo, y se han reportado <b>fracasos terapéuticos en humanos</b> en Perú, Chile, Países Bajos y Turquía, entre otros. Ante coproantígeno o coprología persistentemente positivos tras 2 esquemas, se debe considerar resistencia, repetir con 2 dosis y evaluar alternativas en centro de referencia.</p>
+
+<h3>7.4 Manejo de complicaciones</h3>
+<ul>
+  <li><b>Colangitis / obstrucción biliar:</b> antibióticos según guías de colangitis (Tokio) + <b>CPRE con esfinterotomía y extracción de parásitos</b>, más triclabendazol para erradicar los parásitos restantes.</li>
+  <li><b>Fase aguda con reacción inflamatoria intensa:</b> algunos autores usan un ciclo corto de corticoides junto al antiparasitario; no hay evidencia sólida y nunca deben darse sin tratamiento antiparasitario.</li>
+  <li><b>Colecistitis:</b> colecistectomía con exploración de la vía biliar si persisten parásitos.</li>
+  <li><b>Anemia ferropénica:</b> suplementación de hierro, especialmente en niños.</li>
+  <li><b>Embarazo:</b> datos limitados en humanos; en general se difiere el tratamiento si la paciente está estable, y se trata cuando hay enfermedad sintomática significativa, evaluando riesgo-beneficio con especialista.</li>
+</ul>
+
+<h3>7.5 Seguimiento y criterios de curación</h3>
+<table>
+<tr><th style="width:30%">Parámetro</th><th>Comportamiento esperado tras tratamiento efectivo</th></tr>
+<tr><td>Síntomas</td><td>Mejoría en días a semanas (posible cólico biliar transitorio inicial)</td></tr>
+<tr><td>Eosinófilos</td><td>Descenso progresivo; normalización a los 2–3 meses</td></tr>
+<tr><td>Coproantígeno</td><td>Negativización en semanas: <b>mejor marcador de curación</b></td></tr>
+<tr><td>Coprología</td><td>Sin huevos a los 2–3 meses (≥3 muestras)</td></tr>
+<tr><td>Serología</td><td>Descenso lento; puede seguir positiva 6–12 meses o más (no usar sola como criterio de cura)</td></tr>
+<tr><td>Imagen</td><td>Las lesiones hepáticas involucionan en meses; pueden quedar cicatrices o calcificaciones</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>8. Prevención y control</h2>
+<ul>
+  <li><b>Individual:</b> no consumir berros, alfalfa ni otros vegetales acuáticos crudos de origen desconocido; cocinarlos (la cocción mata las metacercarias, el lavado y los desinfectantes comunes no son confiables). Hervir o tratar el agua de consumo en zonas endémicas.</li>
+  <li><b>Comunitario (enfoque “Una Salud”):</b> la OMS recomienda <b>quimioterapia preventiva con triclabendazol</b> (dosis única anual) en comunidades hiperendémicas (p. ej., Altiplano boliviano, Perú), tratamiento del ganado, control del caracol, saneamiento y educación sanitaria. Novartis dona triclabendazol a la OMS desde 2005.</li>
+  <li><b>Brotes:</b> ante un caso, estudiar a los convivientes que compartieron los alimentos (brotes familiares frecuentes).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 class="pb">9. Errores diagnósticos frecuentes y “¿qué no encaja?”</h2>
+<h3>9.1 Errores diagnósticos frecuentes</h3>
+<ol>
+  <li><b>Coproparasitológico negativo como “descarte”.</b> Hombre de 40 años con 6 semanas de fiebre, dolor en HD y 35 % de eosinófilos; el coprológico es negativo y se diagnostica “síndrome febril en estudio” o hepatitis. <i>Singularidad ignorada:</i> en fase aguda aún no hay huevos (prepatente 3–4 meses). <i>Diagnóstico perdido:</i> fasciolasis aguda; debió pedirse serología y TC.</li>
+  <li><b>Lesiones hepáticas múltiples tomadas como metástasis.</b> Mujer de 55 años con baja de peso y lesiones hipodensas múltiples en la TC; se programa biopsia o búsqueda de primario. <i>Singularidad ignorada:</i> eosinofilia, distribución subcapsular y morfología tubular que cambia de sitio entre estudios. <i>Diagnóstico perdido:</i> fasciolasis aguda (riesgo de cirugía innecesaria).</li>
+  <li><b>“Cálculo” biliar sin sombra acústica.</b> Paciente con cólico biliar e ictericia intermitente; la ecografía muestra imagen ecogénica en colédoco sin sombra posterior y se interpreta como barro biliar. <i>Singularidad ignorada:</i> imagen móvil, foliácea, sin sombra, procedente de zona endémica. <i>Diagnóstico perdido:</i> fasciolasis crónica (el parásito recidiva si no se da triclabendazol tras la CPRE).</li>
+  <li><b>Tratar con praziquantel o albendazol.</b> Se indica antiparasitario “de amplio espectro” ante huevo operculado grande en heces. <i>Singularidad ignorada:</i> <i>Fasciola</i> no responde a praziquantel. <i>Consecuencia:</i> persistencia de la infección y progresión a colangitis.</li>
+</ol>
+
+<h3>9.2 ¿Qué no encaja? — Singularidades diagnósticas</h3>
+<ul>
+  <li>Si hay <b>transaminasas &gt;10 veces el LSN</b> → la fasciolasis es menos probable, porque el daño es focal (trayectos) y no difuso. Considerar hepatitis viral aguda, tóxica o isquémica.</li>
+  <li>Si hay <b>lesión hepática única, grande y sin eosinofilia</b> → menos probable, porque los juveniles producen múltiples trayectos con respuesta Th2. Considerar absceso amebiano o piógeno.</li>
+  <li>Si los <b>huevos en heces son pequeños (~30 µm)</b> y el antecedente es <b>pescado crudo</b> en vez de vegetales → apunta a <i>Clonorchis</i>/<i>Opisthorchis</i>, no a <i>Fasciola</i>.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>10. ¿Cómo identifico esta enfermedad?</h2>
+<table>
+<tr><th style="width:28%">Característica</th><th>Hallazgo</th></tr>
+<tr><td>Paciente típico</td><td>Niño o adulto de zona rural ganadera/andina (Bolivia, Perú, Chile, Ecuador, Egipto), consumidor de berros o alfalfa crudos; brotes familiares</td></tr>
+<tr><td>Síntoma cardinal</td><td>Fiebre prolongada + dolor en hipocondrio derecho (aguda); cólico biliar con ictericia intermitente (crónica)</td></tr>
+<tr><td>Signo sello</td><td>Hepatomegalia dolorosa con puñopercusión positiva</td></tr>
+<tr><td>Laboratorio clave</td><td>Eosinofilia marcada (1.000–&gt;5.000/µL); serología Fas2-ELISA (+); en crónica, huevos operculados de 130–150 µm</td></tr>
+<tr><td>Imagen característica</td><td>TC: lesiones hipodensas subcapsulares, tubulares, en racimo, que migran (“túneles y cavernas”); eco: parásito móvil sin sombra en vía biliar</td></tr>
+<tr><td>Asociación clásica</td><td>Berros (<i>Nasturtium officinale</i>) crudos + ganado ovino/bovino + caracoles Lymnaeidae</td></tr>
+<tr><td>Ausencia característica</td><td><b>Huevos en heces en fase aguda</b> (a diferencia de otras parasitosis intestinales); <b>sombra acústica</b> en la imagen biliar (a diferencia de la litiasis)</td></tr>
+</table>
+
+<div class="box oneliner"><b>Regla nemotécnica:</b> “<b>Berros + Eosinófilos + Túneles</b> = Fasciola aguda; <b>Cólico + Ictericia que va y viene + imagen sin sombra</b> = Fasciola crónica. Y siempre: <b>TRIclabendazol, no PRAziquantel</b>.”</div>
+
+<h3>Para consolidar: estudia en paralelo con…</h3>
+<ul>
+  <li><b>Absceso hepático amebiano</b> — comparte fiebre, dolor en HD y lesión hepática hipodensa, pero es habitualmente <b>único, grande y sin eosinofilia</b>, con neutrofilia y serología para <i>E. histolytica</i>; se trata con metronidazol.</li>
+  <li><b>Toxocariasis visceral</b> — comparte eosinofilia marcada, hepatomegalia y lesiones hepáticas, pero ocurre en <b>niños con contacto con perros/geofagia</b>, no tiene fase biliar obstructiva y las lesiones no forman túneles subcapsulares; se trata con albendazol.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>11. Fuentes</h2>
+<ol class="src">
+  <li>World Health Organization. <i>Foodborne trematode infections</i> — Fact sheet. OMS, actualización vigente. https://www.who.int/news-room/fact-sheets/detail/foodborne-trematode-infections</li>
+  <li>Pan American Health Organization. <i>Fascioliasis — Fact sheet</i>. OPS, 2018. https://paho.org/sites/default/files/2018-cde-fascioliasis-factsheet-pub.pdf</li>
+  <li>Centers for Disease Control and Prevention. <i>Clinical Overview of Fasciola</i>. CDC, 2024. https://www.cdc.gov/liver-flukes/hcp/clinical-overview-fasciola/</li>
+  <li>Caravedo MA, Cabada MM. Human fascioliasis: current epidemiological status and strategies for diagnosis, treatment, and control. <i>Research and Reports in Tropical Medicine</i>. 2020;11:149–158. https://pmc.ncbi.nlm.nih.gov/articles/PMC7705270</li>
+  <li>Gandhi P, Schmitt EK, Chen CW, et al. Triclabendazole in the treatment of human fascioliasis: a review. <i>Trans R Soc Trop Med Hyg</i>. 2019;113(12):797–804. https://academic.oup.com/trstmh/article/113/12/797/5602280</li>
+  <li>Mas-Coma S, Valero MA, Bargues MD. Human and animal fascioliasis: origins and worldwide evolving scenario. <i>Clin Microbiol Rev</i>. 2022;35(4):e00088-19.</li>
+  <li>Espinoza JR, Maco V, Marcos L, et al. Evaluation of Fas2-ELISA for the serological detection of <i>Fasciola hepatica</i> infection in humans. <i>Am J Trop Med Hyg</i>. 2007;76(5):977–982.</li>
+  <li>Valero MA, Periago MV, Pérez-Crespo I, et al. Field evaluation of a coproantigen detection test for fascioliasis diagnosis and surveillance in human hyperendemic areas of Andean countries. <i>PLoS Negl Trop Dis</i>. 2012;6(9):e1812. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3441400/</li>
+  <li>Martínez-Sernández V, et al. Rapid enhanced MM3-COPRO ELISA for detection of <i>Fasciola</i> coproantigens. <i>PLoS Negl Trop Dis</i>. 2016;10(7):e0004872. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4954672/</li>
+  <li>U.S. Food and Drug Administration. <i>Egaten (triclabendazole) tablets — Prescribing information</i>. FDA, 2019.</li>
+  <li>Marcos LA, Terashima A, Gotuzzo E. Update on hepatobiliary flukes: fascioliasis, opisthorchiasis and clonorchiasis. <i>Curr Opin Infect Dis</i>. 2008;21(5):523–530.</li>
+  <li>Kaya M, Beştaş R, Çetin S. Clinical presentation and management of <i>Fasciola hepatica</i> infection: single-center experience. <i>World J Gastroenterol</i>. 2011;17(44):4899–4904.</li>
+</ol>
+
+</body>
+</html>
