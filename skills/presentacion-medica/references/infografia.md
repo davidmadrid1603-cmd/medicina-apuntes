@@ -38,7 +38,7 @@ Spec mínimo:
 ```
 - Con `src` existente, la imagen se incrusta. La ruta es relativa al spec.
 - Sin `src` (o si el archivo no existe), queda un **hueco marcado "IMAGEN N"** con la descripción y el número entra en la lista de pendientes.
-- `shape`: `circle`, `rounded`, `blob` (mancha orgánica) o `hexi` (solo en hexgallery).
+- `shape`: `circle`, `rounded`, `blob` (mancha orgánica), `hexi` (solo en hexgallery) o `full`: la imagen entera, sin recortar y con su propio alto. Úsalo para ilustraciones vectoriales propias (ciclos, esquemas): con `rounded` el bloque `image` las corta a 380 px.
 - `pos`: `object-position` para encuadrar caras.
 
 ---
@@ -64,6 +64,9 @@ Spec mínimo:
 | `hexgallery` | `items[{image, label, color}]` (3-5) | Galería de imágenes en hexágonos alternados |
 | `checklist` | `title`, `items[]` | Recomendaciones o criterios |
 | `callout` | `title`, `text`, `icon`, `color`, `variant` | Alerta o mensaje clave. `variant`: `barra` (por defecto: tarjeta blanca con barra lateral gruesa e ícono en círculo), `solido` (bloque rojo, solo para una emergencia vital), `etiqueta` (sello lateral con `label`), `franjas`, `linea` |
+| `rueda` | `center{kicker, title, text, color}`, `items[{title, text, icon, color}]` (3-6; 4 queda en diagonales) | Síndrome o concepto central (tétrada, criterios, pilares del tratamiento): círculo oscuro con anillo punteado y círculos grandes de color con ícono; el texto va afuera. `text` admite una lista de líneas. Dibujo aprobado (triquinosis) |
+| `embudo` | `items[{label, tag, text}]` (3-7), `groups[{label, text, from, to, color}]`, `footer` | De la sospecha a la confirmación: niveles que se estrechan y se oscurecen. `groups` dibuja llaves a la derecha sobre los niveles `from`–`to` (índices desde 0), p. ej. caso probable/confirmado; usa `
+` o listas para partir líneas. Dibujo aprobado (triquinosis) |
 | `flow` | `items[]` (2-5) | Cadena corta de pasos en píldoras con flechas |
 | `table` | `head[]`, `rows[[]]`, `legend` | Tabla breve (≤6 filas); la primera columna va en negrita |
 | `image` | `image`, `side` (true = imagen + texto), `title`, `bullets[]`, `caption` | Imagen destacada |
@@ -72,8 +75,15 @@ Spec mínimo:
 | `row` | `cols[bloques]`, `widths[]` | Pone bloques lado a lado (p. ej. `chart` + `checklist`) |
 | `footer` | `source`, `authors[]`, `references[]` | Pie oscuro con la fuente en píldora, autores y referencias |
 
+## Ritmo visual (lo revisa el control de calidad)
+- **Cada sección necesita al menos un ancla visual:** una ilustración (`image`), un gráfico (`chart`, `bars`, `donuts`, `embudo`, `rueda`), una cifra (`hero`, `stats`, `chevrons`) o una banda de color. Si no la tiene, el motor avisa: `Ritmo: la sección … no tiene ancla visual`.
+- **No más de 2 bloques planos seguidos** (`cards` sin imagen, `checklist`, `table`, `flow`, `note`, `versus`, `timeline`). Al tercero el motor avisa.
+- **Primero las ilustraciones, después los huecos de foto.** Antes de dejar un hueco "IMAGEN N", dibuja como SVG lo que sí se puede dibujar: el ciclo de vida, el mecanismo, el algoritmo diagnóstico, la tétrada. Los huecos quedan para lo que solo una foto real muestra: lesiones, frotis, biopsias, imágenes radiológicas.
+- La mitad inferior de un póster tiende a apagarse (diagnóstico y tratamiento son listas). Reparte desde el inicio: `embudo` en diagnóstico; `stats` con las dosis y `chevrons` en tratamiento; `wave` entre secciones.
+
 ## Recetas según el tipo de tema
 - **Historia o descubrimientos:** `header` (imagen o `bigNumber`) → `intro` → `milestones` con retratos → `timeline` → `footer`.
 - **Actualización de guía (2017 → 2025):** `header` → `intro` → `timeline` → `versus` → `cards` por comorbilidad → `callout` → `footer`.
 - **Enfermedad o salud pública:** `header` → `intro` → `stats` + `pictogram` → `donuts` o `chart` → `milestones` (diagnóstico) → `chevrons` → `callout` → `checklist` → `footer`.
+- **Enfermedad infecciosa o parasitaria (ciclo, patogenia, clínica, diagnóstico, tratamiento):** `header` con la silueta del agente → `intro` → ciclo de vida como `image` `full` + `chevrons` con los tiempos → patogenia en `cards` por fase + esquema `full` + `callout` → clínica con `hero` (incubación) y `rueda` (síndrome) + `cards` con fotos → diagnóstico con `embudo` + `milestones` con fotos → tratamiento con `stats` (dosis) + `cards` + `chevrons` (eficacia por fase) + `callout` → `footer`. `wave` entre secciones. Ejemplo resuelto: triquinosis (Infectología, dic 2026).
 - **Intervención (ejercicio, dieta):** `header` → `stats` → `chart` con zonas (dosis-respuesta) → `cards` con `tag` (tipos y dosis) → `checklist` → `callout` → `footer`.

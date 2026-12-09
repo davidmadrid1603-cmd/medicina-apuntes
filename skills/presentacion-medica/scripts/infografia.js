@@ -163,6 +163,59 @@ B.footer = (b) => `<footer class="ftr">${b.source ? `<div class="src"><b>Fuente:
   ${b.references ? `<div class="refs"><h5>Referencias</h5>${b.references.map((r, k) => `<p>${k + 1}. ${esc(r)}</p>`).join('')}</div>` : ''}</div></footer>`;
 B.wave = (b) => `<svg class="wave" viewBox="0 0 1080 60" preserveAspectRatio="none"><path d="M0,30 C180,60 360,0 540,30 C720,60 900,0 1080,30 L1080,60 L0,60 Z" style="fill:${col(b.color, 'var(--p)')}" opacity="${b.opacity || .12}"/></svg>`;
 B.hero = (b) => `<div class="hero" style="${cc(b.color, 'var(--s)')}"><div class="herov">${esc(b.value)}</div><div class="herot">${b.kicker ? `<div class="herok">${esc(b.kicker)}</div>` : ''}<p>${md(b.text)}</p></div>${b.icon ? `<div class="heroi">${icon(b.icon)}</div>` : ''}</div>`;
+// ---------- Bloques dibujados en SVG (rueda, embudo) ----------
+// Geometría copiada de las ilustraciones aprobadas de la infografía de triquinosis (dic 2026).
+const sx = (s) => esc(String(s ?? ''));
+const ST = (x, y, txt, o = {}) => `<text x="${x}" y="${y}" font-family="Inter, Poppins, sans-serif" font-size="${o.s || 24}" font-weight="${o.w || 500}" fill="${o.f || '#' + T.ink}" text-anchor="${o.a || 'start'}">${sx(txt)}</text>`;
+const SL = (x, y, arr, o = {}) => [].concat(arr || []).flatMap(t => String(t).split('\n')).map((t, i) => ST(x, y + i * (o.lh || (o.s || 24) * 1.25), t, o)).join('');
+const nl = (t) => [].concat(t || []).flatMap(x => String(x).split('\n')).length;
+function svgIcon(name, x, y, s, fill) {
+  const m = icon(name, 'x'); if (!m) return '';
+  const i = m.indexOf('>'), head = m.slice(0, i).replace(/ (fill|stroke|height|width|style|color|stroke-width|class|aria-hidden)="[^"]*"/g, '');
+  return (head + m.slice(i)).replace('<svg', `<svg x="${x}" y="${y}" width="${s}" height="${s}" fill="${fill}" color="${fill}"`);
+}
+const hx = (c) => '#' + hexOf(c);
+const toWhite = (h, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - k) + 255 * k).toString(16).padStart(2, '0')).join('');
+const between = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+// tono legible sobre blanco (≥ 3:1 para títulos grandes): oscurece hacia la tinta si hace falta
+const legible = (c, min = 3) => { const h = hexOf(c); let k = 0, x = h; while (1.05 / (lum(x) + .05) < min && k < 1) { k += .1; x = mix(h, k); } return '#' + x; };
+const svgBox = (W, H, inner, cls) => `<div class="svgb ${cls}"><svg viewBox="0 0 ${W} ${H}" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" rx="28" fill="#FFFDFC"/>${inner}</svg></div>`;
+
+// Rueda: concepto central (círculo oscuro con anillo punteado) y 3-6 círculos grandes de color con ícono; el texto va afuera
+const RCOL = ['var(--em)', 'var(--p)', 'var(--s)', 'var(--a)', 'var(--p2)', 'var(--s)'];
+B.rueda = (b) => {
+  const n = b.items.length, four = n === 4, W = 1100, H = four ? 640 : 800, cx = 550, cy = H / 2, c0 = b.center || {};
+  const pos = four ? [[380, 130], [720, 130], [380, 510], [720, 510]]
+    : b.items.map((_, k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / n; return [cx + 250 * Math.cos(a), cy + 280 * Math.sin(a)]; });
+  const cs = b.items.map((i, k) => hx(col(i.color, RCOL[k % 6]))), ctr = hx(col(c0.color, 'var(--p2)')), soft = toWhite(T.s, .6);
+  let s = pos.map(([x, y], k) => `<path d="M${cx},${cy} L${x.toFixed(1)},${y.toFixed(1)}" stroke="${cs[k]}" stroke-width="10" stroke-linecap="round" opacity=".35"/>`).join('');
+  s += `<circle cx="${cx}" cy="${cy}" r="150" fill="${toWhite(T.s, .88)}" stroke="#${T.s}" stroke-width="4" stroke-dasharray="12 10"/><circle cx="${cx}" cy="${cy}" r="118" fill="${ctr}"/>`;
+  const on = onc(ctr), sub = on === '#fff' || on === '#ffffff' ? soft : '#' + T.ink;
+  s += (c0.kicker ? ST(cx, cy - 18, String(c0.kicker).toUpperCase(), { a: 'middle', w: 800, s: 30, f: sub }) : '') + ST(cx, cy + (c0.kicker ? 26 : 12), String(c0.title || '').toUpperCase(), { a: 'middle', w: 900, s: 40, f: on }) + (c0.text ? ST(cx, cy + 60, c0.text, { a: 'middle', w: 600, s: 22, f: sub }) : '');
+  b.items.forEach((i, k) => { const [x, y] = pos[k], c = cs[k], right = x >= cx - 5, tx = right ? x + 115 : x - 115, lines = nl(i.text);
+    s += `<circle cx="${x}" cy="${y}" r="92" fill="#fff"/><circle cx="${x}" cy="${y}" r="80" fill="${c}"/>` + svgIcon(i.icon, x - 40, y - 40, 80, onc(c));
+    const y0 = y - 14 - (lines - 1) * 14 + 14;
+    s += ST(tx, y0 - 14, String(i.title).toUpperCase(), { a: right ? 'start' : 'end', w: 900, s: 30, f: legible(c) }) + SL(tx, y0 + 18, i.text, { a: right ? 'start' : 'end', s: 22, lh: 28 }); });
+  return svgBox(W, H, s, 'rueda');
+};
+
+// Embudo: niveles que se estrechan y se oscurecen (de la sospecha a la confirmación) con llaves laterales opcionales
+B.embudo = (b) => {
+  const n = b.items.length, groups = b.groups || [], W = 1100, cx = groups.length ? 450 : 550, top = 40, Hl = 104, G = 10, W0 = 860, W1 = 290;
+  const Hd = top + n * (Hl + G) - G + (b.footer ? 76 : 40);
+  const stops = [toWhite(T.s, .75), toWhite(T.s, .5), toWhite(T.s, .2), '#' + T.s, '#' + T.p, '#' + T.p2];
+  const ramp = (t) => { const u = t * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(u)); return between(stops[i].slice(1), stops[i + 1].slice(1), u - i); };
+  const w = (k) => W0 - (W0 - W1) * k / n;
+  let s = b.items.map((it, i) => { const y = top + i * (Hl + G), a = w(i) / 2, c = w(i + 1) / 2, fill = ramp(n > 1 ? i / (n - 1) : 0), tc = onc(fill);
+    return `<path d="M${cx - a},${y} L${cx + a},${y} L${cx + c},${y + Hl} L${cx - c},${y + Hl} Z" fill="${fill}"/>` +
+      ST(cx, y + (it.text ? 46 : 62), String(it.label).toUpperCase() + (it.tag ? ' · ' + String(it.tag).toUpperCase() : ''), { a: 'middle', w: 900, s: 26, f: tc }) +
+      (it.text ? ST(cx, y + 78, it.text, { a: 'middle', w: 500, s: 21, f: tc }) : ''); }).join('');
+  groups.forEach((g, k) => { const y1 = top + g.from * (Hl + G), y2 = top + (g.to + 1) * (Hl + G) - G, x = 900, c = legible(col(g.color, k % 2 ? 'var(--p2)' : 'var(--s)')), lab = nl(g.label);
+    s += `<path d="M${x},${y1} L${x + 16},${y1} L${x + 16},${y2} L${x},${y2}" fill="none" stroke="${c}" stroke-width="4"/>` +
+      SL(x + 32, (y1 + y2) / 2 - 30 - (lab - 2) * 15, g.label, { w: 900, s: 26, f: c, lh: 30 }) + SL(x + 32, (y1 + y2) / 2 + 40 - (lab < 2 ? 30 : 0), g.text, { s: 20, f: '#5C4448', lh: 25 }); });
+  if (b.footer) s += ST(cx, Hd - 24, b.footer, { a: 'middle', s: 20, w: 600, f: '#5C4448' });
+  return svgBox(W, Hd, s, 'embudo');
+};
 function render(b) { if (!B[b.type]) throw new Error('Bloque desconocido: ' + b.type); return B[b.type](b); }
 
 // ---------- Fuentes embebidas ----------
@@ -312,6 +365,8 @@ figcaption{font-size:14px;color:#5b6270;margin-top:6px;font-style:italic}
 .row{display:grid;gap:26px;align-items:stretch}.rc{display:flex;flex-direction:column;gap:22px}.rc>*{flex:1}
 .wave{display:block;width:calc(100% + 104px);margin:-20px -52px;height:60px}
 /* Imágenes */
+.img.full{height:auto!important;max-height:none!important;object-fit:contain;background:none;border-radius:20px;box-shadow:0 6px 0 rgba(0,0,0,.06)}
+.svgb{margin:var(--sp2) 0;border-radius:28px;box-shadow:0 6px 0 rgba(0,0,0,.06);line-height:0}.svgb svg{display:block}.svgb text{stroke:none!important;paint-order:normal!important}
 .img{display:block;object-fit:cover;background:#e8edf3}.circle{border-radius:50%;aspect-ratio:1}.rounded{border-radius:20px}
 .blob{border-radius:62% 38% 54% 46%/48% 58% 42% 52%}
 .ph{display:grid;place-items:center;text-align:center;border:4px dashed color-mix(in srgb,var(--p) 55%,transparent)!important;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--p) 6%,#fff) 0 12px,#fff 12px 24px)!important;color:var(--p2);padding:10px}
@@ -343,7 +398,8 @@ const SHAPES = {
 
 Object.assign(SHAPES, {
   giardia: 'M25,4 C35,4 40,14 40,24 C40,34 33,42 25,46 C17,42 10,34 10,24 C10,14 15,4 25,4 Z M16,18 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M26,18 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M21,31 L29,31 M22,45 C20,48 16,49 12,48 M28,45 C30,48 34,49 38,48 M11,28 C6,30 4,34 3,39 M39,28 C44,30 46,34 47,39',
-  trichinella: 'M3,25 C10,11 40,11 47,25 C40,39 10,39 3,25 Z M25,25 m-3,0 a3,3 0 1,1 6,0 a7,6 0 1,1 -13,0 a10,8 0 1,1 19,0 a13,9 0 1,1 -25,1',
+  trichinella: 'M27.0,25.8 L27.0,26.2 L26.8,26.6 L26.5,27.0 L26.0,27.3 L25.5,27.6 L24.8,27.8 L24.0,27.9 L23.1,27.9 L22.3,27.8 L21.4,27.5 L20.7,27.0 L20.0,26.5 L19.4,25.8 L19.1,25.0 L18.9,24.2 L19.0,23.3 L19.3,22.4 L19.9,21.5 L20.7,20.7 L21.8,20.0 L23.1,19.5 L24.5,19.1 L26.0,18.9 L27.6,19.0 L29.2,19.3 L30.7,19.8 L32.1,20.6 L33.4,21.6 L34.3,22.7 L35.0,24.0 L35.3,25.5 L35.3,26.9 L34.8,28.4 L34.0,29.8 L32.8,31.1 L31.2,32.2 L29.4,33.2 L27.3,33.8 L25.0,34.2 L22.7,34.2 L20.3,33.9 L18.0,33.2 L15.8,32.3 L13.9,31.0 L12.4,29.4 L11.3,27.6 L10.6,25.7 L10.4,23.7 L10.7,21.6 L11.6,19.6 L13.0,17.7 L14.9,16.0 L17.2,14.6 L19.9,13.6 L22.9,12.9 L26.0,12.6 L29.2,12.8 L32.3,13.4 L35.3,14.5 L38.0,16.0 L40.2,17.8 L42.0,20.0 L43.3,22.4 L43.9,25.0 L43.8,27.6 L43.0,30.2 L41.6,32.7 L39.5,35.0 L36.9,37.0 L33.7,38.6 L30.2,39.8 L26.4,40.4 L22.4,40.5 L18.4,40.1 L14.6,39.1 L11.0,37.5 L7.9,35.5 L5.3,33.0 L3.4,30.2 L2.2,27.2',
+  trichinella_adulto: 'M5,42 C8,28 16,26 20,32 C24,38 30,38 32,28 C34,18 40,12 46,10 M44,8 a2.5,2.5 0 1,1 3,4',
   taenia: 'M25,4 C33,4 37,10 37,16 C37,22 33,26 25,26 C17,26 13,22 13,16 C13,10 17,4 25,4 Z M16,15 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M28,15 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M20,6 L18,2 M25,4 L25,0 M30,6 L32,2 M22,26 L22,30 M28,26 L28,30 M19,30 L31,30 L32,36 L18,36 Z M17,36 L33,36 L34,43 L16,43 Z M15,43 L35,43 L36,50 L14,50 Z',
   plasmodio: 'M5,25 a20,17 0 1,0 40,0 a20,17 0 1,0 -40,0 M21,24 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 M31,17 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0',
   ameba: 'M14,10 C20,4 26,10 30,8 C38,4 46,12 42,20 C40,24 46,28 42,34 C38,42 28,38 24,44 C18,48 8,42 10,34 C11,28 4,26 6,20 C8,14 10,12 14,10 Z M20,25 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M30,18 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0',
@@ -355,7 +411,7 @@ Object.assign(SHAPES, {
 });
 // Patología -> silueta de cabecera + motivos de fondo (se detecta por palabras del título; se puede forzar en el spec)
 const PATHO = [
-  [/fasciol/i, 'fasciola', ['fasciola', 'huevo', 'GiSnail']], [/triquin|trichin/i, 'trichinella', ['trichinella', 'lombriz']],
+  [/fasciol/i, 'fasciola', ['fasciola', 'huevo', 'GiSnail']], [/triquin|trichin/i, 'trichinella', ['trichinella', 'trichinella_adulto', 'trichinella']],
   [/tenia|taenia|cisticerc/i, 'taenia', ['taenia', 'quiste', 'huevo']], [/giardi/i, 'giardia', ['giardia', 'quiste']],
   [/malaria|paludismo|plasmod/i, 'plasmodio', ['plasmodio', 'eritrocito', 'mosquito']], [/ameb/i, 'ameba', ['ameba', 'quiste']],
   [/tubercul|\btb\b|micobact/i, 'bacilo', ['bacilo', 'alveolo']], [/dengue|zika|chikung/i, 'mosquito', ['mosquito', 'virus', 'gota']],
@@ -458,6 +514,21 @@ body{background:#FBF9F5!important;font-family:Poppins}
 .ph{border-width:2px!important;border-style:solid!important;background:#EFECE6!important;border-color:#00000018!important}`
 };
 
+// Ritmo visual: cada sección necesita un ancla (ilustración, gráfico, cifra o banda de color) y no más de 2 bloques planos seguidos
+const ANCLA = ['image', 'hero', 'stats', 'donuts', 'bars', 'chart', 'pictogram', 'rueda', 'embudo', 'hexgallery', 'milestones', 'chevrons'];
+const PLANO = ['cards', 'checklist', 'table', 'flow', 'note', 'versus', 'timeline'];
+function ritmo(blocks) {
+  const out = [], conImg = (b) => b.type === 'cards' && b.items.some(i => i.image);
+  let sec = null, own = [], run = [];
+  const cierra = () => { if (sec && own.length && !sec.band && !own.some(x => ANCLA.includes(x.type) || conImg(x))) out.push(`Ritmo: la sección "${sec.title}" no tiene ancla visual (ilustración, gráfico, cifra o banda de color)`); };
+  for (const b of blocks.flatMap(x => x.type === 'row' ? x.cols : [x])) {
+    if (b.type === 'section') { cierra(); sec = b; own = []; run = []; continue; }
+    if (['header', 'footer', 'wave'].includes(b.type)) continue;
+    own.push(b); run = PLANO.includes(b.type) && !conImg(b) ? run.concat(b.type) : [];
+    if (run.length === 3) out.push(`Ritmo: 3 bloques planos seguidos en "${sec?.title || 'inicio'}" (${run.join(' → ')}); intercala una imagen, una cifra o un bloque de color`);
+  }
+  cierra(); return out;
+}
 async function main() {
   const [specPath, outBase] = process.argv.slice(2);
   if (!specPath || !outBase) { console.error('Uso: node infografia.js spec.json /ruta/salida/nombre'); process.exit(1); }
@@ -508,7 +579,7 @@ async function main() {
     for (const el of document.querySelectorAll('.wrap *')) {
       const cs = getComputedStyle(el); const isSvgText = el.tagName === 'text';
       const hasText = isSvgText || [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-      if (!hasText || el.closest('.ph,.hdr') || cs.display === 'none') continue;
+      if (!hasText || el.closest('.ph,.hdr,.svgb') || cs.display === 'none') continue;
       const fg = rgb(isSvgText ? cs.fill : cs.color); if (fg.length < 3 || (fg[3] ?? 1) < .5) continue;
       const bg = bgOf(isSvgText ? el.closest('div') : el); const a = L(fg.slice(0, 3)), b = L(bg);
       const ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05); const big = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.6 && +cs.fontWeight >= 700);
@@ -516,6 +587,7 @@ async function main() {
     }
     return [...new Set(out)];
   });
+  qa.push(...ritmo(spec.blocks));
   console.log(qa.length ? 'CONTROL DE CALIDAD:\n  ' + qa.join('\n  ') : 'CONTROL DE CALIDAD: sin desbordes ni textos bajo el mínimo');
   await browser.close();
   console.log(`OK: ${outBase}.png (${W}x${h}px @${spec.scale || 2}x), .pdf, .html`);

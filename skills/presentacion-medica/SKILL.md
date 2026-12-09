@@ -36,7 +36,7 @@ Igual que en la presentación (ver sección 1): el contenido lo da el usuario o 
 <skill>/scripts/setup.sh                       # una vez: dependencias y fuentes de póster
 node <skill>/scripts/infografia.js spec.json /ruta/salida/nombre
 ```
-Escribe el `spec.json` en el scratchpad, partiendo del ejemplo completo `scripts/ejemplo-infografia.json` (litiasis renal, usa casi todos los bloques). El motor imprime un **CONTROL DE CALIDAD** (desbordes, texto chico, contraste WCAG) y avisa si baja una banda oscura: corrige todo aviso. Después revisa el PNG por partes: recórtalo en tramos de unos 1000 px de alto con PIL y mira cada tramo. Busca tarjetas con huecos vacíos, desequilibrios y lo que el control no ve. Corrige el spec y vuelve a renderizar.
+Escribe el `spec.json` en el scratchpad, partiendo del ejemplo completo `scripts/ejemplo-infografia.json` (litiasis renal, usa casi todos los bloques). El motor imprime un **CONTROL DE CALIDAD** (desbordes, texto chico, contraste WCAG y ritmo visual: secciones sin ancla o 3 bloques planos seguidos) y avisa si baja una banda oscura: corrige todo aviso. Después revisa el PNG por partes: recórtalo en tramos de unos 1000 px de alto con PIL y mira cada tramo. Busca tarjetas con huecos vacíos, desequilibrios y lo que el control no ve. Corrige el spec y vuelve a renderizar. **Dibuja primero las ilustraciones vectoriales del tema** (ciclo, mecanismo, algoritmo) y deja huecos de foto solo para lo que exige una imagen real.
 
 ## I-4. Imágenes: el flujo con el usuario
 El motor **no genera ilustraciones**. Usa íconos, gráficos e imágenes reales que aporte el usuario.

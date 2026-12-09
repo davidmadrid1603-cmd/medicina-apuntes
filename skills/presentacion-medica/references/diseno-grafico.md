@@ -54,6 +54,7 @@ Cada nivel se distingue por **tamaño** (relación ≥1.5× entre niveles), **pe
 
 ## 8. Ritmo y respiración
 - Alterna bloques densos (tabla, gráfico) con bloques ligeros (cifra, nota, imagen). Dos tablas seguidas cansan.
+- **Cada sección lleva un ancla visual** (ilustración, gráfico, cifra grande o banda de color) y nunca más de 2 bloques planos seguidos. Si la mitad de abajo solo tiene tarjetas blancas, la pieza "se apaga": es el defecto más visible y el que más notan los lectores. El motor lo revisa en el control de calidad.
 - Deja aire: alrededor de un 30 % de la superficie sin texto (fondo, márgenes, interlineado).
 - Largo ideal de un póster: entre 3000 y 4500 px de alto a 1080 px de ancho (5-7 secciones). Más que eso es un documento, no una infografía.
 
