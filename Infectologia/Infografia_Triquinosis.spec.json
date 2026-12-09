@@ -1,0 +1,293 @@
+{
+ "title": "Triquinosis",
+ "theme": "infecto-gram",
+ "style": "pop",
+ "background": "motif",
+ "blocks": [
+  {
+   "type": "header",
+   "style": "diagonal",
+   "kicker": "Zoonosis tisulares y alimentarias · Grupo 2",
+   "pill": "Triquinosis",
+   "title": "la larva que se muda a tu músculo",
+   "subtitle": "Trichinella spiralis · ciclo, patogenia, clínica, diagnóstico y tratamiento",
+   "image": {
+    "need": "Larva de Trichinella enrollada dentro de la célula nodriza (biopsia muscular H-E o triquinoscopía)",
+    "shape": "circle",
+    "size": "800×800 px"
+   }
+  },
+  {
+   "type": "intro",
+   "icon": "GiSausage",
+   "text": "Se adquiere al comer **carne de cerdo o de caza cruda o poco cocida**, sobre todo embutidos caseros. Llega en **brotes**: varias personas que comieron la misma carne.",
+   "color": "P"
+  },
+  {
+   "type": "section",
+   "num": "1",
+   "title": "¿Cómo completa su ciclo?",
+   "subtitle": "Directo: el mismo hospedero es definitivo e intermediario"
+  },
+  {
+   "type": "chevrons",
+   "items": [
+    {
+     "value": "Día 0",
+     "label": "Come carne con larvas L1; el ácido gástrico las libera"
+    },
+    {
+     "value": "1–2 días",
+     "label": "Adultos en el intestino delgado"
+    },
+    {
+     "value": "Día 5–7",
+     "label": "Las hembras paren larvas"
+    },
+    {
+     "value": "Sem 1–4",
+     "label": "Migran por linfa y sangre"
+    },
+    {
+     "value": "Día 15–20",
+     "label": "Célula nodriza en el músculo",
+     "color": "P2"
+    }
+   ]
+  },
+  {
+   "type": "note",
+   "text": "El humano es un callejón sin salida: el ciclo solo sigue si otro carnívoro come ese músculo",
+   "align": "right"
+  },
+  {
+   "type": "section",
+   "num": "2",
+   "title": "¿Cómo daña?",
+   "subtitle": "Tres fases, tres lesiones",
+   "color": "S",
+   "band": "tint"
+  },
+  {
+   "type": "cards",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "GiStomach",
+     "title": "Intestinal",
+     "lines": [
+      "Adultos invaden el epitelio",
+      "Respuesta **Th2** e IgE los expulsan en semanas"
+     ],
+     "tag": "Enteritis",
+     "color": "P"
+    },
+    {
+     "icon": "GiBlood",
+     "title": "Migración",
+     "lines": [
+      "Larvas recorren capilares de todo el cuerpo",
+      "Antígenos ES → **eosinofilia** e IgE alta"
+     ],
+     "tag": "Vasculitis",
+     "color": "S"
+    },
+    {
+     "icon": "GiMuscleUp",
+     "title": "Muscular",
+     "lines": [
+      "La larva reprograma la fibra: **célula nodriza** con capilares y cápsula",
+      "Daño de fibras → CPK y LDH altas"
+     ],
+     "tag": "Miositis",
+     "color": "P2"
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "icon": "FaHeartPulse",
+   "title": "Lo que mata",
+   "text": "Las larvas pasan por **corazón y SNC** sin poder enquistarse ahí: **miocarditis** y **encefalitis** son las complicaciones mortales."
+  },
+  {
+   "type": "section",
+   "num": "3",
+   "title": "¿Cómo se presenta?",
+   "subtitle": "Primero el intestino, después todo el cuerpo"
+  },
+  {
+   "type": "hero",
+   "value": "1–2 sem",
+   "kicker": "Incubación",
+   "text": "cuanto **más corta**, más grave: indica mayor carga de larvas",
+   "icon": "FaClock",
+   "color": "P"
+  },
+  {
+   "type": "flow",
+   "items": [
+    "Sem 1 · diarrea, dolor abdominal",
+    "Sem 2–6 · fase sistémica",
+    "Sem 6+ · mialgias y fatiga por meses"
+   ]
+  },
+  {
+   "type": "cards",
+   "cols": 2,
+   "items": [
+    {
+     "icon": "FaThermometer",
+     "title": "Fiebre",
+     "lines": [
+      "Puede ser alta"
+     ],
+     "color": "P"
+    },
+    {
+     "icon": "GiMuscleUp",
+     "title": "Mialgias",
+     "lines": [
+      "Maseteros, extraoculares, diafragma"
+     ],
+     "color": "S"
+    },
+    {
+     "icon": "FaEye",
+     "title": "Edema periorbitario",
+     "lines": [
+      "+ hemorragias en astilla y subconjuntivales"
+     ],
+     "color": "S"
+    },
+    {
+     "icon": "FaVial",
+     "title": "Eosinofilia",
+     "lines": [
+      "**> 20 %**, pico en semanas 2–4"
+     ],
+     "color": "P"
+    }
+   ]
+  },
+  {
+   "type": "note",
+   "text": "La tétrada: fiebre + mialgias + edema periorbitario + eosinofilia"
+  },
+  {
+   "type": "section",
+   "num": "4",
+   "title": "¿Cómo lo confirmo?",
+   "subtitle": "Epidemiología + clínica + laboratorio",
+   "color": "S",
+   "band": "tint"
+  },
+  {
+   "type": "milestones",
+   "items": [
+    {
+     "tag": "La pista",
+     "title": "Laboratorio general",
+     "text": "**Eosinofilia > 20 %** (hasta 50 %) y **CPK, LDH** elevadas por la miositis.",
+     "color": "P"
+    },
+    {
+     "tag": "De elección",
+     "title": "Serología ELISA-ES",
+     "text": "Anticuerpos desde la semana **2–5**: si sale negativo al inicio, **repetir**. Western blot confirma.",
+     "color": "S"
+    },
+    {
+     "tag": "Definitivo",
+     "title": "Biopsia muscular",
+     "text": "Deltoides, 0,2–0,5 g: **larvas en célula nodriza**. Se reserva si la serología no es concluyente.",
+     "color": "P2",
+     "images": [
+      {
+       "need": "Triquinoscopía o corte H-E con larvas enrolladas en el músculo",
+       "size": "600×600 px"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "title": "Caso clínico (ECDC): al menos 3 de 6",
+   "items": [
+    "Fiebre",
+    "Dolor o sensibilidad muscular",
+    "Diarrea",
+    "Edema facial",
+    "Eosinofilia",
+    "Hemorragias subconjuntivales, subungueales o retinianas"
+   ]
+  },
+  {
+   "type": "section",
+   "num": "5",
+   "title": "¿Con qué lo trato?",
+   "subtitle": "Antihelmíntico lo antes posible"
+  },
+  {
+   "type": "cards",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "GiPill",
+     "title": "Albendazol",
+     "lines": [
+      "**400 mg VO c/12 h**",
+      "**8–14 días**",
+      "Con comida grasa"
+     ],
+     "tag": "Elección",
+     "color": "P"
+    },
+    {
+     "icon": "FaPills",
+     "title": "Mebendazol",
+     "lines": [
+      "200–400 mg c/8 h × 3 d",
+      "luego 400–500 mg",
+      "c/8 h × 10 d"
+     ],
+     "tag": "Alternativa",
+     "color": "S"
+    },
+    {
+     "icon": "GiMedicines",
+     "title": "Prednisona",
+     "lines": [
+      "30–60 mg/día, 10–15 d",
+      "Solo si es moderada o grave"
+     ],
+     "tag": "+ antihelmíntico",
+     "color": "P2"
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "icon": "FaTriangleExclamation",
+   "title": "Nunca corticoide solo",
+   "text": "Sin antihelmíntico prolonga la fase intestinal y **aumenta la producción de larvas**. En un brote, tratar **también a los expuestos** aunque no tengan síntomas."
+  },
+  {
+   "type": "note",
+   "text": "Embarazo: pirantel 10 mg/kg, solo actúa en la fase intestinal"
+  },
+  {
+   "type": "footer",
+   "source": "CDC · Gottstein et al. 2009 · ICT 2002",
+   "authors": [
+    "Grupo 2"
+   ],
+   "references": [
+    "CDC. Clinical Care of Trichinellosis. cdc.gov/trichinellosis",
+    "Gottstein B, Pozio E, Nöckler K. Epidemiology, diagnosis, treatment, and control of trichinellosis. Clin Microbiol Rev. 2009;22(1):127–145.",
+    "Dupouy-Camet J, et al. Opinion on the diagnosis and treatment of human trichinellosis (ICT). Expert Opin Pharmacother. 2002;3(8):1117–1130."
+   ]
+  }
+ ]
+}
