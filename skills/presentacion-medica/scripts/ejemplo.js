@@ -1,0 +1,28 @@
+// Deck de ejemplo con todos los layouts. Ejecutar:
+// NODE_PATH=$(npm root -g) node ejemplo.js /ruta/salida.pptx
+const { Deck } = require('./medslides.js');
+(async () => {
+  const out = process.argv[2] || 'ejemplo.pptx';
+  const d = new Deck({ title: 'Glomerulopatías · Seminario Medicina Interna', accent: 'TEAL' });
+  await d.titleSlide({ kicker: 'Seminario de Nefrología', title: 'Glomerulopatías: del sedimento a la biopsia', subtitle: 'Cómo el sitio de la lesión define el síndrome', author: 'David', date: 'Diciembre 2026', icon: 'FaFilter' });
+  await d.caseSlide({ story: ['Hombre de 19 años consulta por orina “color Coca-Cola” y edema palpebral matinal.', 'Hace 2 semanas tuvo faringitis no tratada.', 'Al examen: edema blando bipalpebral, sin otros hallazgos.'],
+    data: [{ value: '160/100', label: 'PA mmHg', alert: true }, { value: '1.8 mg/dL', label: 'Creatinina', alert: true }, { value: '400 mL', label: 'Diuresis 24 h' }, { value: 'C3 ↓', label: 'Complemento', alert: true }] });
+  await d.oneLiner({ text: 'Varón joven con síndrome nefrítico agudo 2 semanas post-faringitis, con hipocomplementemia C3.', qualifiers: [{ label: 'Curso', value: 'agudo' }, { label: 'Síndrome', value: 'nefrítico' }, { label: 'Pista', value: 'C3 bajo' }] });
+  await d.section({ num: 1, title: 'Los dos grandes síndromes', subtitle: 'Nefrótico vs nefrítico: el eje que organiza todo el diferencial' });
+  await d.compare({ title: 'Nefrótico vs Nefrítico', subtitle: 'El sitio del daño en la barrera define el síndrome', takeaway: '“Mucha proteína y riñón poco inflamado = nefrótico; poca proteína, mucha sangre = nefrítico.”', columns: [
+    { name: 'NEFRÓTICO', color: 'AMB', icon: 'FaFilter', where: 'Podocito / subepitelial', stat: '>3.5 g/día', statLabel: 'proteinuria + albúmina <3.0 g/dL', bullets: ['Lipiduria, “cruz de Malta”', 'Función renal conservada', 'Riesgo de trombosis'] },
+    { name: 'NEFRÍTICO', color: 'RED', icon: 'FaTint', where: 'Endotelio / mesangio', stat: 'Cilindros hemáticos', statLabel: 'hematíes dismórficos', bullets: ['Proteinuria <3.5 g/día', 'HTA + oliguria', 'Riesgo de sobrecarga e IRA'] }] });
+  await d.stats({ title: 'Cifras que definen el nefrótico', items: [{ value: '>3.5 g', label: 'Proteinuria/24 h', detail: 'o RPC >3.5 g/g', color: 'AMB' }, { value: '<3.0 g/dL', label: 'Albúmina sérica', detail: 'pérdida urinaria > síntesis hepática' }, { value: '>200 mg/dL', label: 'Colesterol total', detail: '↑ síntesis hepática de lipoproteínas', color: 'BLUE' }] });
+  await d.flow({ title: 'Plan de trabajo glomerular', subtitle: 'De lo más rentable a lo más invasivo', steps: [{ title: 'Sedimento urinario', text: 'Define el síndrome: dismorfia y cilindros hemáticos vs lipiduria' }, { title: 'Cuantificar proteinuria', text: 'RPC en muestra aislada o 24 h' }, { title: 'C3 / C4', text: 'Gran clasificador del nefrítico' }, { title: 'Serologías', text: 'ANA, ANCA, anti-MBG, anti-PLA2R' }, { title: 'Biopsia renal', text: 'MO + IF + ME: patrón de oro', color: 'RED' }] });
+  await d.decision({ title: 'Nefrítico: ¿complemento bajo?', question: '¿C3 y/o C4 disminuidos?', yes: { title: 'Consumo por inmunocomplejos', text: 'Post-infecciosa (C3↓, C4 normal) · Nefritis lúpica (C3↓ C4↓) · MPGN · Crioglobulinemia' }, no: { title: 'Complemento normal', text: 'Nefropatía IgA · GN pauci-inmune (ANCA) · Anti-MBG' }, unexpected: 'C3 bajo que no se normaliza a las 8 semanas: no es post-infecciosa, pensar en glomerulopatía C3.' });
+  await d.iconList({ title: 'Complicaciones del síndrome nefrótico', items: [{ icon: 'FaTint', title: 'Trombosis', text: 'Pérdida urinaria de antitrombina III → trombosis de vena renal', color: 'RED' }, { icon: 'FaVirus', title: 'Infecciones', text: 'Pérdida de IgG y factor B → peritonitis neumocócica', color: 'PURPLE' }, { icon: 'FaHeartbeat', title: 'Dislipidemia', text: '↑ síntesis hepática de lipoproteínas → aterosclerosis', color: 'AMB' }, { icon: 'FaWater', title: 'Edema / anasarca', text: '↓ presión oncótica + retención primaria de Na⁺', color: 'BLUE' }] });
+  await d.table({ title: 'Valores normales vs hallazgo esperado', head: ['Parámetro', 'Normal', 'Nefrótico', 'Nefrítico'], colW: [2.6, 2.1, 2.15, 2.15],
+    rows: [['Proteinuria', '<150 mg/día', { text: '>3.5 g/día', alert: true }, '0.5–3 g/día'], ['Albúmina sérica', '3.5–5.0 g/dL', { text: '<3.0 g/dL', alert: true }, '3.0–4.0 g/dL'], ['Hematíes en orina', '<3 /campo', '<3 /campo', { text: '>5 /campo, dismórficos', alert: true }], ['Creatinina', '0.6–1.2 mg/dL', '0.7–1.2 mg/dL', { text: '>1.5 mg/dL', alert: true }]],
+    legend: 'RPC: relación proteína/creatinina. Valores en rojo: hallazgo característico.' });
+  await d.alert({ title: 'GN rápidamente progresiva', text: 'Caída de la TFG >50% en días a semanas con sedimento nefrítico: semilunas en >50% de los glomérulos.', action: 'Biopsia urgente + ANCA, anti-MBG y complemento; no esperar resultados para iniciar pulsos de corticoides.' });
+  await d.image({ title: 'Biopsia renal: tres técnicas', caption: '(espacio para imagen histológica)', bullets: ['MO: patrón de lesión', 'IF: qué se deposita y cómo', 'ME: dónde está el depósito'] });
+  await d.takeaways({ items: ['El sedimento urinario es el examen más rentable: define el síndrome.', 'El complemento clasifica el nefrítico: bajo = inmunocomplejos.', 'Anti-PLA2R positivo permite diagnosticar membranosa sin biopsia (KDIGO 2021).', 'GNRP es una urgencia: biopsia y tratamiento sin demora.'] });
+  await d.sources({ items: ['KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases. Kidney Int. 2021;100(4S):S1–S276.', 'Harrison’s Principles of Internal Medicine, 21st ed. Cap. 314: Glomerular Diseases.'] });
+  await d.finish(out);
+  console.log(out);
+})();
