@@ -196,13 +196,34 @@
    "text": "La tétrada: fiebre + mialgias + edema periorbitario + eosinofilia"
   },
   {
-   "type": "image",
-   "image": {
-    "src": "Triquinosis_ilustraciones/cuerpo.svg",
-    "shape": "full",
-    "alt": "Silueta humana con los sitios afectados: SNC, ojos, maseteros, deltoides, corazón, diafragma, intestino, uñas y músculos de miembros"
-   },
-   "caption": "**¿Dónde golpea?** En rojo, las complicaciones graves"
+   "type": "cards",
+   "cols": 2,
+   "items": [
+    {
+     "image": {
+      "need": "Foto clínica: edema periorbitario o palpebral bilateral en un paciente con triquinosis",
+      "shape": "rounded",
+      "size": "800×600 px"
+     },
+     "title": "Edema periorbitario",
+     "lines": [
+      "El signo que más se ve: vasculitis y fuga capilar"
+     ],
+     "color": "S"
+    },
+    {
+     "image": {
+      "need": "Foto clínica: hemorragias subungueales en astilla (uñas de la mano)",
+      "shape": "rounded",
+      "size": "800×600 px"
+     },
+     "title": "Hemorragias en astilla",
+     "lines": [
+      "Bajo las uñas y en la conjuntiva, por la vasculitis"
+     ],
+     "color": "P"
+    }
+   ]
   },
   {
    "type": "section",
@@ -213,19 +234,39 @@
    "band": "tint"
   },
   {
+   "type": "intro",
+   "icon": "FaMagnifyingGlass",
+   "text": "No hay un signo patognomónico. La mejor pista es el **brote**: varias personas enfermas que comieron **la misma carne**.",
+   "color": "P2"
+  },
+  {
    "type": "milestones",
    "items": [
     {
      "tag": "La pista",
      "title": "Laboratorio general",
      "text": "**Eosinofilia > 20 %** (hasta 50 %) y **CPK, LDH** elevadas por la miositis.",
-     "color": "P"
+     "color": "P",
+     "images": [
+      {
+       "need": "Frotis de sangre periférica con eosinófilos (gránulos naranjas)",
+       "size": "600×600 px",
+       "shape": "circle"
+      }
+     ]
     },
     {
      "tag": "De elección",
      "title": "Serología ELISA-ES",
      "text": "Anticuerpos desde la semana **2–5**: si sale negativo al inicio, **repetir**. Western blot confirma.",
-     "color": "S"
+     "color": "S",
+     "images": [
+      {
+       "need": "Western blot o placa de ELISA positiva para Trichinella",
+       "size": "600×600 px",
+       "shape": "circle"
+      }
+     ]
     },
     {
      "tag": "Definitivo",
@@ -234,24 +275,70 @@
      "color": "P2",
      "images": [
       {
-       "src": "Triquinosis_ilustraciones/triquinoscopia.svg",
-       "shape": "circle",
-       "alt": "Triquinoscopía: larvas enrolladas en sus cápsulas entre fibras musculares"
+       "need": "Biopsia muscular real: triquinoscopía o corte H-E con larva enrollada",
+       "size": "600×600 px",
+       "shape": "circle"
       }
      ]
     }
    ]
   },
   {
-   "type": "checklist",
-   "title": "Caso clínico (ECDC): al menos 3 de 6",
+   "type": "note",
+   "text": "Criterio europeo de caso (ECDC): se sospecha con 3 de estos 6 signos"
+  },
+  {
+   "type": "cards",
+   "cols": 3,
    "items": [
-    "Fiebre",
-    "Dolor o sensibilidad muscular",
-    "Diarrea",
-    "Edema facial",
-    "Eosinofilia",
-    "Hemorragias subconjuntivales, subungueales o retinianas"
+    {
+     "icon": "FaThermometer",
+     "title": "Fiebre",
+     "lines": [
+      "A menudo alta"
+     ],
+     "color": "P"
+    },
+    {
+     "icon": "GiMuscleUp",
+     "title": "Dolor muscular",
+     "lines": [
+      "O sensibilidad al tacto"
+     ],
+     "color": "S"
+    },
+    {
+     "icon": "GiBowels",
+     "title": "Diarrea",
+     "lines": [
+      "En la fase intestinal"
+     ],
+     "color": "P2"
+    },
+    {
+     "icon": "FaEye",
+     "title": "Edema facial",
+     "lines": [
+      "Sobre todo periorbitario"
+     ],
+     "color": "S"
+    },
+    {
+     "icon": "FaVial",
+     "title": "Eosinofilia",
+     "lines": [
+      "En el hemograma"
+     ],
+     "color": "P2"
+    },
+    {
+     "icon": "GiDrop",
+     "title": "Hemorragias",
+     "lines": [
+      "Conjuntiva, uñas o retina"
+     ],
+     "color": "P"
+    }
    ]
   },
   {
@@ -323,8 +410,10 @@
    "text": "Sin antihelmíntico prolonga la fase intestinal y **aumenta la producción de larvas**. En un brote, tratar **también a los expuestos** aunque no tengan síntomas."
   },
   {
-   "type": "note",
-   "text": "Embarazo: pirantel 10 mg/kg, solo actúa en la fase intestinal"
+   "type": "intro",
+   "icon": "FaPersonPregnant",
+   "text": "**Embarazo y menores de 2 años:** albendazol y mebendazol no están aprobados. Opción: **pirantel 10 mg/kg**, que solo actúa en la fase intestinal.",
+   "color": "S"
   },
   {
    "type": "footer",
