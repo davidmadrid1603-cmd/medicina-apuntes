@@ -57,7 +57,16 @@ Cada nivel se distingue por **tamaño** (relación ≥1.5× entre niveles), **pe
 - Deja aire: alrededor de un 30 % de la superficie sin texto (fondo, márgenes, interlineado).
 - Largo ideal de un póster: entre 3000 y 4500 px de alto a 1080 px de ancho (5-7 secciones). Más que eso es un documento, no una infografía.
 
-## 9. Detalles que separan lo profesional de lo amateur
+## 9. Profundidad, fondo y transiciones
+- **Profundidad en tres planos:** el texto y las tarjetas blancas al frente; las bandas de color en el medio; las siluetas del tema al fondo, en línea fina, al 9 % y desvanecidas hacia el centro. El ojo se enfoca en el contenido y el fondo da contexto sin competir.
+- **Motivos según el tema y la patología:** riñones y cálculos en nefro; el parásito o microbio concreto en infecto. Un solo estilo de silueta por pieza (línea fina).
+- **Cabecera:** marca de agua con la silueta del órgano o del patógeno. El ECG solo en cardiología: en otros temas una línea se confunde con un ECG.
+- **Transiciones:** las bandas de sección se funden con un degradado de unos 140 px. Nunca un bloque de color pegado sobre otro.
+- **Ritmo:** alterna secciones con banda y sin banda; un bloque `hero` por pieza rompe la escala.
+
+## 10. Detalles que separan lo profesional de lo amateur
+- **Nada de texto girado o en diagonal:** las notas manuscritas van horizontales.
+- **Alertas:** tarjeta blanca con barra lateral gruesa del color de alerta (`callout` por defecto). El bloque sólido rojo, solo para una emergencia vital.
 - Sombras **sólidas desplazadas** (6-7 px, del color del elemento al 25 %) en lugar de sombras grises difusas.
 - La forma también guía: flechas curvas entre una idea y su imagen, cintas inclinadas en los títulos y chevrones en las secuencias.
 - La fuente y las referencias son obligatorias en divulgación científica (guía, año, revista).

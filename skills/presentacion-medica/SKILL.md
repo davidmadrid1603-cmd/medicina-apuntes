@@ -27,15 +27,16 @@ Igual que en la presentación (ver sección 1): el contenido lo da el usuario o 
 1. Escribe el **mensaje de nivel 1**: título + UNA cifra o imagen que resuma el tema en 3 segundos.
 2. Divide en **4-7 secciones**, cada una con un título en forma de pregunta ("¿Qué tan frecuente es?", "¿Qué cambió?").
 3. Asigna a cada sección el bloque visual que mejor cuente su dato (`references/infografia.md` → tabla de bloques y recetas). Alterna bloques densos y ligeros.
-4. Elige el `theme` según la especialidad y el tono (`references/colorimetria.md` §6).
-5. Decide qué **imágenes** aportan de verdad (retratos, imagen clínica, ilustración del mecanismo) y su forma de recorte.
+4. Elige el `theme` según la especialidad (`references/colorimetria.md` §6: cada especialidad tiene su color identitario) y el `style`: `pop` (divulgación, redes) o `editorial` (sobrio, tipo revista científica).
+5. Decide qué secciones llevan banda (`tint` o `dark`, alternando con secciones sin banda) y si hay un bloque `hero`. Los datos por color nunca van sobre banda oscura. En infectología, verifica que el título nombre la patología para que el motor elija el patógeno de la cabecera y del fondo, o indícalo con `headerMark` y `motifs`.
+6. Decide qué **imágenes** aportan de verdad (retratos, imagen clínica, ilustración del mecanismo) y su forma de recorte.
 
 ## I-3. Construir y renderizar
 ```bash
 <skill>/scripts/setup.sh                       # una vez: dependencias y fuentes de póster
 node <skill>/scripts/infografia.js spec.json /ruta/salida/nombre
 ```
-Escribe el `spec.json` en el scratchpad, partiendo del ejemplo completo `scripts/ejemplo-infografia.json` (litiasis renal, usa casi todos los bloques). Revisa el PNG por partes: recórtalo en tramos de unos 1000 px de alto con PIL y mira cada tramo. Busca texto partido, cifras separadas de su unidad, tarjetas con huecos vacíos, contraste pobre y desbordes. Corrige el spec y vuelve a renderizar.
+Escribe el `spec.json` en el scratchpad, partiendo del ejemplo completo `scripts/ejemplo-infografia.json` (litiasis renal, usa casi todos los bloques). El motor imprime un **CONTROL DE CALIDAD** (desbordes, texto chico, contraste WCAG) y avisa si baja una banda oscura: corrige todo aviso. Después revisa el PNG por partes: recórtalo en tramos de unos 1000 px de alto con PIL y mira cada tramo. Busca tarjetas con huecos vacíos, desequilibrios y lo que el control no ve. Corrige el spec y vuelve a renderizar.
 
 ## I-4. Imágenes: el flujo con el usuario
 El motor **no genera ilustraciones**. Usa íconos, gráficos e imágenes reales que aporte el usuario.

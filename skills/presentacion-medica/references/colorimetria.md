@@ -53,20 +53,45 @@ No uses rojo como color dominante en temas que no son urgencias: todo parecería
 
 ## 6. Paletas incluidas (`theme` en el spec)
 
-| Tema | Dominante | Secundario | Acento | Armonía | Ideal para |
+Cada especialidad lleva su **color identitario**, siguiendo la convención de los atlas de anatomía (arteria roja, vena azul, nervio amarillo) o el elemento más reconocible del sistema. Ese color tiene que aparecer en la pieza.
+
+| Tema | Dominante (60 %) | Secundario (30 %) | Acento (10 %) | Alerta (`em`) | Lógica |
 |---|---|---|---|---|---|
-| `menta-coral` | `#0E7C7B` | `#FF6B4A` | `#FFC93C` | Complementaria | Salud pública, ejercicio, prevención |
-| `oceano-mandarina` | `#1458A8` | `#F28C28` | `#3FC1C9` | Complementaria | Historia de la medicina, guías, actualizaciones |
-| `cardio-rojo` | `#C1121F` | `#0B8A8F` | `#FFB703` | Complementaria dividida | Cardiología, HTA, hemostasia |
-| `neuro-uva` | `#5B2A86` | `#F2A541` | `#7BC950` | Complementaria dividida | Neurología, salud mental |
-| `endocrino-sol` | `#E09F3E` | `#2E2A6B` | `#2EC4B6` | Complementaria | Diabetes, tiroides, metabolismo |
-| `pulmon-cielo` | `#1D70A2` | `#FF7F51` | `#FFD166` | Complementaria | Neumología, infectología |
-| `nefro-lima` | `#00798C` | `#D1495B` | `#EDAE49` | Complementaria | Nefrología, urología |
+| `cardio-rojo` | `#B5172A` rojo arterial | `#1F5F8B` azul venoso | `#F4B942` | `#C2410C` naranja oscuro | Arteria/vena; la alerta no compite con el rojo |
+| `neuro-oro` | `#2E2A6B` índigo | `#F2B705` amarillo nervio | `#4CC9F0` | `#D62839` | Nervio amarillo |
+| `nefro-ambar` | `#00798C` verde azulado | `#E89B2E` ámbar orina | `#E76F51` | `#D62839` | Orina |
+| `pulmon-cielo` | `#1D70A2` azul aire | `#F28482` rosa pulmón | `#FFD166` | `#D62839` | Aire y parénquima |
+| `gastro-bilis` | `#2D6A4F` verde bilis | `#C8875A` café | `#E9C46A` | `#D62839` | Bilis |
+| `infecto-gram` | `#5A2A82` violeta Gram + | `#E5508A` fucsia Gram − | `#7BC950` | `#D62839` | Tinción de Gram |
+| `endocrino-sol` | `#E09F3E` | `#2E2A6B` | `#2EC4B6` | `#D62839` | Metabolismo |
+| `menta-coral`, `oceano-mandarina` | | | | | Salud pública, historia, guías |
+
+Alias antiguos: `nefro-lima` → `nefro-ambar`, `neuro-uva` → `neuro-oro`.
+
+**Paletas categóricas para datos** (donas y otros gráficos de partes de un todo). Cada componente lleva un color distinto para identificarlo de lejos. El primero es siempre el color del tema. Las 6 pasaron el validador de la skill `dataviz` (separación ΔE ≥ 8 entre vecinos con protanopía y deuteranopía, y ≥ 15 con visión normal):
+
+| Tema | Orden fijo |
+|---|---|
+| cardio | `#C8102E #257de0 #f2a600 #00b894 #6a4ce2` |
+| neuro | `#4B3FA8 #f2a600 #00b894 #ec4647 #257de0` |
+| nefro | `#0089A0 #f47230 #6a4ce2 #f2a600 #ee7fac` |
+| neumo | `#1F78B4 #f47230 #00b894 #6a4ce2 #f2a600` |
+| gastro | `#2E8B57 #6a4ce2 #f2a600 #257de0 #f47230` |
+| infecto | `#7B3FA8 #ee7fac #f2a600 #00b894 #257de0` |
+
+Algunos tonos claros quedan bajo 3:1 sobre blanco; por eso la cifra va en tinta oscura y cada componente lleva etiqueta visible. Si cambias una paleta, vuelve a validarla con `validate_palette.js` de `dataviz`: no la juzgues a ojo.
+
+**Reglas que aplica el motor:**
+- Los colores claros (amarillo, ámbar, lima) son de relleno, nunca de texto.
+- El texto sobre un color se elige solo, blanco u oscuro, según contraste.
+- El resaltador usa el color más claro entre `s` y `a`, centrado detrás de las letras.
+- Los datos codificados por color no van sobre banda oscura.
 
 Para una paleta propia, agrega `"colors": { "p": "...", "p2": "...", "s": "...", "a": "...", "ink": "...", "bg": "...", "em": "..." }` en el spec. Cualquier clave que no indiques se toma del tema base.
 
 ## 7. Errores que restan impacto
 - Más de 4 colores con peso propio: la pieza se ve infantil y se pierde la jerarquía.
 - Un color distinto para cada tarjeta sin que signifique nada. El color debe codificar algo (categoría, gravedad, antes/ahora).
-- Fondo blanco plano sin textura. Los ejemplos que funcionan usan tinte, trama o manchas de color.
+- Fondo blanco plano sin textura. Los ejemplos que funcionan usan tinte, trama, manchas de color o motivos del tema.
+- Datos de distintas categorías pintados todos del mismo color (por ejemplo, donas blancas sobre una banda oscura): se pierde la identidad de cada componente.
 - Degradados arcoíris y sombras grises difusas. Mejor sombras sólidas desplazadas en un tono del color.
