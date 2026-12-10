@@ -19,7 +19,7 @@
    "kicker": "Trematodiasis de transmisión alimentaria",
    "pill": "Fasciolasis",
    "title": "Fasciola hepatica",
-   "subtitle": "Ciclo de vida · Patogenia · Clínica · Diagnóstico · Tratamiento · Avances",
+   "subtitle": "Ciclo de vida · Patogenia · Clínica · Diagnóstico · Tratamiento",
    "image": {
     "src": "Fasciolasis_ilustraciones/cabecera.svg",
     "shape": "circle",
@@ -543,95 +543,6 @@
    ]
   },
   {
-   "type": "section",
-   "num": "6",
-   "title": "¿Qué hay de nuevo?",
-   "subtitle": "Avances 2011–2025",
-   "color": "S",
-   "band": "tint"
-  },
-  {
-   "type": "timeline",
-   "items": [
-    {
-     "year": "2011",
-     "text": "SeroFluke: tira rápida de anticuerpos"
-    },
-    {
-     "year": "2012",
-     "text": "MM3-COPRO validado en los Andes"
-    },
-    {
-     "year": "2019",
-     "text": "FDA aprueba el triclabendazol"
-    },
-    {
-     "year": "2023",
-     "text": "Locus de resistencia: herencia dominante"
-    },
-    {
-     "year": "2024",
-     "text": "BZQ: nuevo flukicida en ratones"
-    },
-    {
-     "year": "2025",
-     "text": "Perú: resistencia de origen propio"
-    }
-   ]
-  },
-  {
-   "type": "callout",
-   "icon": "FaTriangleExclamation",
-   "title": "El gran problema: la resistencia",
-   "text": "Es amplia en el ganado y ya hay **fracasos terapéuticos en humanos** en Perú y Chile. Con un solo fármaco disponible, vigilarla con marcadores genéticos es la prioridad."
-  },
-  {
-   "type": "cards",
-   "cols": 3,
-   "items": [
-    {
-     "icon": "FaFlask",
-     "title": "Nuevos fármacos",
-     "lines": [
-      "**BZQ** paraliza juveniles y adultos en laboratorio",
-      "Prodrogas de triclabendazol"
-     ],
-     "tag": "Preclínico",
-     "color": "P"
-    },
-    {
-     "icon": "FaSyringe",
-     "title": "Vacunas",
-     "lines": [
-      "Cócteles de catepsinas y LAP protegen hasta **78 %** en ovejas",
-      "Ninguna comercial"
-     ],
-     "tag": "Experimental",
-     "color": "S"
-    },
-    {
-     "icon": "FaMicroscope",
-     "title": "Diagnóstico rápido",
-     "lines": [
-      "**LAMP** en heces",
-      "Tira de antígeno (2024): 37 de 38 positivos"
-     ],
-     "tag": "En validación",
-     "color": "P2"
-    }
-   ]
-  },
-  {
-   "type": "checklist",
-   "title": "Prevención: enfoque Una Salud",
-   "items": [
-    "No comer berros, alfalfa ni plantas acuáticas **crudas**: lavarlas **no basta**, cocinarlas sí",
-    "Hervir o tratar el agua en zonas endémicas",
-    "Tratar a los convivientes: los **brotes familiares** son frecuentes",
-    "Bolivia: el mayor programa de triclabendazol masivo del mundo, más control del ganado y del caracol"
-   ]
-  },
-  {
    "type": "footer",
    "source": "OMS · CDC · Caravedo y Cabada 2020 · Gandhi 2019",
    "authors": [
@@ -644,10 +555,7 @@
     "Gandhi P, et al. Triclabendazole in the treatment of human fascioliasis: a review. Trans R Soc Trop Med Hyg. 2019;113(12):797–804.",
     "Espinoza JR, et al. Evaluation of Fas2-ELISA for the serological detection of Fasciola hepatica in humans. Am J Trop Med Hyg. 2007;76(5):977–982.",
     "Valero MA, et al. Field evaluation of a coproantigen detection test for fascioliasis in Andean countries. PLoS Negl Trop Dis. 2012;6(9):e1812.",
-    "Beesley NJ, et al. A major locus confers triclabendazole resistance in Fasciola hepatica and shows dominant inheritance. PLoS Pathog. 2023;19(1):e1011081.",
-    "Sprague DJ, et al. Target-based discovery of a broad-spectrum flukicide. Nat Struct Mol Biol. 2024.",
-    "Independent origins and non-parallel selection signatures of triclabendazole resistance in Fasciola hepatica. Nat Commun. 2025;16:2996.",
-    "Rufino-Moya PJ, et al. Advancement in diagnosis, treatment, and vaccines against Fasciola hepatica. Pathogens. 2024;13(8):669."
+    "Sprague DJ, et al. Target-based discovery of a broad-spectrum flukicide. Nat Struct Mol Biol. 2024."
    ]
   }
  ]
