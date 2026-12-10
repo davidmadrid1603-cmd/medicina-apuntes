@@ -372,7 +372,7 @@ function sceneHtml(s) {
 <div id="hud">${hud}<div id="prog"><i></i>${ticks}</div></div>
 ${spec.subtitles === 'srt' ? '' : '<div id="subs"><span></span></div>'}
 <script>window.SCENE=${JSON.stringify({ dur: s.dur, offset: s.offset, total: TOTAL, cues, safeBottom: 905, trans: TR, first: s.idx === 1, exit: pt(s.zoomTo), enter: pt(s.zoomFrom || (scenes[s.idx - 2] && scenes[s.idx - 2].zoomTo ? [50, 50] : null)) })};window.ORGANS=${JSON.stringify(ORGANS)};</script>
-<script src="${fileUrl(path.join(HERE, 'historia.js'))}"></script><script src="${fileUrl(path.join(HERE, 'runtime.js'))}"></script></body></html>`;
+<script src="${fileUrl(path.join(HERE, 'historia.js'))}"></script><script src="${fileUrl(path.join(HERE, 'diagnostico.js'))}"></script><script src="${fileUrl(path.join(HERE, 'runtime.js'))}"></script></body></html>`;
 }
 for (const s of scenes) { s.html = path.join(OUT, '_build', `s${String(s.idx).padStart(2, '0')}.html`); fs.writeFileSync(s.html, sceneHtml(s)); }
 

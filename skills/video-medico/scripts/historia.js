@@ -58,6 +58,23 @@
     S('rect', { x: 120, y: 200, width: 150, height: 150, rx: 20, fill: '#fff' }, g); S('path', { d: 'M195,225 L195,325 M145,275 L245,275', stroke: '#E05555', 'stroke-width': 26 }, g);
     S('rect', { x: 1300, y: 620, width: 520, height: 70, rx: 14, fill: '#8FB3C4' }, g); S('rect', { x: 1340, y: 690, width: 20, height: 140, fill: '#6F8E9C' }, g); S('rect', { x: 1760, y: 690, width: 20, height: 140, fill: '#6F8E9C' }, g);
   };
+  BG.laboratorio = (g, d) => {   // laboratorio clínico: mesón, microscopio, gradilla con tubos, estante con frascos
+    S('rect', { width: 1920, height: 1080, fill: '#E4EEF2' }, g);
+    for (let x = 0; x < 1920; x += 160) S('rect', { x, y: 0, width: 156, height: 600, fill: '#DCE8ED' }, g);
+    S('rect', { x: 1240, y: 150, width: 560, height: 16, fill: '#9FB3BF' }, g); S('rect', { x: 1240, y: 300, width: 560, height: 16, fill: '#9FB3BF' }, g);
+    [['#7FB8E6', 1270], ['#F2B90F', 1350], ['#9CCB8A', 1430], ['#E57373', 1520], ['#B39DDB', 1610], ['#7FB8E6', 1700]].forEach(([c, x], i) => {
+      const y = i % 2 ? 300 : 150; S('path', { d: `M${x},${y} L${x + 14},${y - 70} L${x + 46},${y - 70} L${x + 60},${y} Z`, fill: c, opacity: .8, stroke: '#7B8C99', 'stroke-width': 2 }, g); S('rect', { x: x + 18, y: y - 96, width: 24, height: 28, fill: '#E9EEF2', stroke: '#7B8C99', 'stroke-width': 2 }, g); });
+    S('rect', { y: 600, width: 1920, height: 60, fill: '#F5F8FA' }, g); S('rect', { y: 660, width: 1920, height: 420, fill: grad(d, 'linearGradient', [[0, '#8FA6B3'], [1, '#6E8796']]) }, g);
+    const m = S('g', { transform: 'translate(1420,600)' }, g);   // microscopio
+    S('rect', { x: -110, y: -24, width: 220, height: 24, rx: 8, fill: '#33424D' }, m); S('path', { d: 'M40,-24 C70,-120 60,-220 10,-280', fill: 'none', stroke: '#33424D', 'stroke-width': 34, 'stroke-linecap': 'round' }, m);
+    S('rect', { x: -60, y: -150, width: 120, height: 16, rx: 4, fill: '#5C6F7C' }, m); S('rect', { x: -30, y: -300, width: 44, height: 140, rx: 10, fill: '#E9EEF2', stroke: '#33424D', 'stroke-width': 6, transform: 'rotate(-20 -8 -230)' }, m);
+    S('rect', { x: -50, y: -340, width: 26, height: 70, rx: 6, fill: '#33424D', transform: 'rotate(-20 -37 -305)' }, m);
+    const rk = S('g', { transform: 'translate(560,600)' }, g); S('rect', { x: -130, y: -60, width: 260, height: 60, rx: 8, fill: '#C9D6DF', stroke: '#8FA6B3', 'stroke-width': 3 }, rk);
+    ['#E57373', '#7B1FA2', '#F2B90F', '#E57373', '#81C784', '#7B1FA2'].forEach((c, i) => { S('rect', { x: -112 + i * 40, y: -150, width: 24, height: 130, rx: 12, fill: '#F2F6F9', stroke: '#8FA6B3', 'stroke-width': 2 }, rk); S('rect', { x: -112 + i * 40, y: -168, width: 24, height: 26, rx: 5, fill: c }, rk); S('rect', { x: -108 + i * 40, y: -80, width: 16, height: 56, rx: 8, fill: '#B71C1C', opacity: .75 }, rk); });
+    const scr = S('rect', { x: 820, y: 420, width: 300, height: 180, rx: 12, fill: '#22313B', stroke: '#5C6F7C', 'stroke-width': 8 }, g);
+    const bars = [0, 1, 2, 3].map(i => S('rect', { x: 850 + i * 66, width: 40, fill: i === 2 ? '#F2B90F' : '#7FB8E6' }, g));
+    return (t) => bars.forEach((b, i) => { const h = [60, 80, 135, 50][i] * (.85 + .15 * Math.sin(t * 2 + i)); b.setAttribute('y', 580 - h); b.setAttribute('height', h); });
+  };
   BG.oscuro = (g, d, R) => {
     S('rect', { width: 1920, height: 1080, fill: grad(d, 'radialGradient', [[0, '#4A1620'], [1, '#0E0306']]) }, g);
     const dust = []; for (let i = 0; i < 60; i++) dust.push({ c: S('circle', { r: 1 + R() * 3, fill: '#F5C9A8', opacity: .3 }, g), x: R() * 1920, y: R() * 1080, sp: 5 + R() * 20 });
@@ -283,7 +300,7 @@
     for (let k = 0; k <= 8; k++) S('path', { d: `M${x + 22},${y + 20 + k * H / 8} l20,0`, stroke: '#9AA7B0', 'stroke-width': 3 }, g2);
     const tx = S('text', { x: x + 70, y: y + 60, 'font-family': 'Montserrat', 'font-weight': 900, 'font-size': 84, fill: '#E53935' }, g2);
     const v0 = p.from ?? 36.5, v1 = p.to ?? 39.5;
-    return (t) => { const k = E.inout(P(t, p.t ?? 0, 3)), v = lerp(v0, v1, k), h = H * clamp((v - 35) / 6); m.setAttribute('y', y + H + 10 - h); m.setAttribute('height', h + 20); tx.textContent = v.toFixed(1).replace('.', ',') + ' °C'; };
+    return (t) => { const k = E.inout(P(t, p.t ?? 0, 3)), v = lerp(v0, v1, k), h = H * clamp((v - (p.min ?? 35)) / ((p.max ?? 41) - (p.min ?? 35))); m.setAttribute('y', y + H + 10 - h); m.setAttribute('height', h + 20); tx.textContent = v.toFixed(1).replace('.', ',') + ' °C'; };
   };
   PROP.calendario = (g, p) => { const x = p.x || 960, y = p.y || 420, g2 = S('g', {}, g);
     S('rect', { x: x - 180, y: y - 200, width: 360, height: 400, rx: 26, fill: '#fff', stroke: '#D0C6BC', 'stroke-width': 4 }, g2); S('rect', { x: x - 180, y: y - 200, width: 360, height: 100, rx: 26, fill: '#C62828' }, g2);

@@ -48,6 +48,9 @@ Campos: `name`, `stages` (lista de `at`: cuándo empieza cada etapa), `labels`, 
 | `fibra` | 0 la larva sale del capilar · 1 penetra la fibra · 2 se enrolla · 3 célula nodriza (cápsula, capilares, núcleos) · 4 calcificación | zumbido |
 | `cuerpo` | sin etapas: `hot: [{organ, at, color}]` (puntos calientes) y `route: at` (ruta intestino → corazón → pulmón → músculos) | latido |
 | `historia` | mini película: `shots` (ver abajo) | — |
+| `frotis` | 0 campo normal · 1 aumentan los eosinófilos (contador 3 → 35 %) · 2 foco en un eosinófilo | — |
+| `elisa` | 0 placa con sueros · 1 sustrato: los pozos positivos viran a amarillo · 2 entra la tira de Western blot · 3 bandas de 45, 49 y 55 kDa | — |
+| `farmaco` | 0 adultos en la mucosa liberando larvas · 1 llega el albendazol · 2 se une al parásito: se paraliza y palidece · 3 expulsión, ya no nacen larvas | — |
 
 Órganos de `cuerpo`: `cerebro, ojos, maseteros, lengua, corazon, pulmones, diafragma, estomago, intestino, deltoides, biceps, cuadriceps, unas, piel, cara`.
 
@@ -61,8 +64,8 @@ Campos: `name`, `stages` (lista de `at`: cuándo empieza cada etapa), `labels`, 
                     "acts": [ { "at": 0, "action": "cocinar", "mood": "feliz" }, { "at": "0+3", "action": "comer", "x": 900 } ] } ] } ] }
 ```
 - Un plano dura hasta que empieza el siguiente. `push` = zoom lento del plano [inicio, fin]; `focus` = centro del zoom; `fx: "impacto"` = destello, sacudida y golpe sonoro.
-- Fondos (`bg`): `bosque`, `patio`, `cuarto`, `espejo` (primer plano frente al espejo; usar actor con `y` ≈ 1250 y `scale` 1,25), `consultorio`, `oscuro`.
-- Utilería (`props`): `parrilla {x}`, `mesa {x, w}`, `icono {icon, x, y, size, color, flip}` (cualquier ícono: `GiBoar`, `GiPig`, `GiCow`, `GiMosquito`…), `termometro {x, y, from, to, at}`, `calendario {x, y, from, to, label, at, dur}`, `texto {text, x, y, size, color, at}`, `corte {x, y, r, at}` (corte del alimento con larvas enquistadas).
+- Fondos (`bg`): `bosque`, `patio`, `cuarto`, `laboratorio`, `espejo` (primer plano frente al espejo; usar actor con `y` ≈ 1250 y `scale` 1,25), `consultorio`, `oscuro`.
+- Utilería (`props`): `parrilla {x}`, `mesa {x, w}`, `icono {icon, x, y, size, color, flip}` (cualquier ícono: `GiBoar`, `GiPig`, `GiCow`, `GiMosquito`…), `termometro {x, y, from, to, at, min, max}` (escala; por defecto 35–41 °C), `calendario {x, y, from, to, label, at, dur}`, `texto {text, x, y, size, color, at}`, `corte {x, y, r, at}` (corte del alimento con larvas enquistadas).
 - Actor: `x`, `y`, `sex: "f"`, `kid`, `scale`, `skin`, `shirt`, `pants`, `hair`, `shoes`, `bata: true` (médico: bata con solapas, bolsillos y corbata; `shirt` = camisa de abajo), `mangas: "largas" | "cortas"`, `look` (giro de cabeza inicial, −1 izquierda … 1 derecha), `flip`, `hold`, `holdL`.
 - `acts`: `{at, action, mood, x, look, hold, holdL, flip}`. Cada campo cambia solo lo que nombra.
 - **Caminar**: basta con cambiar `x` en un `act`. El personaje camina (piernas con rodilla, brazos opuestos, rebote, cabeza girada hacia donde va) a ~260 px/s, mínimo 1,2 s. El último actor de la lista se dibuja delante: el que cruza la escena va al final.

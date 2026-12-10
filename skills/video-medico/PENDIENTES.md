@@ -25,16 +25,16 @@ Estado al 10 dic 2026 (sesión de creación del motor con David). Leer antes de 
 
 ## Pendientes del motor (en orden)
 
-1. ✅ **Personajes más expresivos** (hecho el 10 dic, falta el visto bueno de David con `ejemplos/ronda4-personajes.json`): caminan al cambiar `x`, giran la cabeza (`look`), ropa con cuello, botonera, cinturón, pliegues, mangas y sombras; párpados, cejas, boca, respiración; el chorizo llega a la boca; `caderas` con codos afuera; bata de médico y acciones nuevas (`senalar`, `explicar`, `asentir`, `tomar`, `abrazar`).
-2. **Cierre del caso**: escena final animada en la que Carlos y su familia reciben diagnóstico, exámenes y tratamiento, y mejoran (nuevos planos de `historia`: consultorio con médico, laboratorio, recuperación).
+1. ✅ **Personajes más expresivos** (aprobados por David el 10 dic): caminan al cambiar `x`, giran la cabeza (`look`), ropa con cuello, botonera, cinturón, pliegues, mangas y sombras; párpados, cejas, boca, respiración; el chorizo llega a la boca; `caderas` con codos afuera; bata de médico y acciones nuevas (`senalar`, `explicar`, `asentir`, `tomar`, `abrazar`).
+2. ✅ **Cierre del caso**: fondo `laboratorio`, doctora con bata, utilería (`carpeta`, `pastillas`, `jeringa`), termómetro con escala configurable (`min`, `max`) para los 71 °C.
 3. ✅ Preguntas solo al final: `ask` quitado de los ejemplos; el motor imprime `AVISO` si aparece `ask` o un `quiz` antes del final.
-4. Escenarios que faltan para diagnóstico y tratamiento: frotis con eosinófilos, biopsia o triquinoscopía, placa de ELISA o Western blot, fármaco actuando sobre los adultos intestinales.
+4. ✅ Escenarios de diagnóstico y tratamiento en `scripts/diagnostico.js`: `frotis` (eosinofilia), `elisa` (placa + Western blot 45/49/55 kDa), `farmaco` (albendazol sobre los adultos). La biopsia usa la figura `triquinoscopia.svg`.
 5. Opcional, cuando se pida: formato vertical 9:16.
 
-## Siguiente paso de producción
+## Producción
 
-Escribir el **guion completo de triquinosis** (`Infectologia/video-triquinosis/spec.json`) con la fuente `Infectologia/Triquinosis - Resumen Grupo 2.pdf` (CDC, Gottstein 2009, ICT 2002), estructura:
-caso animado → 6 partes → resumen final → cierre del caso → ronda de preguntas. Luego `--preview`, revisión con David y render completo (~25 min).
+- **Triquinosis**: guion completo en `Infectologia/video-triquinosis/spec.json` (37 escenas, 14:34). Estructura: caso animado → 6 partes → puntos clave → cierre del caso → 4 preguntas. Fuente: `Infectologia/Triquinosis - Resumen Grupo 2.pdf`. Para recortar a 12-15 min se quitaron especies, tamaños, "dónde aparece hoy", gravedad, poblaciones especiales y la línea de tiempo de positivización (están en el PDF si David las quiere de vuelta).
+- Regla aprendida: con la voz de Jorge una frase dura ~7 s; 15 min ≈ 110-115 frases en total. Escribir frases cortas desde el principio.
 
 ## Ejemplos ya aprobados como dirección (en `ejemplos/`)
 - `muestrario-triquinosis.json`: los 12 tipos de escena con contenido real.

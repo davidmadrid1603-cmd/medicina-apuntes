@@ -15,7 +15,7 @@ Motor **independiente** del de infografías (`presentacion-medica`). De aquel so
 spec.json ──► medvideo.js ──► tts.py (voz por frase + tiempos por palabra)
                  │             sfx.py (efectos sintetizados, sin archivos externos)
                  │             lexico.json (español neutro + pronunciación de siglas)
-                 ├─► una página HTML por escena (estilo.css + historia.js + runtime.js)
+                 ├─► una página HTML por escena (estilo.css + historia.js + diagnostico.js + runtime.js)
                  ├─► Chromium: window.seek(t) dibuja el fotograma exacto → JPEG → ffmpeg
                  └─► MP4 por escena (video + voz + efectos) → concatenación + pista .srt
 ```
@@ -57,7 +57,7 @@ Catálogo completo de escenas, escenarios, personajes y campos: **`references/sp
 |---|---|
 | `cover` | Portada con capítulos |
 | `chapter` | Separador de parte (número gigante + franja) |
-| `illus` | Escenario 2.5D animado: `capilar`, `fibra`, `intestino`, `estomago`, `cuerpo`, `historia` (mini película) |
+| `illus` | Escenario 2.5D animado: `capilar`, `fibra`, `intestino`, `estomago`, `cuerpo`, `frotis`, `elisa`, `farmaco`, `historia` (mini película) |
 | `figure` | Imagen o SVG con cámara (zoom/paneo), anillos y etiquetas |
 | `mechanism` | Patogenia → clínica, fila por fila con flecha |
 | `timeline` | Reloj de la enfermedad (días, semanas) |
