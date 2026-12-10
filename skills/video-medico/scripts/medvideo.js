@@ -29,7 +29,7 @@ const specDir = path.dirname(specPath);
 const PREVIEW = !!flag('--preview', false);
 const FPS = +flag('--fps', spec.fps || 30);
 const WORKERS = +flag('--workers', Math.max(1, Math.min(4, os.cpus().length - 1)));
-const voiceCfg = Object.assign({ engine: 'edge', voice: 'es-VE-SebastianNeural', rate: '+0%', pitch: '+0Hz' }, spec.voice || {});
+const voiceCfg = Object.assign({ engine: 'edge', voice: 'es-MX-JorgeNeural', rate: '+0%', pitch: '+0Hz' }, spec.voice || {});
 if (flag('--voice', null)) voiceCfg.engine = flag('--voice');
 const only = (() => { const s = flag('--scenes', null); if (!s) return null; const set = new Set();
   String(s).split(',').forEach(p => { const [a, b] = p.split('-').map(Number); for (let i = a; i <= (b || a); i++) set.add(i); }); return set; })();
@@ -78,17 +78,55 @@ const imgSize = (src) => { const f = path.resolve(specDir, src); try { if (f.end
 
 // ------------------------------------------------------------------ 1. voz: un audio por frase (beat)
 const scenes = spec.scenes.map((s, i) => Object.assign({ idx: i + 1 }, s, { beats: (s.beats || []).map(b => typeof b === 'string' ? { say: b } : b) }));
+// Cada frase se parte en palabras visibles; se sabe qué tramo del texto hablado corresponde a cada una.
+// **negrita** y las palabras de spec.keywords se colorean en los subtítulos.
+const KEYS = new Set((spec.keywords || []).map(k => k.toLowerCase()));
+// español neutro de doblaje + pronunciación de siglas y unidades (scripts/lexico.json, ampliable desde spec.lexico)
+const LEX = JSON.parse(fs.readFileSync(path.join(HERE, 'lexico.json'), 'utf8'));
+const NEUTRO = Object.assign({}, LEX.neutro, (spec.lexico || {}).neutro), PRON = Object.assign({}, LEX.pronunciacion, (spec.lexico || {}).pronunciacion);
+const MULTI = Object.keys(PRON).filter(k => k.includes(' ')).sort((a, b) => b.length - a.length);
+const neutroLog = new Map();
+const coreOf = (w) => { const m = w.match(/^([^\p{L}\p{N}°µ×/]*)(.*?)([^\p{L}\p{N}%°µ]*)$/u); return m ? [m[1], m[2], m[3]] : ['', w, '']; };
+function lexWord(vis) {   // → [visible, hablado]
+  let [a, core, z] = coreOf(vis);
+  const lo = core.toLowerCase();
+  if (NEUTRO[lo] && NEUTRO[lo] !== lo) { let r = NEUTRO[lo]; if (core[0] !== core[0].toLowerCase()) r = r[0].toUpperCase() + r.slice(1);
+    neutroLog.set(core + ' → ' + r, (neutroLog.get(core + ' → ' + r) || 0) + 1); core = r; vis = a + core + z; }
+  const key = core.replace(/\u00A0/g, ' ');
+  return [vis.replace(/\u00A0/g, ' '), PRON[key] ? a + PRON[key] + z : vis.replace(/\u00A0/g, ' ')];
+}
+const normW = (w) => w.toLowerCase().replace(/[^\p{L}\p{N}%-]/gu, '');
+function tokenize(say) {
+  const toks = []; let spk = '', emph = false, last = 0;
+  const addPlain = (seg) => { for (const m of MULTI) seg = seg.split(m).join(m.replace(/ /g, '\u00A0'));
+    for (const raw of seg.split(/[ \t\n]+/).filter(Boolean)) {
+    const n = (raw.match(/\*\*/g) || []).length, opens = raw.startsWith('**');
+    const vis0 = raw.replace(/\*\*|==|__/g, '').replace(/(^|[^*])\*([^*]+)\*/g, '$1$2').replace(/^\*|\*$/g, '');
+    if (opens) emph = true;
+    if (vis0) { const [vis, sp] = lexWord(vis0); const sp0 = spk.length + (spk ? 1 : 0); spk += (spk ? ' ' : '') + sp;
+      toks.push({ vis, k: emph || KEYS.has(normW(vis)), sp0, sp1: spk.length }); }
+    if (n === 1 && !opens) emph = false; else if (opens && n === 2) emph = false; else if (!vis0 && n === 1 && toks.length && raw === '**' && emph && !opens) emph = false; } };
+  const re = /\{\{(.*?)\|(.*?)\}\}/g; let m;
+  while ((m = re.exec(say))) { addPlain(say.slice(last, m.index));
+    const sp0 = spk.length + (spk ? 1 : 0); spk += (spk ? ' ' : '') + m[2].replace(/\*\*|==|__/g, '');
+    m[1].split(/\s+/).filter(Boolean).forEach(v => toks.push({ vis: v.replace(/\*\*/g, ''), k: /\*\*/.test(m[1]) || KEYS.has(normW(v)), sp0, sp1: spk.length, shared: true }));
+    last = re.lastIndex; }
+  addPlain(say.slice(last));
+  return { toks, spk };
+}
 const jobs = [];
 for (const s of scenes) s.beats.forEach((b, k) => {
-  const txt = spoken(b.say); b.id = `s${s.idx}_b${k}`;
+  const tk = tokenize(b.say); b.toks = tk.toks; const txt = tk.spk; b.id = `s${s.idx}_b${k}`;
   b.file = path.join(OUT, '_tts', crypto.createHash('sha1').update([voiceCfg.engine, voiceCfg.voice, voiceCfg.rate, voiceCfg.pitch, txt].join('|')).digest('hex').slice(0, 16) + '.mp3');
-  jobs.push({ id: b.id, text: txt, out: b.file });
+  b.spk = txt; jobs.push({ id: b.id, text: txt, out: b.file });
 });
+if (neutroLog.size) console.log('Español neutro (reemplazos): ' + [...neutroLog].map(([k, v]) => `${k}${v > 1 ? ' ×' + v : ''}`).join(', '));
 console.log(`Voz (${voiceCfg.engine}, ${voiceCfg.voice}): ${jobs.length} frases…`);
 const tj = path.join(OUT, '_build', 'tts.json');
 fs.writeFileSync(tj, JSON.stringify(Object.assign({}, voiceCfg, { jobs, result: path.join(OUT, '_build', 'dur.json') })));
 const r = spawnSync('python3', [path.join(HERE, 'tts.py'), tj], { stdio: 'inherit' });
 if (r.status !== 0) process.exit(r.status || 1);
+spawnSync('python3', [path.join(HERE, 'sfx.py'), path.join(os.homedir(), '.cache', 'video-medico', 'sfx')], { stdio: 'ignore' });
 const DUR = JSON.parse(fs.readFileSync(path.join(OUT, '_build', 'dur.json'), 'utf8'));
 
 // ------------------------------------------------------------------ 2. línea de tiempo
@@ -109,20 +147,42 @@ function at(s, a, def = 0) {
   const m = String(a).match(/^(end|\d+)\s*([+-]\s*[\d.]+)?$/); if (!m) return .3;
   const base = m[1] === 'end' ? s.dur : at(s, +m[1]) + .15; return Math.max(.05, base + (m[2] ? +m[2].replace(/\s/g, '') : 0));
 }
-// subtítulos: cada frase se corta en trozos de ≤ 2 líneas; el tiempo se reparte por número de caracteres
+// tiempos de cada palabra: con edge vienen de la voz (WordBoundary); si no, se reparten por caracteres
+function wordTimes(b) {
+  const W = []; const wf = b.file + '.words.json';
+  if (fs.existsSync(wf)) { let cur = 0; for (const [t0, t1, txt] of JSON.parse(fs.readFileSync(wf, 'utf8'))) { const p = b.spk.indexOf(txt, cur); if (p < 0) continue; W.push({ p0: p, p1: p + txt.length, t0, t1 }); cur = p + txt.length; } }
+  const L = b.spk.length || 1;
+  b.toks.forEach(tk => { const hits = W.filter(w => w.p1 > tk.sp0 && w.p0 < tk.sp1);
+    if (hits.length) { tk.t0 = Math.min(...hits.map(h => h.t0)); tk.t1 = Math.max(...hits.map(h => h.t1)); }
+    else { tk.t0 = b.dur * tk.sp0 / L; tk.t1 = b.dur * tk.sp1 / L; } });
+  // varias palabras visibles para un mismo tramo hablado ({{visible|hablado}}, "400 mg"): se reparte el tramo
+  for (let i = 0; i < b.toks.length;) { let j = i; while (j + 1 < b.toks.length && b.toks[j + 1].t0 === b.toks[i].t0 && b.toks[j + 1].t1 === b.toks[i].t1) j++;
+    if (j > i) { const a = b.toks[i].t0, d = b.toks[i].t1 - a, n = j - i + 1; for (let q = i; q <= j; q++) { b.toks[q].t0 = a + d * (q - i) / n; b.toks[q].t1 = a + d * (q - i + 1) / n; } } i = j + 1; }
+}
+// subtítulos karaoke: trozos de ≤ 2 líneas; cada palabra se ilumina cuando se pronuncia
 function cuesOf(s) {
   const cues = [];
   for (const b of s.beats) {
-    const text = plain(b.say), parts = []; let cur = '';
-    for (const w of text.split(/\s+/)) { if ((cur + ' ' + w).trim().length > 84 && cur) { parts.push(cur); cur = w; } else cur = (cur + ' ' + w).trim();
-      if (/[.;:?!]$/.test(w) && cur.length > 40) { parts.push(cur); cur = ''; } }
-    if (cur) parts.push(cur);
-    const tot = parts.reduce((a, p) => a + p.length, 0); let t = b.t0;
-    parts.forEach((p, i) => { const d = b.dur * p.length / tot; cues.push({ t0: +t.toFixed(3), t1: +(i === parts.length - 1 ? b.t1 + .25 : t + d).toFixed(3), text: p, html: esc(p) }); t += d; });
+    if (!b.toks[0] || b.toks[0].t0 === undefined) wordTimes(b);
+    const parts = []; let cur = [], len = 0;
+    for (const tk of b.toks) { if (len + tk.vis.length + 1 > 84 && cur.length) { parts.push(cur); cur = []; len = 0; }
+      cur.push(tk); len += tk.vis.length + 1; if (/[.;:?!]$/.test(tk.vis) && len > 40) { parts.push(cur); cur = []; len = 0; } }
+    if (cur.length) parts.push(cur);
+    parts.forEach((p, i) => { const t0 = b.t0 + (i ? p[0].t0 : 0), t1 = i === parts.length - 1 ? b.t1 + .25 : b.t0 + parts[i + 1][0].t0;
+      cues.push({ t0: +t0.toFixed(3), t1: +t1.toFixed(3), text: p.map(x => x.vis).join(' '),
+        html: p.map(x => `<i class="w${x.k ? ' k' : ''}" data-t="${(b.t0 + x.t0).toFixed(3)}">${esc(x.vis)}</i>`).join(' ') }); });
   }
   return cues;
 }
-const an = (type, t, extra = {}) => ` data-in="${type}" data-t="${(+t).toFixed(3)}"` + Object.entries(extra).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => ` data-${k}="${typeof v === 'object' ? J(v) : esc(v)}"`).join('');
+// efectos de sonido: cada entrada animada suena según su tipo (extra.snd = nombre o '' para silenciar)
+const SFXDIR = path.join(os.homedir(), '.cache', 'video-medico', 'sfx');
+const SND_BY_TYPE = { pop: ['pop', -5], tilt: ['tick', -8], left: ['tick', -9], right: ['tick', -9], swing: ['swish', -10], draw: ['swish', -14], wipe: ['swish', -12] };
+const AMBIENT = { capilar: 'flow', estomago: 'bubbles', intestino: 'gurgle', fibra: 'hum', cuerpo: 'heartbeat' };
+let CUR = null;
+const snd = (name, t, g = 0) => { if (CUR && name && spec.sfx !== false) CUR.sfx.push([+(+t).toFixed(3), name, g]); return ''; };
+const an = (type, t, extra = {}) => { const sd = extra.snd !== undefined ? [extra.snd, extra.sndGain || -6] : SND_BY_TYPE[type]; if (sd) snd(sd[0], t + .05, sd[1]);
+  delete extra.snd; delete extra.sndGain;
+  return ` data-in="${type}" data-t="${(+t).toFixed(3)}"` + Object.entries(extra).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => ` data-${k}="${typeof v === 'object' ? J(v) : esc(v)}"`).join(''); };
 // ventanas de foco: el ítem activo se resalta mientras se narra y los demás se atenúan
 function focusWins(s, items, defAt = (i) => i) {
   const ts = items.map((it, i) => at(s, it.at, defAt(i)));
@@ -135,10 +195,11 @@ const ORGANS = { // [x relativo al centro del cuerpo, y, radio] — escenario "c
   diafragma: [0, 520, 70], estomago: [45, 560, 40], intestino: [0, 625, 70], deltoides: [150, 392, 46], biceps: [182, 470, 52],
   cuadriceps: [62, 780, 64], unas: [205, 720, 34], piel: [-120, 600, 40], cara: [0, 245, 92] };
 const B = {};
-const title = (s) => s.title ? `<div class="stitle" data-qa="título"${an('left', .15)}><h2>${md(s.title)}</h2>${s.subtitle ? `<p>${md(s.subtitle)}</p>` : ''}</div>` : '';
+const title = (s) => s.title ? `<div class="stitle" data-qa="título"${an('left', .15, { snd: '' })}><h2>${md(s.title)}</h2>${s.subtitle ? `<p>${md(s.subtitle)}</p>` : ''}</div>` : '';
 
 B.cover = (s) => {
   const chips = (spec.chapters || []).map((c, i) => `<span class="chip"${an('pop', 1.6 + i * .18)}><b>${String(i + 1).padStart(2, '0')}</b>${esc(c)}</span>`).join('');
+  snd('thump', .45, -3); snd('chime', .9, -10);
   return `<div class="cover">
   <div class="cv-l"><div class="kick"${an('left', .3)}>${md(s.kicker || '')}</div>
     <h1${an('tilt', .55, { d: 1.1 })}>${md(s.title)}</h1>
@@ -148,7 +209,7 @@ B.cover = (s) => {
   <div class="cv-r"${an('pop', .8, { d: 1.2, float: '12,7,0' })}><div class="ring r1"></div><div class="ring r2"></div>
     <div class="disc">${s.image ? `<img src="${imgSrc(s.image)}">` : icon(s.icon || 'GiWorms', 'big')}</div></div></div>`;
 };
-B.chapter = (s) => `<div class="chap" style="--c:${col(s.color, 'P')}">
+B.chapter = (s) => `${snd('whoosh', .05, -4)}${snd('chime', .55, -7)}<div class="chap" style="--c:${col(s.color, 'P')}">
   <div class="band"${an('wipe', .1, { d: 1, e: 'inout' })}></div>
   <div class="cnum"${an('zoom', .25, { d: 1.2 })}>${String(s.num ?? (s.chapter + 1)).padStart(2, '0')}</div>
   <div class="ctext"><div class="ckick"${an('left', .5)}>Parte ${s.num ?? (s.chapter + 1)} de ${(spec.chapters || []).length}</div>
@@ -171,7 +232,7 @@ function worldLayer(s, W, H, inner, kf, marks = [], labels = []) {
 }
 const camKf = (s, cam, toWorld, W, H) => { const kf = [[0, W / 2, H / 2, 1]];
   const cl = (v, z, L) => Math.min(L - L / (2 * z), Math.max(L / (2 * z), v));   // el encuadre nunca sale del mundo
-  for (const c of cam || []) { const z = c.zoom || 1, [x, y] = toWorld(c.x ?? 50, c.y ?? 50); kf.push([at(s, c.at), cl(x, z, W), cl(y, z, H), z, c.dur || 2.2]); }
+  for (const c of cam || []) { const z = c.zoom || 1, [x, y] = toWorld(c.x ?? 50, c.y ?? 50); const t = at(s, c.at); if (Math.abs(z - kf[kf.length - 1][3]) > .15) snd('whoosh', t, -13); kf.push([t, cl(x, z, W), cl(y, z, H), z, c.dur || 2.2]); }
   if (cam && cam.length && cam[0].at === 0) { kf[0] = [0, kf[1][1], kf[1][2], kf[1][3]]; } return kf; };
 const labelPos = (l, toWorld) => { const [tx, ty] = l.organ ? l._org : toWorld(l.x, l.y); return Object.assign({}, l, { tx, ty, dx: l.lx !== undefined ? l.lx - tx : (l.dx ?? 160), dy: l.ly !== undefined ? l.ly - ty : (l.dy ?? -90) }); };
 
@@ -192,7 +253,7 @@ B.illus = (s) => {    // escenario 2.5D animado de la biblioteca (capilar, fibra
   const marks = (s.marks || []).map(m => Object.assign({}, m, { r: m.r || 70 }));
   const inner = `<svg class="ill" data-illus="${esc(s.name)}" data-opts="${J(opts)}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"></svg>`;
   return `<div class="illbox full">${worldLayer(s, W, H, inner, camKf(s, s.cam, (x, y) => [x / 100 * W, y / 100 * H], W, H), marks, labels)}</div>
-    <div class="vign"></div>${s.title ? `<div class="stitle glass" data-qa="título"${an('left', .15)}><h2>${md(s.title)}</h2>${s.subtitle ? `<p>${md(s.subtitle)}</p>` : ''}</div>` : ''}
+    <div class="vign"></div>${s.title ? `<div class="stitle glass" data-qa="título"${an('left', .15, { snd: '' })}><h2>${md(s.title)}</h2>${s.subtitle ? `<p>${md(s.subtitle)}</p>` : ''}</div>` : ''}
     ${(s.notes || []).map((n, i) => `<div class="inote ${n.pos || 'br'}" style="--c:${col(n.color, 'P')}" data-qa="nota ${i + 1}"${an('right', at(s, n.at, i), { out: n.until !== undefined ? at(s, n.until) : null })}>${n.icon ? icon(n.icon) : ''}<div>${n.title ? `<h3>${md(n.title)}</h3>` : ''}<p>${md(n.text)}</p></div></div>`).join('')}`;
 };
 
@@ -239,17 +300,34 @@ B.cards = (s) => {
 };
 
 B.stats = (s) => `${title(s)}<div class="stats">${s.items.map((it, i) => { const m = String(it.value).match(/^([^\d]*)([\d.,]+)(.*)$/), num = m && +m[2].replace(',', '.'), dec = m && m[2].includes(',') ? m[2].split(',')[1].length : 0;
-  return `<div class="stat" style="--c:${col(it.color, ['P', 'S', 'P2', 'A'][i % 4])}" data-qa="cifra ${i + 1}"${an('tilt', at(s, it.at, i))}>${it.icon ? `<div class="sic">${icon(it.icon)}</div>` : ''}
+  return `<div class="stat" style="--c:${col(it.color, ['P', 'S', 'P2', 'A'][i % 4])}" data-qa="cifra ${i + 1}"${an('tilt', at(s, it.at, i), { snd: 'reveal', sndGain: -6 })}>${it.icon ? `<div class="sic">${icon(it.icon)}</div>` : ''}
    <div class="sv">${m && it.count !== false ? `${esc(m[1])}<span${an('none', at(s, it.at, i), { count: num, dec, d: 1.4 })}>0</span>${esc(m[3])}` : esc(it.value)}</div><div class="sl">${md(it.label)}</div></div>`; }).join('')}</div>`;
 
 B.table = (s) => `${title(s)}<div class="tbl" data-qa="tabla"><table><thead><tr${an('fade', .4)}>${s.columns.map(c => `<th>${md(c)}</th>`).join('')}</tr></thead>
   <tbody>${s.rows.map((r, i) => { const cells = Array.isArray(r) ? r : r.cells; return `<tr${an('left', at(s, r.at, i))}>${cells.map((c, j) => `<td class="${j === s.hl ? 'hl' : ''}">${md(c)}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>`;
 
-B.alert = (s) => `${title(s)}<div class="alert ${s.tone || 'danger'}" data-qa="alerta"${an('zoom', at(s, s.at, 0))}><div class="aic"${an('pop', at(s, s.at, 0) + .4, { float: '5,1.6,0' })}>${icon(s.icon || 'FaTriangleExclamation')}</div>
+B.alert = (s) => `${title(s)}<div class="alert ${s.tone || 'danger'}" data-qa="alerta"${an('zoom', at(s, s.at, 0), { snd: s.tone === 'ok' ? 'reveal' : 'alert', sndGain: -4 })}><div class="aic"${an('pop', at(s, s.at, 0) + .4, { float: '5,1.6,0' })}>${icon(s.icon || 'FaTriangleExclamation')}</div>
   <div><h3>${md(s.heading || '')}</h3>${(s.lines || [s.text]).map((l, i) => `<p${an('up', at(s, typeof l === 'object' ? l.at : i, 0) + .5)}>${md(typeof l === 'object' ? l.text : l)}</p>`).join('')}</div></div>`;
 
 B.quote = (s) => `<div class="quote"><div class="qk"${an('fade', .3)}>${md(s.kicker || '')}</div><p data-qa="frase"${an('tilt', at(s, s.at, 0), { d: 1.1 })}>${md(s.text)}</p>${s.foot ? `<div class="qf"${an('up', at(s, s.footAt, 0) + 1)}>${md(s.foot)}</div>` : ''}</div>`;
 
+B.case = (s) => {     // caso clínico prototipo: el paciente a la izquierda, los hallazgos entran uno por uno
+  const p = s.patient || {}, fw = focusWins(s, s.items);
+  return `${title(s)}<div class="case"><div class="cpat" data-qa="paciente"${an('swing', at(s, p.at, 0), { d: 1.1 })}><div class="cav">${icon(p.icon || 'FaUserInjured')}</div>
+    <h3>${md(p.title || '')}</h3>${p.sub ? `<p>${md(p.sub)}</p>` : ''}${(p.chips || []).map(c => `<span class="cchip">${md(c)}</span>`).join('')}</div>
+   <div class="cfind" data-qa="hallazgos">${s.items.map((it, i) => `<div class="cf ${it.tone || ''}" style="--c:${col(it.color, it.tone === 'em' ? 'EM' : 'P')}"${an('left', at(s, it.at, i + 1), { group: 'cs', focus: fw[i] })}>
+     <div class="cfi">${icon(it.icon || 'FaCircleDot')}</div><div><b>${md(it.title || '')}</b>${it.text ? `<span>${md(it.text)}</span>` : ''}</div></div>`).join('')}
+   ${s.question ? `<div class="cq"${an('pop', at(s, s.question.at, s.beats.length - 1))}>${icon('FaCircleQuestion')}<span>${md(s.question.text)}</span></div>` : ''}</div></div>`;
+};
+B.quiz = (s) => {     // pregunta de repaso: opciones, cuenta regresiva (pausa de la frase) y revelación de la correcta
+  const tq = at(s, s.qAt, 0), tr = at(s, s.revealAt, 1), think = Math.max(2, Math.round(tr - (s.beats[s.qAt || 0].t1 + .2)));
+  const tc = tr - think; for (let k = 0; k < think; k++) snd('tick', tc + k, -2);
+  return `${title(s)}<div class="quiz"><div class="qq" data-qa="pregunta"${an('tilt', tq, { d: 1 })}>${md(s.question)}</div>
+   <div class="qopts">${s.options.map((o, i) => `<div class="qo ${i === s.answer ? 'ok' : ''}" data-qa="opción ${i + 1}"${an('up', tq + .9 + i * .25, { snd: 'tick', sndGain: -8, group: 'q', focus: i === s.answer ? [[tr, s.dur]] : null })}>
+     <b>${'ABCDE'[i]}</b><span>${md(o)}</span>${i === s.answer ? `<i class="qchk"${an('pop', tr + .1, { snd: 'reveal', sndGain: -3 })}>${icon('FaCheck')}</i>` : ''}</div>`).join('')}</div>
+   <div class="qtimer"${an('pop', tc, { out: tr })}><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="qtr"/><circle cx="60" cy="60" r="52" class="qtf"${an('draw', tc, { d: think, e: 'lin', snd: '' })}/></svg><span${an('none', tc, { countdown: think, d: think })}>${think}</span></div>
+   ${s.explain ? `<div class="qexp" data-qa="explicación"${an('up', tr + .8)}>${icon('FaLightbulb')}<span>${md(s.explain)}</span></div>` : ''}</div>`;
+};
 B.end = (s) => `${title(s)}<div class="endg"><ol class="take" data-qa="claves">${(s.items || []).map((it, i) => `<li${an('left', at(s, it.at, i))}><b>${i + 1}</b><span>${md(it.text || it)}</span></li>`).join('')}</ol>
   ${s.sources ? `<div class="srcs" data-qa="fuentes"${an('fade', at(s, s.sourcesAt, 0))}><h4>Fuentes</h4>${s.sources.map(x => `<p>${md(x)}</p>`).join('')}</div>` : ''}</div>`;
 
@@ -261,7 +339,10 @@ const vars = `:root{${Object.entries(T).map(([k, v]) => `--${k}:#${v}`).join(';'
 const motifSvg = (i) => `<svg viewBox="0 0 100 40" width="${120 + (i % 3) * 40}"><path d="M5,20 C20,${i % 2 ? 5 : 35} 35,${i % 2 ? 35 : 5} 50,20 S80,${i % 2 ? 5 : 35} 95,20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`;
 function sceneHtml(s) {
   if (!B[s.type]) throw new Error(`Escena ${s.idx}: tipo desconocido "${s.type}"`);
-  const body = B[s.type](s), cues = cuesOf(s);
+  CUR = s; s.sfx = []; s.ambient = s.ambient !== undefined ? s.ambient : (s.type === 'illus' ? AMBIENT[s.name] : null);
+  for (const e of s.sfxExtra || []) snd(e.name, at(s, e.at), e.gain || 0);   // efectos manuales del spec
+  const body = B[s.type](s), cues = cuesOf(s); CUR = null;
+  s.sfx.sort((a, b) => a[0] - b[0]); s.sfx = s.sfx.filter((e, i, A) => !A.slice(0, i).some(p => Math.abs(p[0] - e[0]) < .12)).slice(0, 60);
   const ch = spec.chapters || [], ci = s.chapter;
   const hud = s.type === 'cover' ? '' : `<div class="hud-chap">${ci !== undefined && ci >= 0 ? `<b>${String(ci + 1).padStart(2, '0')}</b>${esc(ch[ci] || '')}` : ''}</div><div class="hud-brand">${esc(spec.brand || spec.title || '')}</div>`;
   const ticks = ch.map((c, i) => { const f = scenes.find(x => x.chapter === i); return f ? `<u style="left:${(100 * f.offset / TOTAL).toFixed(2)}%"></u>` : ''; }).join('');
@@ -296,15 +377,23 @@ async function openPage(browser, s) {
   await page.evaluate(() => document.fonts.ready);
   return page;
 }
-function sceneAudio(s, out) {   // silencio inicial + frases separadas por pausas + cola, a duración exacta
-  const args = ['-y', '-v', 'error'], f = []; let n = 0, lab = [];
+function sceneAudio(s, out) {   // voz (silencio inicial + frases + pausas + cola) + efectos + ambiente, a duración exacta
+  const args = ['-y', '-v', 'error'], f = []; let n = 0; const lab = [];
   const sil = (d) => { args.push('-f', 'lavfi', '-t', d.toFixed(3), '-i', 'anullsrc=r=48000:cl=mono'); lab.push(`[${n}:a]`); n++; };
   if (!s.beats.length) sil(s.dur); else {
     sil(s.beats[0].t0);
     s.beats.forEach((b, i) => { const segEnd = i < s.beats.length - 1 ? s.beats[i + 1].t0 : s.dur; args.push('-i', b.file);
       f.push(`[${n}:a]aresample=48000,aformat=channel_layouts=mono,apad=whole_dur=${(segEnd - b.t0).toFixed(3)}[a${n}]`); lab.push(`[a${n}]`); n++; });
   }
-  f.push(`${lab.join('')}concat=n=${lab.length}:v=0:a=1,atrim=0:${s.dur.toFixed(3)}[out]`);
+  f.push(`${lab.join('')}concat=n=${lab.length}:v=0:a=1[voz]`);
+  const mix = ['[voz]'], vol = spec.sfxVolume ?? -12;
+  for (const [t, name, g] of s.sfx || []) { const fl = path.join(SFXDIR, name + '.wav'); if (!fs.existsSync(fl) || t >= s.dur) continue;
+    args.push('-i', fl); f.push(`[${n}:a]adelay=${Math.round(t * 1000)}:all=1,volume=${vol + g}dB[e${n}]`); mix.push(`[e${n}]`); n++; }
+  if (s.ambient && fs.existsSync(path.join(SFXDIR, s.ambient + '.wav'))) {
+    args.push('-stream_loop', '-1', '-i', path.join(SFXDIR, s.ambient + '.wav'));
+    f.push(`[${n}:a]atrim=0:${s.dur.toFixed(3)},afade=t=in:d=1.2,afade=t=out:st=${Math.max(0, s.dur - 1.2).toFixed(3)}:d=1.2,volume=${spec.ambientVolume ?? -24}dB[e${n}]`); mix.push(`[e${n}]`); n++;
+  }
+  f.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=first,atrim=0:${s.dur.toFixed(3)},alimiter=limit=0.95[out]`);
   args.push('-filter_complex', f.join(';'), '-map', '[out]', '-c:a', 'pcm_s16le', out);
   const r = spawnSync('ffmpeg', args, { encoding: 'utf8' }); if (r.status) throw new Error('Audio escena ' + s.idx + ': ' + r.stderr);
 }

@@ -25,7 +25,7 @@
     const a = { el, type: el.dataset.in, t: el.dataset.t === undefined ? null : +el.dataset.t, d: +(el.dataset.d || .8),
       out: el.dataset.out === undefined ? null : +el.dataset.out, e: el.dataset.e || 'out', group: el.dataset.group || null,
       focus: el.dataset.focus ? JSON.parse(el.dataset.focus) : null, float: el.dataset.float ? el.dataset.float.split(',').map(Number) : null,
-      count: el.dataset.count !== undefined ? +el.dataset.count : null, dec: +(el.dataset.dec || 0), svg: el instanceof SVGElement };
+      count: el.dataset.count !== undefined ? +el.dataset.count : null, countdown: el.dataset.countdown !== undefined ? +el.dataset.countdown : null, dec: +(el.dataset.dec || 0), svg: el instanceof SVGElement };
     if (a.type === 'draw') { el.setAttribute('pathLength', '1'); el.style.strokeDasharray = '1 1'; }
     if (a.type === 'type') a.full = el.textContent;
     return a;
@@ -53,6 +53,7 @@
         case 'none': break;
       }
       if (a.count !== null) { const v = a.count * E.out(clamp(k * 1.1)); a.el.textContent = v.toLocaleString('es', { minimumFractionDigits: a.dec, maximumFractionDigits: a.dec }); }
+      if (a.countdown !== null) a.el.textContent = String(Math.max(0, Math.ceil(a.countdown * (1 - clamp(k)) - 1e-6)));
       if (a.out !== null) { const ko = E.inout(P(t, a.out, .5)); o *= 1 - ko; ty -= ko * 25; }
       const hl = a.hl, gdim = a.group ? groups[a.group] * (1 - hl) : 0;
       if (a.float) { const [amp, per, ph] = a.float; ty += amp * Math.sin(2 * Math.PI * t / per + (ph || 0)); }
@@ -433,7 +434,9 @@
     if (!subEl) return;
     const c = SC.cues.find(c => t >= c.t0 && t < c.t1);
     if (!c) { subEl.style.opacity = 0; return; }
-    if (c !== lastCue) { subTx.innerHTML = c.html; lastCue = c; }
+    if (c !== lastCue) { subTx.innerHTML = c.html; lastCue = c; c.ws = [...subTx.querySelectorAll('.w')].map(w => [w, +w.dataset.t]); }
+    for (let i = 0; i < c.ws.length; i++) { const [w, wt] = c.ws[i], nx = i + 1 < c.ws.length ? c.ws[i + 1][1] : c.t1;
+      w.className = 'w' + (w.classList.contains('k') ? ' k' : '') + (t >= nx ? ' past' : t >= wt - .03 ? ' now' : ''); }
     subEl.style.opacity = Math.min(P(t, c.t0, .12), 1 - P(t, c.t1 - .1, .1)).toFixed(3);
   }
   const prog = document.querySelector('#prog i');
