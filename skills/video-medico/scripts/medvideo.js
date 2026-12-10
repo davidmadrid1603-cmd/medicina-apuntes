@@ -78,6 +78,12 @@ const imgSize = (src) => { const f = path.resolve(specDir, src); try { if (f.end
 
 // ------------------------------------------------------------------ 1. voz: un audio por frase (beat)
 const scenes = spec.scenes.map((s, i) => Object.assign({ idx: i + 1 }, s, { beats: (s.beats || []).map(b => typeof b === 'string' ? { say: b } : b) }));
+// Decisión de David: nada de preguntas durante la explicación. `ask` y `quiz` solo en la ronda final
+// (tras el último contenido; después de un quiz solo pueden venir más quiz o `end`).
+scenes.forEach((s, i) => {
+  if (s.ask && s.ask.length) console.warn(`AVISO escena ${s.idx} (${s.type}): tiene "ask" (pregunta durante la explicación). Muévela a la ronda final de quiz.`);
+  if (s.type === 'quiz' && scenes.slice(i + 1).some(n => !['quiz', 'end'].includes(n.type))) console.warn(`AVISO escena ${s.idx}: quiz en medio del video. Las preguntas van todas al final.`);
+});
 // Cada frase se parte en palabras visibles; se sabe qué tramo del texto hablado corresponde a cada una.
 // **negrita** y las palabras de spec.keywords se colorean en los subtítulos.
 const KEYS = new Set((spec.keywords || []).map(k => k.toLowerCase()));

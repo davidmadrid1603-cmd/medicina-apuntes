@@ -25,13 +25,9 @@ Estado al 10 dic 2026 (sesión de creación del motor con David). Leer antes de 
 
 ## Pendientes del motor (en orden)
 
-1. **Personajes más expresivos** (`scripts/historia.js`):
-   - Caminar (piernas alternadas, balanceo) y girar la cabeza o el cuerpo.
-   - Ropa con más detalle (cuello, mangas, botones, pliegues) y sombras suaves en el cuerpo y en el piso.
-   - Cejas y boca más marcadas; parpadeo y respiración más visibles.
-   - Corregir gestos: que la mano con el chorizo **llegue a la boca** al comer; manos en la cintura del cazador (`caderas`) sin brazos abiertos.
+1. ✅ **Personajes más expresivos** (hecho el 10 dic, falta el visto bueno de David con `ejemplos/ronda4-personajes.json`): caminan al cambiar `x`, giran la cabeza (`look`), ropa con cuello, botonera, cinturón, pliegues, mangas y sombras; párpados, cejas, boca, respiración; el chorizo llega a la boca; `caderas` con codos afuera; bata de médico y acciones nuevas (`senalar`, `explicar`, `asentir`, `tomar`, `abrazar`).
 2. **Cierre del caso**: escena final animada en la que Carlos y su familia reciben diagnóstico, exámenes y tratamiento, y mejoran (nuevos planos de `historia`: consultorio con médico, laboratorio, recuperación).
-3. Quitar del flujo la escena `quiz` intermedia y el campo `ask` de los specs (el motor los conserva, pero David no los quiere durante la explicación).
+3. ✅ Preguntas solo al final: `ask` quitado de los ejemplos; el motor imprime `AVISO` si aparece `ask` o un `quiz` antes del final.
 4. Escenarios que faltan para diagnóstico y tratamiento: frotis con eosinófilos, biopsia o triquinoscopía, placa de ELISA o Western blot, fármaco actuando sobre los adultos intestinales.
 5. Opcional, cuando se pida: formato vertical 9:16.
 
@@ -44,4 +40,5 @@ caso animado → 6 partes → resumen final → cierre del caso → ronda de pre
 - `muestrario-triquinosis.json`: los 12 tipos de escena con contenido real.
 - `ronda2-caso-y-repaso.json`: voz Jorge, karaoke, efectos, caso en tarjeta y pregunta de repaso.
 - `ronda3-caso-animado.json`: mini película del caso (8 planos), zoom continuo, capilar y célula nodriza.
+- `ronda4-personajes.json`: personajes nuevos (caminata, doctora con bata, señalar, asentir, comer). Pendiente de aprobación.
 Las rutas de imágenes son relativas a la carpeta del spec (`../../../Infectologia/...`).

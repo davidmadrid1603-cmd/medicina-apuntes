@@ -407,13 +407,6 @@
     "¿Por qué se hinchan los párpados? Porque la pared dañada deja escapar líquido y proteínas: eso explica el **edema periorbitario**, las **hemorragias en astilla** y la **hipoalbuminemia**.",
     "Finalmente, la larva sale del capilar buscando su destino: el músculo estriado."
    ],
-   "ask": [
-    {
-     "at": 2,
-     "text": "¿Por qué se hinchan los párpados?",
-     "until": 3
-    }
-   ],
    "zoomTo": [
     70,
     85

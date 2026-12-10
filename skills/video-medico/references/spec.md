@@ -63,9 +63,12 @@ Campos: `name`, `stages` (lista de `at`: cuándo empieza cada etapa), `labels`, 
 - Un plano dura hasta que empieza el siguiente. `push` = zoom lento del plano [inicio, fin]; `focus` = centro del zoom; `fx: "impacto"` = destello, sacudida y golpe sonoro.
 - Fondos (`bg`): `bosque`, `patio`, `cuarto`, `espejo` (primer plano frente al espejo; usar actor con `y` ≈ 1250 y `scale` 1,25), `consultorio`, `oscuro`.
 - Utilería (`props`): `parrilla {x}`, `mesa {x, w}`, `icono {icon, x, y, size, color, flip}` (cualquier ícono: `GiBoar`, `GiPig`, `GiCow`, `GiMosquito`…), `termometro {x, y, from, to, at}`, `calendario {x, y, from, to, label, at, dur}`, `texto {text, x, y, size, color, at}`, `corte {x, y, r, at}` (corte del alimento con larvas enquistadas).
-- Acciones: `idle`, `comer` (sostiene chorizo), `cocinar` (pinza), `saludar`, `reir`, `abdomen`, `ojos`, `mandibula`, `mialgia`, `termometro`, `escalofrio`, `caderas`, `mostrar`. `hold` / `holdL`: `chorizo`, `termometro`, `pinza`, `plato`.
-- Estados de ánimo (`mood`): `neutro`, `feliz`, `risa`, `preocupado`, `enfermo`, `fiebre` (rubor, sudor, temblor), `dolor`, `edema` (párpados hinchados), `sorpresa`. Cambian con transición suave.
-- Si `x` cambia en un `act`, el personaje se desplaza en 1,2 s.
+- Actor: `x`, `y`, `sex: "f"`, `kid`, `scale`, `skin`, `shirt`, `pants`, `hair`, `shoes`, `bata: true` (médico: bata con solapas, bolsillos y corbata; `shirt` = camisa de abajo), `mangas: "largas" | "cortas"`, `look` (giro de cabeza inicial, −1 izquierda … 1 derecha), `flip`, `hold`, `holdL`.
+- `acts`: `{at, action, mood, x, look, hold, holdL, flip}`. Cada campo cambia solo lo que nombra.
+- **Caminar**: basta con cambiar `x` en un `act`. El personaje camina (piernas con rodilla, brazos opuestos, rebote, cabeza girada hacia donde va) a ~260 px/s, mínimo 1,2 s. El último actor de la lista se dibuja delante: el que cruza la escena va al final.
+- Acciones: `idle`, `comer` (el chorizo llega a la boca, mordiscos que lo acortan, masticación), `cocinar` (pinza), `saludar`, `reir`, `abdomen`, `ojos` (toca el párpado hinchado sin taparlo), `mandibula`, `mialgia`, `termometro`, `escalofrio`, `caderas` (manos en la cintura, codos afuera), `mostrar`, `senalar` (índice extendido), `explicar` (mano abierta que acompaña), `asentir` (cabeza), `tomar` (lleva algo a la boca: pastillas), `abrazar`, `estirarse`. `hold` / `holdL`: `chorizo`, `termometro`, `pinza`, `plato`, `carpeta`, `pastillas`, `jeringa`.
+- Estados de ánimo (`mood`): `neutro`, `feliz`, `risa`, `preocupado`, `enfermo`, `fiebre` (rubor, sudor, temblor), `dolor`, `edema` (párpados hinchados), `sorpresa`, `triste`, `cansado`, `alivio`, `atento`, `serio`. Cambian con transición suave.
+- Siempre vivos: parpadeo con párpado, respiración visible (más rápida con fiebre o dolor), cejas y boca marcadas (dientes y lengua al reír o masticar), sombras suaves en el cuerpo y en el suelo. Cuando la mano sube a la cara, el brazo pasa delante de la cabeza.
 
 ### figure
 `image` (SVG o imagen), `cam`, `marks` y `labels` con `x, y` en **% de la imagen**, `caption`.
@@ -101,6 +104,7 @@ Campos: `name`, `stages` (lista de `at`: cuándo empieza cada etapa), `labels`, 
 `patient: {icon, title, sub, chips: []}`, `items: [{icon, title, text, tone: "em", at}]`, `question: {text, at}`.
 
 ### quiz (solo en la ronda final)
+El motor avisa (`AVISO`) si hay un `quiz` seguido de contenido o una escena con `ask`: David no quiere preguntas durante la explicación. `ask` queda solo por compatibilidad; no usarlo.
 `question`, `options` (4), `answer` (índice), `explain`, `qAt` (frase de la pregunta), `revealAt` (frase de la respuesta). La frase de la pregunta lleva `"pause": 5`: esa pausa es la cuenta regresiva.
 
 ### end
