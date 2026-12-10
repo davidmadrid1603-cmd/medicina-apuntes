@@ -413,6 +413,8 @@
     };
   };
 
+  // extensiones (historia.js y otras): reciben las herramientas del motor y registran escenarios nuevos
+  for (const ext of window.VM_EXT || []) ext({ ILL, S, D, P, E, clamp, lerp, rng, hexLerp, guide, along, wavePts, spiralPts, blend, Worm, defsCommon, rbc, eosinophil, mastCell, stg });
   const illus = [...document.querySelectorAll('svg[data-illus]')].map(svg => {
     const f = ILL[svg.dataset.illus]; if (!f) { console.error('Escenario desconocido: ' + svg.dataset.illus); return null; }
     return f(svg, JSON.parse(svg.dataset.opts || '{}'));
@@ -443,9 +445,18 @@
   const stage = document.querySelector('#stage');
   function runHud(t) {
     if (prog) prog.style.width = (100 * (SC.offset + t) / SC.total).toFixed(3) + '%';
-    const fin = P(t, 0, .5), fout = 1 - P(t, SC.dur - .4, .4);
-    stage.style.opacity = Math.min(fin, fout).toFixed(3);
-    stage.style.transform = `scale(${(1 + .015 * (1 - E.out(fin))).toFixed(4)})`;
+    if (SC.trans === 'fade') {
+      const fin = P(t, 0, .5), fout = 1 - P(t, SC.dur - .4, .4);
+      stage.style.opacity = Math.min(fin, fout).toFixed(3); stage.style.transform = `scale(${(1 + .015 * (1 - E.out(fin))).toFixed(4)})`;
+    } else {   // zoom continuo: la escena nace desde un punto y al final la cámara se mete en el detalle elegido
+      const ki = E.out(P(t, 0, .8)), ko = P(t, SC.dur - .8, .8), keo = ko * ko * ko;
+      const [ix, iy] = SC.enter || [960, 540], [ox, oy] = SC.exit || [960, 540];
+      const s = lerp(SC.first ? .92 : .35, 1, ki) * lerp(1, 3.2, keo);
+      const fx = ko > 0 ? ox : ix, fy = ko > 0 ? oy : iy;
+      stage.style.transformOrigin = `${fx}px ${fy}px`; stage.style.transform = `scale(${s.toFixed(4)})`;
+      stage.style.opacity = Math.min(P(t, 0, .35), 1 - P(t, SC.dur - .35, .35)).toFixed(3);
+      stage.style.filter = ko > .3 || ki < .5 ? `blur(${(Math.max(0, ko - .3) * 10 + Math.max(0, .5 - ki) * 8).toFixed(1)}px)` : 'none';
+    }
   }
 
   window.seek = (t) => { runBg(t); runCams(t); runMovers(t); runAnims(t); for (const u of illus) u(t); runSubs(t); runHud(t); };

@@ -247,6 +247,11 @@ B.figure = (s) => {   // imagen o SVG del tema con zoom/paneo de cámara, anillo
 B.illus = (s) => {    // escenario 2.5D animado de la biblioteca (capilar, fibra, intestino, estomago, cuerpo); x, y en px (1920×1080)
   const W = 1920, H = 1080, opts = Object.assign({}, s.opts || {}, { stages: (s.stages || []).map(a => at(s, a)) });
   const x0 = opts.x0 || 620;
+  if (s.name === 'historia') {   // mini película: los "at" de planos, acciones y utilería pasan a segundos
+    const abs = (v) => Array.isArray(v) ? v.map(abs) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => k === 'at' ? ['t', at(s, x)] : [k, abs(x)])) : v;
+    opts.shots = abs(s.shots || []).map((sh, i) => { if (i) snd(sh.fx === 'impacto' ? 'thump' : 'whoosh', sh.t, sh.fx === 'impacto' ? 0 : -14); if (sh.fx === 'impacto') snd('reveal', sh.t + .9, -4);
+      (sh.props || []).forEach(p => { if (p.icon) p.svg = icon(p.icon, 'x'); }); return sh; });
+  }
   if (s.name === 'cuerpo') { opts.x0 = x0; opts.hot = (s.hot || []).map((h, i) => ({ organ: h.organ, color: h.color && col(h.color), t: at(s, h.at, i) })); if (s.route !== undefined) opts.route = at(s, s.route); }
   const toWorld = (x, y) => [x, y];
   const labels = (s.labels || []).map(l => { if (l.organ) { const o = ORGANS[l.organ] || [0, 540]; l = Object.assign({}, l, { _org: [x0 + o[0], o[1]] }); } return labelPos(l, toWorld); });
@@ -331,6 +336,10 @@ B.quiz = (s) => {     // pregunta de repaso: opciones, cuenta regresiva (pausa d
 B.end = (s) => `${title(s)}<div class="endg"><ol class="take" data-qa="claves">${(s.items || []).map((it, i) => `<li${an('left', at(s, it.at, i))}><b>${i + 1}</b><span>${md(it.text || it)}</span></li>`).join('')}</ol>
   ${s.sources ? `<div class="srcs" data-qa="fuentes"${an('fade', at(s, s.sourcesAt, 0))}><h4>Fuentes</h4>${s.sources.map(x => `<p>${md(x)}</p>`).join('')}</div>` : ''}</div>`;
 
+// pregunta en flujo: aparece arriba, la narración la responde enseguida; no detiene el video
+function askHtml(s) { return (s.ask || []).map((q, i) => { const t = at(s, q.at, 0), u = q.until !== undefined ? at(s, q.until) : null;
+  return `<div class="ask" data-qa="pregunta ${i + 1}"${an('down', t, { out: u ?? Math.min(s.dur - 1, t + (q.dur || 6)), snd: 'pop', sndGain: -4 })}>${icon('FaCircleQuestion')}<span>${md(q.text)}</span></div>`; }).join(''); }
+
 // ------------------------------------------------------------------ 4. HTML de cada escena
 const FONTS = [['Bebas Neue', 'bebas-neue', 400], ['Montserrat', 'montserrat', 600], ['Montserrat', 'montserrat', 800], ['Montserrat', 'montserrat', 900], ['Poppins', 'poppins', 400], ['Poppins', 'poppins', 600], ['Poppins', 'poppins', 700]]
   .map(([f, p, w]) => `@font-face{font-family:'${f}';font-weight:${w};src:url(${fileUrl(path.join(CACHE, '@fontsource', p, 'files', `${p}-latin-${w}-normal.woff2`))}) format('woff2')}`).join('\n');
@@ -341,7 +350,10 @@ function sceneHtml(s) {
   if (!B[s.type]) throw new Error(`Escena ${s.idx}: tipo desconocido "${s.type}"`);
   CUR = s; s.sfx = []; s.ambient = s.ambient !== undefined ? s.ambient : (s.type === 'illus' ? AMBIENT[s.name] : null);
   for (const e of s.sfxExtra || []) snd(e.name, at(s, e.at), e.gain || 0);   // efectos manuales del spec
-  const body = B[s.type](s), cues = cuesOf(s); CUR = null;
+  const body = B[s.type](s) + askHtml(s), cues = cuesOf(s);
+  const TR = s.transition || spec.transition || 'zoom', pt = (v) => v ? [v[0] <= 100 && v[1] <= 100 && !v.px ? v[0] * 19.2 : v[0], v[0] <= 100 && v[1] <= 100 && !v.px ? v[1] * 10.8 : v[1]] : null;
+  const nxt = scenes[s.idx]; if (TR === 'zoom' && nxt) snd('whoosh', s.dur - .75, -12);
+  CUR = null;
   s.sfx.sort((a, b) => a[0] - b[0]); s.sfx = s.sfx.filter((e, i, A) => !A.slice(0, i).some(p => Math.abs(p[0] - e[0]) < .12)).slice(0, 60);
   const ch = spec.chapters || [], ci = s.chapter;
   const hud = s.type === 'cover' ? '' : `<div class="hud-chap">${ci !== undefined && ci >= 0 ? `<b>${String(ci + 1).padStart(2, '0')}</b>${esc(ch[ci] || '')}` : ''}</div><div class="hud-brand">${esc(spec.brand || spec.title || '')}</div>`;
@@ -353,8 +365,8 @@ function sceneHtml(s) {
 <div id="stage">${body}</div>
 <div id="hud">${hud}<div id="prog"><i></i>${ticks}</div></div>
 ${spec.subtitles === 'srt' ? '' : '<div id="subs"><span></span></div>'}
-<script>window.SCENE=${JSON.stringify({ dur: s.dur, offset: s.offset, total: TOTAL, cues, safeBottom: 905 })};window.ORGANS=${JSON.stringify(ORGANS)};</script>
-<script src="${fileUrl(path.join(HERE, 'runtime.js'))}"></script></body></html>`;
+<script>window.SCENE=${JSON.stringify({ dur: s.dur, offset: s.offset, total: TOTAL, cues, safeBottom: 905, trans: TR, first: s.idx === 1, exit: pt(s.zoomTo), enter: pt(s.zoomFrom || (scenes[s.idx - 2] && scenes[s.idx - 2].zoomTo ? [50, 50] : null)) })};window.ORGANS=${JSON.stringify(ORGANS)};</script>
+<script src="${fileUrl(path.join(HERE, 'historia.js'))}"></script><script src="${fileUrl(path.join(HERE, 'runtime.js'))}"></script></body></html>`;
 }
 for (const s of scenes) { s.html = path.join(OUT, '_build', `s${String(s.idx).padStart(2, '0')}.html`); fs.writeFileSync(s.html, sceneHtml(s)); }
 

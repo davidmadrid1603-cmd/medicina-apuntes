@@ -191,3 +191,6 @@ b.em{color:var(--em);font-weight:700} mark{background:linear-gradient(transparen
 .qtimer span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 72px Montserrat;color:var(--p)}
 .qexp{display:flex;gap:18px;align-items:center;margin-top:26px;max-width:1450px;background:color-mix(in srgb,var(--ok) 12%,#fff);border-radius:20px;padding:18px 26px;font:400 28px/1.35 Poppins;box-shadow:var(--sh1)}
 .qexp .ic{flex:none;font-size:44px;color:var(--ok)}
+/* ---------- pregunta en flujo ---------- */
+.ask{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:150px;z-index:8;display:flex;align-items:center;gap:16px;background:var(--s);color:#fff;font:700 34px/1.2 Poppins;padding:16px 30px;border-radius:50px;box-shadow:var(--sh3);white-space:nowrap}
+.ask .ic{font-size:42px}
