@@ -1,0 +1,2513 @@
+{
+ "name": "triquinosis-problemario",
+ "title": "Triquinosis · Problemario",
+ "brand": "Triquinosis · Problemario · Ronda de preguntas",
+ "theme": "carne-musculo",
+ "voice": {
+  "engine": "edge",
+  "voice": "es-MX-JorgeNeural",
+  "rate": "+0%"
+ },
+ "keywords": [
+  "Trichinella",
+  "Venezuela",
+  "eosinofilia",
+  "eosinófilos",
+  "CPK",
+  "célula nodriza",
+  "albendazol",
+  "tétrada",
+  "Chagas",
+  "importado",
+  "báquiro"
+ ],
+ "lexico": {
+  "pronunciacion": {
+   "MPPS": "eme pe pe ese",
+   "INSAI": "insái",
+   "UCV": "u ce uve",
+   "ETA": "e te a",
+   "ST-T": "ese te te"
+  }
+ },
+ "chapters": [
+  "Venezuela",
+  "Riesgo local",
+  "Biología",
+  "Clínica",
+  "Diagnóstico",
+  "Tratamiento",
+  "Prevención",
+  "Diferenciales",
+  "Trampas"
+ ],
+ "transition": "zoom",
+ "scenes": [
+  {
+   "type": "cover",
+   "kicker": "Problemario · Ronda de preguntas",
+   "title": "Triquinosis",
+   "subtitle": "Las preguntas más probables del profesor, respondidas: del parásito a Venezuela",
+   "image": "../Triquinosis_ilustraciones/larva-cabecera.svg",
+   "authors": "David Madrid",
+   "beats": [
+    "Bienvenido. En este video respondemos, una por una, las preguntas más probables de la ronda de preguntas sobre triquinosis.",
+    "Empezamos por Venezuela y su geografía, seguimos con el parásito, la clínica, el diagnóstico, el tratamiento y la prevención, y cerramos con los diferenciales y las preguntas trampa."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "historia",
+   "chapter": 0,
+   "zoomTo": [
+    50,
+    35
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "bg": "patio",
+     "label": "Mendoza, Argentina · julio",
+     "caption": "Matanza familiar: salami casero",
+     "push": [
+      1,
+      1.06
+     ],
+     "props": [
+      {
+       "type": "mesa",
+       "x": 1200,
+       "w": 520
+      }
+     ],
+     "actors": [
+      {
+       "sex": "f",
+       "shirt": "#3E7CB1",
+       "hair": "#6B3B1E",
+       "x": 1350,
+       "acts": [
+        {
+         "at": 0,
+         "action": "reir",
+         "mood": "risa",
+         "look": -0.6
+        }
+       ]
+      },
+      {
+       "shirt": "#C8102E",
+       "pants": "#2F3A56",
+       "hair": "#1E120C",
+       "skin": "#C68A62",
+       "x": 760,
+       "acts": [
+        {
+         "at": 0,
+         "action": "comer",
+         "mood": "feliz",
+         "look": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "bg": "oscuro",
+     "fx": "impacto",
+     "caption": "Curado y ahumado… pero crudo: larvas L1",
+     "push": [
+      1,
+      1.12
+     ],
+     "props": [
+      {
+       "type": "corte",
+       "x": 960,
+       "y": 560,
+       "r": 330,
+       "at": 1
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "bg": "espejo",
+     "label": "Barquisimeto · 12 días después",
+     "caption": "Párpados hinchados, fiebre, dolor muscular",
+     "push": [
+      1.35,
+      1.55
+     ],
+     "focus": [
+      960,
+      330
+     ],
+     "actors": [
+      {
+       "x": 960,
+       "y": 1250,
+       "scale": 1.25,
+       "shirt": "#C8102E",
+       "hair": "#1E120C",
+       "skin": "#C68A62",
+       "acts": [
+        {
+         "at": 2,
+         "action": "idle",
+         "mood": "preocupado"
+        },
+        {
+         "at": "2+1.5",
+         "action": "ojos",
+         "mood": "edema"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "bg": "consultorio",
+     "label": "Consulta",
+     "caption": "¿Triquinosis… en Venezuela?",
+     "push": [
+      1,
+      1.05
+     ],
+     "actors": [
+      {
+       "sex": "f",
+       "bata": true,
+       "shirt": "#7FA7C9",
+       "pants": "#3E5C8A",
+       "hair": "#2A1A12",
+       "skin": "#C98E6A",
+       "x": 1450,
+       "flip": true,
+       "holdL": "carpeta",
+       "acts": [
+        {
+         "at": 3,
+         "action": "idle",
+         "mood": "atento",
+         "look": 0.4
+        },
+        {
+         "at": "3+2",
+         "action": "explicar",
+         "mood": "serio"
+        }
+       ]
+      },
+      {
+       "shirt": "#C8102E",
+       "pants": "#2F3A56",
+       "hair": "#1E120C",
+       "skin": "#C68A62",
+       "x": 700,
+       "acts": [
+        {
+         "at": 3,
+         "action": "mialgia",
+         "mood": "edema",
+         "look": 0.5
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "beats": [
+    "Julio, en Mendoza, Argentina. José, un venezolano de veintiocho años, ayuda en la matanza familiar de unos amigos y prueba el salami casero.",
+    "Está curado y ahumado… pero nunca se cocinó.",
+    "Doce días después, ya de visita en Barquisimeto, amanece con los párpados hinchados, fiebre y dolor en todo el cuerpo.",
+    {
+     "say": "En la consulta, la médica duda: ¿triquinosis, en Venezuela?",
+     "tono": "pregunta",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "type": "chapter",
+   "chapter": 0,
+   "num": 1,
+   "title": "Venezuela y la región",
+   "subtitle": "La pregunta que casi seguro te harán",
+   "icon": "FaEarthAmericas",
+   "beats": [
+    "Primera parte: la triquinosis en Venezuela y en la región."
+   ]
+  },
+  {
+   "type": "quote",
+   "chapter": 0,
+   "kicker": "¿Existe la triquinosis en Venezuela?",
+   "text": "«No se han publicado trabajos con información sobre *Trichinella* circulando en animales o humanos de Guyana, Surinam, Guayana Francesa, **Venezuela** y Paraguay.»",
+   "foot": "Ribicich y cols. · Veterinary Parasitology · 2020",
+   "at": 1,
+   "footAt": 2,
+   "beats": [
+    {
+     "say": "¿Existe la triquinosis en Venezuela?",
+     "tono": "pregunta"
+    },
+    "La respuesta corta: no hay casos humanos ni hallazgos en animales publicados.",
+    "La revisión más completa de Sudamérica, de Ribicich y colaboradores, en dos mil veinte, lo dice así: no hay trabajos publicados sobre Venezuela."
+   ]
+  },
+  {
+   "type": "alert",
+   "chapter": 0,
+   "tone": "warn",
+   "icon": "FaCircleQuestion",
+   "heading": "Desconocido no es lo mismo que libre",
+   "lines": [
+    {
+     "text": "Un país **libre** lo demuestra con vigilancia en mataderos",
+     "at": 1
+    },
+    {
+     "text": "Venezuela **no tiene datos**: nadie la ha buscado de forma sistemática",
+     "at": 1
+    },
+    {
+     "text": "Estatus: **desconocido**",
+     "at": 2
+    }
+   ],
+   "beats": [
+    "Pero ojo: eso no significa que el país esté libre.",
+    "Un país libre lo demuestra con vigilancia en los mataderos. Venezuela, simplemente, no tiene datos.",
+    "La frase para el profesor es esta: el estatus es **desconocido**, no libre."
+   ]
+  },
+  {
+   "type": "bullets",
+   "chapter": 0,
+   "title": "¿Por qué no se reportan casos?",
+   "items": [
+    {
+     "icon": "FaMagnifyingGlass",
+     "title": "Subdiagnóstico",
+     "text": "Fiebre y mialgias se confunden con dengue, leptospirosis o Chagas",
+     "at": 1
+    },
+    {
+     "icon": "FaFlask",
+     "title": "Sin serología de rutina",
+     "text": "La ELISA-ES y el Western blot no son pruebas habituales",
+     "at": 2
+    },
+    {
+     "icon": "FaChartLine",
+     "title": "Vigilancia débil",
+     "text": "El boletín epidemiológico del MPPS es irregular desde 2016",
+     "at": 3
+    },
+    {
+     "icon": "FaFire",
+     "title": "Una cocina que protege",
+     "text": "Pernil, hallaca y chicharrón se comen bien cocidos",
+     "at": 4
+    }
+   ],
+   "beats": [
+    {
+     "say": "¿Y por qué no se reportan casos?",
+     "tono": "pregunta"
+    },
+    "Primero, por subdiagnóstico: la fiebre con mialgias se confunde con dengue, leptospirosis o Chagas.",
+    "Segundo, la serología específica no es una prueba de rutina en el país.",
+    "Tercero, la vigilancia es débil: el boletín epidemiológico dejó de publicarse con regularidad en dos mil dieciséis.",
+    "Y cuarto, la cocina protege: el pernil, la hallaca y el chicharrón se comen bien cocidos."
+   ]
+  },
+  {
+   "type": "table",
+   "chapter": 0,
+   "title": "¿Cómo está Sudamérica?",
+   "hl": 1,
+   "columns": [
+    "Situación",
+    "Países",
+    "Dato"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Endémica",
+      "Argentina · Chile",
+      "6 662 sospechosos (2012–2018) · 258 confirmados (2005–2015)"
+     ],
+     "at": 1
+    },
+    {
+     "cells": [
+      "Anticuerpos",
+      "Bolivia · Ecuador",
+      "Humanos y cerdos · solo cerdos"
+     ],
+     "at": 2
+    },
+    {
+     "cells": [
+      "Solo jabalíes",
+      "Brasil",
+      "Fauna silvestre"
+     ],
+     "at": 2
+    },
+    {
+     "cells": [
+      "Sin presencia documentada",
+      "Perú · Colombia · Uruguay",
+      "Sin hallazgos"
+     ],
+     "at": 3
+    },
+    {
+     "cells": [
+      "Sin estudios",
+      "**Venezuela** · Guyanas · Paraguay",
+      "Estatus desconocido"
+     ],
+     "at": 3
+    }
+   ],
+   "beats": [
+    {
+     "say": "¿Cómo está la región?",
+     "tono": "pregunta"
+    },
+    "Es endémica en Argentina y Chile. Argentina tuvo más de seis mil seiscientos casos sospechosos entre dos mil doce y dos mil dieciocho.",
+    "Bolivia y Ecuador tienen anticuerpos en cerdos, y Bolivia también en humanos. Brasil la tiene solo en jabalíes.",
+    "Perú, Colombia y Uruguay no la tienen documentada. Y Venezuela, las Guayanas y Paraguay no tienen estudios."
+   ]
+  },
+  {
+   "type": "stats",
+   "chapter": 0,
+   "title": "La frontera: Bucaramanga, Colombia",
+   "items": [
+    {
+     "value": "0 %",
+     "label": "cerdos de traspatio con anticuerpos contra Trichinella",
+     "icon": "FaPiggyBank",
+     "count": false,
+     "at": 1
+    },
+    {
+     "value": "40,5 %",
+     "label": "cerdos con cisticercosis en la misma muestra",
+     "icon": "GiPig",
+     "count": false,
+     "at": 1
+    }
+   ],
+   "beats": [
+    "Un dato de la frontera: en Bucaramanga, Colombia, se estudiaron doscientos cerdos de traspatio.",
+    {
+     "say": "Trichinella: cero por ciento. Cisticercosis: cuarenta coma cinco por ciento.",
+     "tono": "cifra"
+    },
+    "En nuestra región, la zoonosis del cerdo que realmente pesa es la **cisticercosis**."
+   ]
+  },
+  {
+   "type": "cards",
+   "chapter": 0,
+   "title": "¿Cómo veríamos un caso aquí?",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "FaPlaneDeparture",
+     "title": "Millones de venezolanos",
+     "lines": [
+      "viven en el exterior"
+     ],
+     "color": "P",
+     "at": 1
+    },
+    {
+     "icon": "FaEarthAmericas",
+     "title": "Argentina y Chile",
+     "lines": [
+      "los dos países endémicos"
+     ],
+     "color": "EM",
+     "at": 1
+    },
+    {
+     "icon": "GiSausage",
+     "title": "Embutido casero crudo",
+     "lines": [
+      "salami, chorizo seco"
+     ],
+     "color": "AMBER",
+     "at": 2
+    }
+   ],
+   "beats": [
+    {
+     "say": "Entonces, ¿cómo veríamos un caso aquí?",
+     "tono": "pregunta"
+    },
+    "Lo más realista es un caso **importado**. Millones de venezolanos viven fuera, y Argentina y Chile están entre los destinos principales.",
+    "Allí el vehículo clásico es el embutido casero crudo: salami, chorizo seco, bondiola.",
+    "Por eso, en la anamnesis, pregunta siempre por viajes o residencia en los últimos dos meses."
+   ]
+  },
+  {
+   "type": "bullets",
+   "chapter": 0,
+   "title": "Si hay un brote en Venezuela, ¿quién actúa?",
+   "items": [
+    {
+     "icon": "FaBuildingColumns",
+     "title": "Instituto Nacional de Higiene «Rafael Rangel»",
+     "text": "Laboratorio nacional de referencia",
+     "at": 1
+    },
+    {
+     "icon": "FaMicroscope",
+     "title": "Instituto de Medicina Tropical «Félix Pifano» · UCV",
+     "text": "Tradición en parasitología clínica",
+     "at": 1
+    },
+    {
+     "icon": "FaClipboardList",
+     "title": "MPPS · epidemiología regional",
+     "text": "Notificación inmediata del brote",
+     "at": 2
+    },
+    {
+     "icon": "GiPig",
+     "title": "INSAI",
+     "text": "Sanidad animal: rastrear el cerdo y su granja",
+     "at": 2
+    }
+   ],
+   "beats": [
+    {
+     "say": "Si hubiera un brote en Venezuela, ¿quién actúa?",
+     "tono": "pregunta"
+    },
+    "El diagnóstico de referencia, el Instituto Nacional de Higiene Rafael Rangel. Y el Instituto de Medicina Tropical Félix Pifano, de la UCV, tiene la tradición en parasitología.",
+    "El brote se notifica de inmediato al Ministerio de Salud, y el INSAI rastrea el cerdo y su granja.",
+    "Eso es **Una Salud**: medicina, veterinaria y ambiente."
+   ]
+  },
+  {
+   "type": "alert",
+   "chapter": 0,
+   "tone": "warn",
+   "icon": "FaClipboardList",
+   "heading": "¿Es de notificación obligatoria?",
+   "lines": [
+    {
+     "text": "Argentina: sí · Unión Europea: se notifica al ECDC",
+     "at": 1
+    },
+    {
+     "text": "Venezuela: notificar el **brote de ETA** de inmediato",
+     "at": 2
+    }
+   ],
+   "beats": [
+    {
+     "say": "¿Es de notificación obligatoria?",
+     "tono": "pregunta"
+    },
+    "En los países endémicos, sí: en Argentina es obligatoria, y en Europa se notifica al ECDC.",
+    "En Venezuela, lo seguro es esto: todo brote de enfermedad transmitida por alimentos se notifica de inmediato. Si el profesor insiste, esa es tu respuesta."
+   ]
+  },
+  {
+   "type": "chapter",
+   "chapter": 1,
+   "num": 2,
+   "title": "Riesgo local",
+   "subtitle": "Geografía, carne de monte y platos",
+   "icon": "FaMapLocationDot",
+   "beats": [
+    "Segunda parte: dónde estaría el riesgo en Venezuela."
+   ]
+  },
+  {
+   "type": "table",
+   "chapter": 1,
+   "title": "¿En qué región habría más riesgo?",
+   "hl": 2,
+   "columns": [
+    "Región",
+    "Estados",
+    "Factor de riesgo"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Los Llanos",
+      "Apure · Guárico · Barinas",
+      "Cerdo criollo suelto, sin plan sanitario · caza de báquiro y cachicamo"
+     ],
+     "at": 1
+    },
+    {
+     "cells": [
+      "Guayana",
+      "Bolívar · Amazonas",
+      "Carne de monte: 37 % de la proteína en El Caura"
+     ],
+     "at": 1
+    },
+    {
+     "cells": [
+      "Los Andes",
+      "Mérida · Táchira · Trujillo",
+      "Matanza casera y embutidos artesanales"
+     ],
+     "at": 2
+    },
+    {
+     "cells": [
+      "Oriente",
+      "Sucre (Carúpano)",
+      "Chorizo carupanero ahumado"
+     ],
+     "at": 2
+    },
+    {
+     "cells": [
+      "Centro",
+      "Aragua · Carabobo",
+      "Granjas tecnificadas: riesgo bajo"
+     ],
+     "at": 3
+    }
+   ],
+   "beats": [
+    {
+     "say": "¿En qué región habría más riesgo?",
+     "tono": "pregunta"
+    },
+    "En los Llanos, el cerdo criollo se cría suelto en la sabana, sin plan sanitario. Y en Guayana, la carne de monte puede ser la principal proteína: treinta y siete por ciento en El Caura.",
+    "En los Andes, la matanza casera y los embutidos artesanales. En Oriente, el chorizo carupanero, que es ahumado.",
+    "En el centro, las granjas tecnificadas tienen riesgo bajo. El riesgo es el cerdo de patio que come sobras y ratas."
+   ]
+  },
+  {
+   "type": "bullets",
+   "chapter": 1,
+   "title": "¿Qué carne de caza sería de riesgo?",
+   "items": [
+    {
+     "icon": "GiBoar",
+     "title": "Báquiro: lo más plausible",
+     "text": "En Argentina se halló Trichinella en la misma especie de pecarí",
+     "color": "EM",
+     "at": 1
+    },
+    {
+     "icon": "FaShieldHalved",
+     "title": "Cachicamo: posible",
+     "text": "Descrita en otro armadillo argentino",
+     "color": "AMBER",
+     "at": 2
+    },
+    {
+     "icon": "FaLeaf",
+     "title": "Chigüire, lapa, venado: mínimo",
+     "text": "Herbívoros: no comen carne",
+     "color": "GREEN",
+     "at": 3
+    },
+    {
+     "icon": "FaCircleQuestion",
+     "title": "Baba: solo teórico",
+     "text": "Las especies de reptiles solo existen en África y Papúa",
+     "color": "GRAY",
+     "at": 4
+    }
+   ],
+   "beats": [
+    "La regla: Trichinella se transmite comiendo carne. Por eso infecta a carnívoros y omnívoros, no a herbívoros.",
+    "El **báquiro** es lo más plausible: en Argentina se encontró en esa misma especie de pecarí.",
+    "El cachicamo, posible: se describió en otro armadillo argentino.",
+    "El chigüire de Cuaresma, la lapa y el venado son herbívoros: riesgo mínimo.",
+    "Y la baba: las especies que infectan reptiles solo se han descrito en África y en Papúa Nueva Guinea."
+   ]
+  },
+  {
+   "type": "stats",
+   "chapter": 1,
+   "title": "¿Y los platos venezolanos?",
+   "items": [
+    {
+     "value": "Bajo",
+     "label": "pernil bien horneado, hallaca, chicharrón",
+     "icon": "FaCircleCheck",
+     "count": false,
+     "at": 0
+    },
+    {
+     "value": "Alto",
+     "label": "embutidos caseros y centro rosado",
+     "icon": "FaTriangleExclamation",
+     "count": false,
+     "at": 1
+    },
+    {
+     "value": "71 °C",
+     "label": "en el centro: salar o ahumar no basta",
+     "icon": "FaTemperatureHigh",
+     "count": false,
+     "at": 2
+    }
+   ],
+   "beats": [
+    "¿Y los platos? El pernil bien horneado, la hallaca y el chicharrón son de bajo riesgo: se cocinan a fondo.",
+    "El riesgo está en los embutidos caseros y en una pieza grande con el centro rosado.",
+    "Recuerda: el salado, el curado y el ahumado no matan las larvas. Lo seguro son **setenta y un grados** en el centro."
+   ]
+  },
+  {
+   "type": "bullets",
+   "chapter": 1,
+   "title": "¿Por qué la cocina venezolana protege más que la argentina?",
+   "items": [
+    {
+     "icon": "GiSausage",
+     "title": "Argentina y Chile",
+     "text": "Embutidos crudos curados de la matanza de invierno: se comen sin cocinar",
+     "color": "EM",
+     "at": 0
+    },
+    {
+     "icon": "FaFire",
+     "title": "Venezuela",
+     "text": "El cerdo se come cocido, frito u horneado",
+     "color": "GREEN",
+     "at": 1
+    },
+    {
+     "icon": "FaSnowflake",
+     "title": "El clima",
+     "text": "*T. spiralis* no resiste la congelación; en el trópico manda el ciclo doméstico cerdo–rata",
+     "color": "BLUE",
+     "at": 2
+    },
+    {
+     "icon": "GiBoar",
+     "title": "Sin jabalíes establecidos",
+     "text": "El gran reservorio silvestre del Cono Sur",
+     "color": "AMBER",
+     "at": 3
+    }
+   ],
+   "beats": [
+    "En Argentina y Chile, el vehículo es el embutido crudo curado, hecho en la matanza familiar de invierno. Se come sin cocinar.",
+    "En Venezuela, el cerdo casi siempre se come cocido, frito u horneado. El hábito es una barrera… si la cocción es completa.",
+    "¿Influye el clima? Sí: en el trópico, el ciclo que importa es el doméstico, entre el cerdo y la rata.",
+    "Y Venezuela no tiene jabalíes establecidos, que son el gran reservorio silvestre del Cono Sur."
+   ]
+  },
+  {
+   "type": "chapter",
+   "chapter": 2,
+   "num": 3,
+   "title": "El parásito",
+   "subtitle": "Historia, especies y ciclo",
+   "icon": "GiWorms",
+   "beats": [
+    "Tercera parte: el parásito. Historia, especies y ciclo de vida."
+   ]
+  },
+  {
+   "type": "timeline",
+   "chapter": 2,
+   "title": "¿Quién descubrió *Trichinella*?",
+   "points": [
+    {
+     "value": "1835",
+     "title": "Paget y Owen",
+     "text": "Quistes en un diafragma; *Trichina spiralis*"
+    },
+    {
+     "value": "1859–60",
+     "title": "Virchow y Leuckart",
+     "text": "Describen el ciclo"
+    },
+    {
+     "value": "1860",
+     "title": "Zenker",
+     "text": "Demuestra que mata"
+    },
+    {
+     "value": "1895",
+     "title": "Railliet",
+     "text": "Cambia el nombre a *Trichinella*"
+    }
+   ],
+   "beats": [
+    "En mil ochocientos treinta y cinco, James Paget, un estudiante de medicina de Londres, vio pequeños quistes en el diafragma de un cadáver. Richard Owen lo llamó Trichina spiralis.",
+    "Entre mil ochocientos cincuenta y nueve y mil ochocientos sesenta, Virchow y Leuckart describieron el ciclo.",
+    "En mil ochocientos sesenta, Zenker, en Dresde, demostró que podía matar.",
+    "Y en mil ochocientos noventa y cinco, Railliet cambió el nombre a Trichinella, porque Trichina ya era un insecto."
+   ]
+  },
+  {
+   "type": "cards",
+   "chapter": 2,
+   "title": "Nematodo, pequeño y en espiral",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "GiWorms",
+     "title": "Nematodo",
+     "lines": [
+      "Gusano redondo",
+      "Pariente de *Trichuris*"
+     ],
+     "color": "P",
+     "at": 0
+    },
+    {
+     "icon": "FaRulerHorizontal",
+     "title": "El más pequeño",
+     "lines": [
+      "Macho ≈ 1,5 mm",
+      "Hembra 3–4 mm"
+     ],
+     "color": "S",
+     "at": 1
+    },
+    {
+     "icon": "GiSpiralShell",
+     "title": "*spiralis*",
+     "lines": [
+      "La larva L1 se enrolla",
+      "en la célula nodriza"
+     ],
+     "color": "AMBER",
+     "at": 2
+    }
+   ],
+   "beats": [
+    {
+     "say": "¿Es un nematodo, un cestodo o un trematodo?",
+     "tono": "pregunta"
+    },
+    "Es un nematodo, un gusano redondo, pariente de Trichuris.",
+    "Y es el nematodo parásito más pequeño del humano: el macho mide un milímetro y medio, la hembra tres a cuatro.",
+    "¿Y por qué spiralis? Porque la larva se enrolla en espiral dentro de la célula nodriza."
+   ]
+  },
+  {
+   "type": "table",
+   "chapter": 2,
+   "title": "¿Cuántas especies hay?",
+   "hl": 0,
+   "columns": [
+    "Grupo",
+    "Especies",
+    "Dato clave"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Encapsuladas",
+      "*T. spiralis*",
+      "Cosmopolita: la del cerdo y la de América Latina"
+     ],
+     "at": 1
+    },
+    {
+     "cells": [
+      "Encapsuladas",
+      "*T. nativa*",
+      "Ártico: osos y morsas; resiste la congelación"
+     ],
+     "at": 2
+    },
+    {
+     "cells": [
+      "Encapsuladas",
+      "*T. britovi* · *T. patagoniensis*",
+      "Europa · pumas de Argentina"
+     ],
+     "at": 2
+    },
+    {
+     "cells": [
+      "No encapsuladas",
+      "*T. pseudospiralis*",
+      "Mamíferos y aves"
+     ],
+     "at": 3
+    },
+    {
+     "cells": [
+      "No encapsuladas",
+      "*T. papuae* · *T. zimbabwensis*",
+      "También reptiles"
+     ],
+     "at": 3
+    }
+   ],
+   "beats": [
+    {
+     "say": "¿Cuántas especies hay?",
+     "tono": "pregunta"
+    },
+    "Unas diez. La más importante es Trichinella spiralis: cosmopolita, la del cerdo, y casi siempre la de los humanos en América Latina.",
+    "Trichinella nativa, del Ártico, resiste la congelación. Y britovi causa los brotes de Europa.",
+    "Las no encapsuladas no forman cápsula: pseudospiralis infecta aves, y papuae y zimbabwensis, reptiles."
+   ]
+  },
+  {
+   "type": "figure",
+   "chapter": 2,
+   "title": "¿Qué tiene de especial su ciclo?",
+   "image": "../Triquinosis_ilustraciones/ciclo.svg",
+   "cam": [
+    {
+     "at": 0,
+     "x": 50,
+     "y": 50,
+     "zoom": 1.12
+    },
+    {
+     "at": 1,
+     "x": 50,
+     "y": 50,
+     "zoom": 1
+    }
+   ],
+   "beats": [
+    {
+     "say": "¿Qué tiene de especial su ciclo?",
+     "tono": "pregunta"
+    },
+    "Es directo: el mismo animal es hospedero definitivo e intermediario. Y es autoheteroxeno: el adulto vive en el intestino, y la larva, en el músculo del mismo individuo.",
+    "El ciclo se mantiene por carnivorismo: cerdo y rata en el doméstico, carnívoros salvajes en el silvestre.",
+    "Y el humano es un callejón sin salida: nadie se come su músculo."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "estomago",
+   "chapter": 2,
+   "title": "Paso 1 · Estómago",
+   "stages": [
+    0,
+    1,
+    2
+   ],
+   "labels": [
+    {
+     "at": 0,
+     "text": "Quiste con larva L1",
+     "x": 670,
+     "y": 500,
+     "dx": -260,
+     "dy": -190,
+     "icon": "GiMeat"
+    },
+    {
+     "at": 1,
+     "text": "Pepsina + HCl",
+     "x": 960,
+     "y": 420,
+     "dx": 250,
+     "dy": -160,
+     "color": "OK"
+    },
+    {
+     "at": 2,
+     "text": "Hacia el duodeno",
+     "x": 1800,
+     "y": 520,
+     "dx": -200,
+     "dy": 200
+    }
+   ],
+   "beats": [
+    "El ser humano ingiere carne cruda o mal cocida que contiene larvas L1 enquistadas dentro de la fibra muscular.",
+    "En el estómago, la pepsina y el ácido clorhídrico digieren la carne y la cápsula de colágeno.",
+    "En pocas horas, las larvas quedan libres y pasan al intestino delgado."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "intestino",
+   "chapter": 2,
+   "title": "Paso 2 · Intestino delgado",
+   "stages": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "labels": [
+    {
+     "at": 1,
+     "text": "Epitelio (intramulticelular)",
+     "x": 600,
+     "y": 520,
+     "dx": -150,
+     "dy": -260,
+     "until": 3
+    },
+    {
+     "at": 2,
+     "text": "Hembra adulta · 3–4 mm",
+     "x": 1006,
+     "y": 520,
+     "dx": 250,
+     "dy": -270,
+     "until": 4
+    },
+    {
+     "at": 3,
+     "text": "Larvas recién nacidas → vénula",
+     "x": 1300,
+     "y": 980,
+     "dx": 150,
+     "dy": -130,
+     "color": "S"
+    }
+   ],
+   "beats": [
+    "Las larvas llegan al intestino delgado.",
+    "Invaden el epitelio y viven dentro de una hilera de enterocitos.",
+    "En uno a dos días mudan cuatro veces y se convierten en adultos que se aparean.",
+    "Desde el día cinco a siete, cada hembra, que es vivípara, pare cientos de larvas. Por eso no hay huevos en las heces, y el coproparasitológico no sirve.",
+    "La respuesta Th2, los mastocitos y el moco terminan expulsando a los adultos en pocas semanas."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "cuerpo",
+   "chapter": 2,
+   "title": "¿Qué músculos prefiere la larva?",
+   "route": 0,
+   "hot": [
+    {
+     "organ": "diafragma",
+     "at": 1
+    },
+    {
+     "organ": "maseteros",
+     "at": 1
+    },
+    {
+     "organ": "ojos",
+     "at": 1
+    },
+    {
+     "organ": "deltoides",
+     "at": 1
+    },
+    {
+     "organ": "corazon",
+     "at": 2,
+     "color": "PURPLE"
+    },
+    {
+     "organ": "cerebro",
+     "at": 2,
+     "color": "PURPLE"
+    }
+   ],
+   "labels": [
+    {
+     "organ": "diafragma",
+     "at": 1,
+     "text": "Diafragma",
+     "lx": 1180,
+     "ly": 610
+    },
+    {
+     "organ": "maseteros",
+     "at": 1,
+     "text": "Maseteros y lengua",
+     "lx": 1180,
+     "ly": 370
+    },
+    {
+     "organ": "ojos",
+     "at": 1,
+     "text": "Músculos extraoculares",
+     "lx": 1180,
+     "ly": 250
+    },
+    {
+     "organ": "deltoides",
+     "at": 1,
+     "text": "Deltoides (biopsia)",
+     "lx": 1180,
+     "ly": 490
+    },
+    {
+     "organ": "corazon",
+     "at": 2,
+     "text": "Corazón: pasa, no se enquista",
+     "color": "PURPLE",
+     "lx": 1180,
+     "ly": 760
+    },
+    {
+     "organ": "cerebro",
+     "at": 2,
+     "text": "SNC: pasa, no se enquista",
+     "lx": 1180,
+     "ly": 130,
+     "color": "PURPLE"
+    }
+   ],
+   "beats": [
+    "Desde el intestino, las larvas viajan por la linfa y la sangre: corazón derecho, pulmones, corazón izquierdo y de ahí a todo el organismo.",
+    "Se quedan en los músculos más activos y mejor irrigados: el diafragma, los maseteros, la lengua, los músculos extraoculares y el deltoides.",
+    "Pasan por el corazón y el cerebro, pero no pueden enquistarse ahí. Su paso causa miocarditis y encefalitis, las complicaciones que matan."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "fibra",
+   "chapter": 2,
+   "title": "¿Qué es la célula nodriza?",
+   "stages": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cam": [
+    {
+     "at": 2,
+     "x": 51,
+     "y": 61,
+     "zoom": 1.5
+    },
+    {
+     "at": 4,
+     "x": 50,
+     "y": 52,
+     "zoom": 1
+    }
+   ],
+   "labels": [
+    {
+     "at": 2,
+     "text": "Larva L1 enrollada",
+     "x": 960,
+     "y": 640,
+     "dx": -330,
+     "dy": -230
+    },
+    {
+     "at": 3,
+     "text": "Cápsula de colágeno",
+     "x": 1150,
+     "y": 640,
+     "dx": 300,
+     "dy": -220,
+     "color": "A"
+    },
+    {
+     "at": 3,
+     "text": "Capilares nuevos (VEGF)",
+     "x": 1260,
+     "y": 820,
+     "dx": 330,
+     "dy": -20,
+     "color": "EM"
+    }
+   ],
+   "beats": [
+    "La larva busca una fibra de músculo esquelético muy irrigado y la penetra.",
+    "El daño de la fibra es la miositis: salen CPK y LDH al suero.",
+    "Se enrolla en espiral, de ahí el nombre spiralis.",
+    "Y reprograma la fibra en una **célula nodriza**: cápsula de colágeno, capilares nuevos y núcleos grandes. Queda alimentada y escondida del sistema inmune.",
+    "Allí vive años. Con el tiempo, la cápsula se calcifica y la larva muere."
+   ]
+  },
+  {
+   "type": "alert",
+   "chapter": 2,
+   "tone": "danger",
+   "icon": "FaHeartPulse",
+   "heading": "¿Por qué no se enquista en el corazón?",
+   "lines": [
+    {
+     "text": "Solo transforma fibra **esquelética**",
+     "at": 1
+    },
+    {
+     "text": "Pero pasa por corazón y SNC → **miocarditis** y **encefalitis**",
+     "at": 2
+    },
+    {
+     "text": "Son las principales causas de muerte",
+     "at": 2
+    }
+   ],
+   "beats": [
+    {
+     "say": "¿Por qué no se enquista en el corazón?",
+     "tono": "pregunta"
+    },
+    "Porque solo puede transformar fibra esquelética. Pero las larvas pasan por el corazón y el cerebro.",
+    "Su paso, con los eosinófilos, causa miocarditis y encefalitis: las principales causas de muerte."
+   ]
+  },
+  {
+   "type": "chapter",
+   "chapter": 3,
+   "num": 4,
+   "title": "Clínica",
+   "subtitle": "Cada síntoma tiene su mecanismo",
+   "icon": "FaStethoscope",
+   "beats": [
+    "Cuarta parte: la clínica."
+   ]
+  },
+  {
+   "type": "timeline",
+   "chapter": 3,
+   "title": "¿Cuáles son las fases clínicas?",
+   "points": [
+    {
+     "value": "1–2 sem",
+     "title": "Incubación",
+     "text": "Rango 7–30 días"
+    },
+    {
+     "value": "Sem 1",
+     "title": "Intestinal",
+     "text": "Diarrea, dolor abdominal"
+    },
+    {
+     "value": "Sem 2–6",
+     "title": "Sistémica",
+     "text": "Fiebre, mialgias, edema"
+    },
+    {
+     "value": "Sem 6 →",
+     "title": "Convalecencia",
+     "text": "Mialgias y fatiga por meses"
+    }
+   ],
+   "beats": [
+    "¿De qué depende la gravedad? De cuántas larvas se ingieren. Por eso una incubación corta, de pocos días, anuncia un cuadro grave.",
+    "Primera semana: fase intestinal, con náuseas, dolor abdominal y diarrea.",
+    "Semanas dos a seis: fase sistémica, con fiebre, mialgias, edema periorbitario y eosinofilia.",
+    "Después, la convalecencia: las mialgias y la fatiga pueden durar meses."
+   ]
+  },
+  {
+   "type": "figure",
+   "chapter": 3,
+   "title": "¿Cómo se presenta?",
+   "image": "../Triquinosis_ilustraciones/tetrada.svg",
+   "cam": [
+    {
+     "at": 0,
+     "x": 50,
+     "y": 50,
+     "zoom": 1
+    },
+    {
+     "at": 1,
+     "x": 50,
+     "y": 50,
+     "zoom": 1.08
+    }
+   ],
+   "beats": [
+    "Y en la fase sistémica aparece la **tétrada**: fiebre, mialgias, edema periorbitario y eosinofilia.",
+    "El signo más visible es el edema de los párpados, bilateral."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "capilar",
+   "chapter": 3,
+   "title": "¿Por qué el edema y las hemorragias en astilla?",
+   "stages": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "notes": [
+    {
+     "at": 2,
+     "title": "Edema periorbitario",
+     "text": "La fuga capilar se nota primero donde el tejido es laxo: los párpados.",
+     "icon": "FaEye",
+     "pos": "br"
+    }
+   ],
+   "beats": [
+    "Las larvas recién nacidas viajan por la sangre y atraviesan los capilares de todo el cuerpo.",
+    "Sus antígenos activan una respuesta Th2: {{IL-5|interleucina cinco}} y una **eosinofilia** marcada. Los **eosinófilos** inflaman la pared del vaso.",
+    "La pared dañada deja escapar líquido y proteínas: de ahí el **edema periorbitario**, las hemorragias en astilla bajo las uñas y en la conjuntiva, y la hipoalbuminemia.",
+    "Finalmente, la larva sale del capilar hacia el músculo estriado."
+   ]
+  },
+  {
+   "type": "alert",
+   "chapter": 3,
+   "tone": "warn",
+   "icon": "FaHandDots",
+   "heading": "¿Dónde más se ven las hemorragias en astilla?",
+   "lines": [
+    {
+     "text": "En la **endocarditis infecciosa**",
+     "at": 1
+    },
+    {
+     "text": "En la triquinosis: vasculitis con microtrombos en el lecho ungueal",
+     "at": 1
+    }
+   ],
+   "beats": [
+    {
+     "say": "Y si el profesor pregunta: ¿dónde más se ven las hemorragias en astilla?",
+     "tono": "pregunta"
+    },
+    "En la endocarditis infecciosa. En la triquinosis, las produce la vasculitis, con microtrombos en el lecho ungueal."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "frotis",
+   "chapter": 3,
+   "title": "¿Por qué hay eosinofilia?",
+   "stages": [
+    0,
+    1,
+    2
+   ],
+   "beats": [
+    "¿Por qué hay eosinofilia? Porque los helmintos tisulares inducen una respuesta Th2.",
+    "La interleucina cinco multiplica y activa los **eosinófilos**: pueden pasar del veinte e incluso llegar al cincuenta por ciento, con pico entre la segunda y la quinta semana.",
+    "Y la interleucina cuatro y la trece elevan la inmunoglobulina E."
+   ]
+  },
+  {
+   "type": "alert",
+   "chapter": 3,
+   "tone": "danger",
+   "icon": "FaHeartPulse",
+   "heading": "Complicaciones graves",
+   "lines": [
+    {
+     "text": "**Miocarditis**: taquicardia, cambios del ST-T, arritmias · semanas 3–4",
+     "at": 0
+    },
+    {
+     "text": "**Encefalitis**: confusión, signos focales, convulsiones",
+     "at": 1
+    },
+    {
+     "text": "Tromboembolismo y neumonitis eosinofílica",
+     "at": 2
+    },
+    {
+     "text": "Mortalidad **< 1 %**: casi siempre cardíaca o neurológica",
+     "at": 3
+    }
+   ],
+   "beats": [
+    "La complicación más temida es la miocarditis: taquicardia, cambios del segmento ST y arritmias, hacia la tercera o cuarta semana.",
+    "La encefalitis da confusión, signos focales y convulsiones.",
+    "También hay tromboembolismo y neumonitis eosinofílica.",
+    "Aun así, la mortalidad es menor del uno por ciento, y casi siempre es por el corazón o el sistema nervioso."
+   ]
+  },
+  {
+   "type": "bullets",
+   "chapter": 3,
+   "title": "¿Qué más muestra el laboratorio?",
+   "items": [
+    {
+     "icon": "GiMuscleUp",
+     "title": "CPK y LDH altas",
+     "text": "Por la miositis",
+     "at": 0
+    },
+    {
+     "icon": "FaVial",
+     "title": "Leucocitosis e IgE alta",
+     "text": "A expensas de eosinófilos",
+     "at": 1
+    },
+    {
+     "icon": "FaDroplet",
+     "title": "VSG normal o apenas elevada",
+     "text": "Desproporcionada a la inflamación: dato trampa",
+     "at": 2
+    },
+    {
+     "icon": "FaFlask",
+     "title": "Hipoalbuminemia e hipopotasemia",
+     "text": "En los casos graves",
+     "at": 3
+    }
+   ],
+   "beats": [
+    "La miositis eleva la CPK y la LDH.",
+    "Hay leucocitosis a expensas de eosinófilos, y la inmunoglobulina E sube.",
+    "Un dato trampa: la VSG suele estar normal o apenas elevada, menos de lo que esperarías. Ayuda a separarla de las vasculitis y la polimiositis.",
+    "Y en los casos graves, hipoalbuminemia e hipopotasemia."
+   ]
+  },
+  {
+   "type": "chapter",
+   "chapter": 4,
+   "num": 5,
+   "title": "Diagnóstico",
+   "subtitle": "Epidemiología + clínica + laboratorio",
+   "icon": "FaMicroscope",
+   "beats": [
+    "Quinta parte: el diagnóstico."
+   ]
+  },
+  {
+   "type": "cards",
+   "chapter": 4,
+   "title": "¿Cómo se hace el diagnóstico? Criterio ECDC",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "FaStethoscope",
+     "title": "Clínico",
+     "color": "P",
+     "lines": [
+      "≥ 3 de 6: fiebre, mialgias, diarrea, edema facial, eosinofilia, hemorragias"
+     ]
+    },
+    {
+     "icon": "FaFlask",
+     "title": "Laboratorio",
+     "color": "BLUE",
+     "lines": [
+      "Larvas en biopsia muscular",
+      "o anticuerpos con seroconversión"
+     ]
+    },
+    {
+     "icon": "FaPeopleGroup",
+     "title": "Epidemiológico",
+     "color": "AMBER",
+     "lines": [
+      "Carne con *Trichinella* demostrada",
+      "o exposición común con un caso"
+     ]
+    }
+   ],
+   "beats": [
+    "No hay signo patognomónico: el diagnóstico une epidemiología, clínica y laboratorio. La mejor pista es el **brote**: varias personas que comieron la misma carne.",
+    "El criterio europeo sospecha el caso con tres de seis signos: fiebre, mialgias, diarrea, edema facial, eosinofilia y hemorragias.",
+    "Lo confirma la biopsia o la serología con seroconversión.",
+    "Y lo apoya el vínculo epidemiológico: haber comido la misma carne que un caso confirmado."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "elisa",
+   "chapter": 4,
+   "title": "¿Cuál es la prueba de elección?",
+   "stages": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "labels": [
+    {
+     "at": 1,
+     "text": "Positivo: vira a amarillo",
+     "x": 420,
+     "y": 290,
+     "dx": 120,
+     "dy": -170,
+     "until": 2
+    }
+   ],
+   "beats": [
+    "La prueba de elección es la **ELISA** con antígeno excretor-secretor de la larva.",
+    "Pero los anticuerpos aparecen entre la segunda y la quinta semana: si sale negativa al principio y la sospecha es alta, se repite. Que pase de negativa a positiva confirma el diagnóstico.",
+    "Se confirma con **Western blot**,",
+    "con bandas de cuarenta y cinco, cuarenta y nueve y cincuenta y cinco kilodaltons. No sirve para evaluar la curación: los anticuerpos persisten años."
+   ]
+  },
+  {
+   "type": "figure",
+   "chapter": 4,
+   "title": "¿Cuándo biopsia? ¿Qué es la triquinoscopía?",
+   "image": "../Triquinosis_ilustraciones/triquinoscopia.svg",
+   "cam": [
+    {
+     "at": 0,
+     "x": 50,
+     "y": 50,
+     "zoom": 1
+    },
+    {
+     "at": 1,
+     "x": 50,
+     "y": 50,
+     "zoom": 1.25
+    }
+   ],
+   "beats": [
+    "La biopsia muscular, de cero coma dos a cero coma cinco gramos del deltoides, es el diagnóstico definitivo. Se reserva para cuando la serología no es concluyente.",
+    "La **triquinoscopía** es comprimir el músculo entre dos vidrios y ver la larva enrollada.",
+    "En los mataderos, el método de referencia ya no es ese: es la digestión artificial, con pepsina y ácido clorhídrico, que es más sensible."
+   ]
+  },
+  {
+   "type": "cards",
+   "chapter": 4,
+   "title": "Dos preguntas rápidas de diagnóstico",
+   "cols": 2,
+   "items": [
+    {
+     "icon": "FaBan",
+     "title": "¿Sirve el examen de heces?",
+     "lines": [
+      "No: la hembra es vivípara",
+      "Sus larvas van a la sangre, no a la luz intestinal"
+     ],
+     "color": "EM",
+     "at": 0
+    },
+    {
+     "icon": "GiMeat",
+     "title": "¿Se analiza la carne?",
+     "lines": [
+      "Sí: digestión artificial y PCR",
+      "Confirma la fuente y retira el producto"
+     ],
+     "color": "GREEN",
+     "at": 1
+    }
+   ],
+   "beats": [
+    "¿Sirve el examen de heces? No: la hembra es vivípara, y sus larvas van a la sangre, no a la luz intestinal.",
+    "¿Y la carne que comieron? Sí se analiza: la digestión artificial y la PCR confirman la fuente del brote, y permiten retirar el producto."
+   ]
+  },
+  {
+   "type": "chapter",
+   "chapter": 5,
+   "num": 6,
+   "title": "Tratamiento",
+   "subtitle": "Cuanto antes, mejor",
+   "icon": "GiPill",
+   "beats": [
+    "Sexta parte: el tratamiento."
+   ]
+  },
+  {
+   "type": "stats",
+   "chapter": 5,
+   "title": "Albendazol, de elección",
+   "items": [
+    {
+     "value": "400 mg",
+     "label": "albendazol VO",
+     "icon": "GiPill",
+     "at": 0
+    },
+    {
+     "value": "c/12 h",
+     "label": "con comida grasa",
+     "icon": "FaClock",
+     "count": false,
+     "at": 0
+    },
+    {
+     "value": "8–14 días",
+     "label": "lo antes posible",
+     "icon": "FaCalendarDays",
+     "count": false,
+     "at": 0
+    }
+   ],
+   "beats": [
+    {
+     "say": "Albendazol, cuatrocientos miligramos cada doce horas, con comida grasa, durante ocho a catorce días.",
+     "tono": "cifra"
+    },
+    "Lo antes posible: es más eficaz contra los adultos del intestino que contra la larva enquistada."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "farmaco",
+   "chapter": 5,
+   "title": "¿Por qué tratar lo antes posible?",
+   "stages": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "labels": [
+    {
+     "at": 0,
+     "text": "Hembras adultas pariendo larvas",
+     "x": 960,
+     "y": 590,
+     "dx": 0,
+     "dy": -260,
+     "until": 1
+    }
+   ],
+   "beats": [
+    "El objetivo principal: eliminar a los adultos del intestino para cortar la producción de larvas.",
+    "El fármaco de elección es el **albendazol**.",
+    "Se une a la beta tubulina del parásito: sin microtúbulos no absorbe glucosa, se paraliza y muere.",
+    "Los adultos se expulsan y dejan de nacer larvas. Una vez enquistada, después de tres o cuatro semanas, el fármaco es solo parcialmente eficaz."
+   ]
+  },
+  {
+   "type": "table",
+   "chapter": 5,
+   "title": "Esquema completo",
+   "hl": 1,
+   "columns": [
+    "Fármaco",
+    "Dosis",
+    "Comentario"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "**Albendazol** (elección)",
+      "400 mg VO c/12 h × 8–14 días",
+      "Con comida grasa"
+     ],
+     "at": 0
+    },
+    {
+     "cells": [
+      "Mebendazol (alternativa)",
+      "200–400 mg c/8 h × 3 días, luego 400–500 mg c/8 h × 10 días",
+      "Absorción baja"
+     ],
+     "at": 1
+    },
+    {
+     "cells": [
+      "**Prednisona**",
+      "30–60 mg/día × 10–15 días, con descenso",
+      "Solo casos moderados o graves"
+     ],
+     "at": 2
+    },
+    {
+     "cells": [
+      "Medidas de apoyo",
+      "Analgésicos, antipiréticos, reposo",
+      "Anticoagular si hay trombosis"
+     ],
+     "at": 3
+    }
+   ],
+   "beats": [
+    "**Albendazol**, cuatrocientos miligramos por vía oral cada doce horas, durante ocho a catorce días, con comida grasa.",
+    "La alternativa es mebendazol, en dosis altas porque se absorbe poco.",
+    "En los casos moderados o graves se agrega **prednisona**, de treinta a sesenta miligramos al día.",
+    "Y medidas de apoyo: analgésicos, reposo y anticoagulación si hay trombosis."
+   ]
+  },
+  {
+   "type": "alert",
+   "chapter": 5,
+   "tone": "danger",
+   "icon": "FaTriangleExclamation",
+   "heading": "Nunca corticoide solo",
+   "lines": [
+    {
+     "text": "**Prednisona** 30–60 mg/día, 10–15 días: solo casos moderados o graves",
+     "at": 0
+    },
+    {
+     "text": "Sin antihelmíntico, los adultos viven más → **más larvas**",
+     "at": 1
+    },
+    {
+     "text": "Brote: tratar a los expuestos · embarazo: **pirantel**",
+     "at": 2
+    }
+   ],
+   "beats": [
+    "En los casos moderados o graves se agrega prednisona, de treinta a sesenta miligramos al día.",
+    "Pero nunca sola: frena la expulsión de los adultos, y estos producen más larvas.",
+    "En un brote se trata también a los expuestos sin síntomas. Y en el embarazo, la opción es pirantel."
+   ]
+  },
+  {
+   "type": "chapter",
+   "chapter": 6,
+   "num": 7,
+   "title": "Prevención",
+   "subtitle": "Del plato a la granja: Una Salud",
+   "icon": "FaShieldHeart",
+   "beats": [
+    "Séptima parte: la prevención."
+   ]
+  },
+  {
+   "type": "stats",
+   "chapter": 6,
+   "title": "¿Cómo se previene en el consumidor?",
+   "items": [
+    {
+     "value": "71 °C",
+     "label": "en el centro de la pieza",
+     "icon": "FaTemperatureHigh",
+     "count": false
+    },
+    {
+     "value": "−15 °C × 20 días",
+     "label": "cerdo < 15 cm (no sirve en carne de caza)",
+     "icon": "FaSnowflake",
+     "count": false
+    },
+    {
+     "value": "No",
+     "label": "salado, ahumado, secado ni microondas",
+     "icon": "FaBan",
+     "count": false
+    }
+   ],
+   "beats": [
+    "La prevención: cocinar la carne hasta setenta y un grados en el centro.",
+    "Congelar sirve para el cerdo en cortes delgados, pero no para la carne de caza.",
+    "Y el salado y el ahumado no matan las larvas: ese es el riesgo de los embutidos caseros."
+   ]
+  },
+  {
+   "type": "bullets",
+   "chapter": 6,
+   "title": "¿Cómo se previene en el cerdo?",
+   "items": [
+    {
+     "icon": "FaBan",
+     "title": "Nada de desechos crudos",
+     "text": "Ni sobras de cocina ni restos de matadero",
+     "at": 0
+    },
+    {
+     "icon": "GiRat",
+     "title": "Control de roedores",
+     "text": "La rata une el ciclo silvestre con el doméstico",
+     "at": 1
+    },
+    {
+     "icon": "FaWarehouse",
+     "title": "Confinamiento y cadáveres",
+     "text": "Que el cerdo no coma animales muertos",
+     "at": 2
+    },
+    {
+     "icon": "FaMicroscope",
+     "title": "Inspección en matadero",
+     "text": "Digestión artificial",
+     "at": 3
+    }
+   ],
+   "beats": [
+    "En el cerdo: nada de alimentarlo con desechos crudos de cocina o de matadero.",
+    "Control de roedores: la rata une el ciclo silvestre con el doméstico. El cerdo se come la rata, la rata se come restos de cerdo, y las ratas se comen entre sí.",
+    "Cría en confinamiento, y que el cerdo no coma animales muertos.",
+    "Y la inspección en el matadero, por digestión artificial."
+   ]
+  },
+  {
+   "type": "alert",
+   "chapter": 6,
+   "tone": "ok",
+   "icon": "FaEarthAmericas",
+   "heading": "Una Salud",
+   "lines": [
+    {
+     "text": "Salud humana + animal + ambiental: un solo problema",
+     "at": 0
+    },
+    {
+     "text": "Humano = **callejón sin salida**: sus larvas no llegan a otro hospedero",
+     "at": 1
+    },
+    {
+     "text": "No hay vacuna comercial, ni humana ni veterinaria",
+     "at": 2
+    }
+   ],
+   "beats": [
+    "Esto es **Una Salud**: la salud humana, la animal y la del ambiente son un solo problema.",
+    "El humano es un hospedero accidental: sus larvas no tienen cómo llegar a otro hospedero.",
+    "¿Y vacuna? No hay vacuna comercial, ni humana ni veterinaria. La prevención es cría, inspección y cocción."
+   ]
+  },
+  {
+   "type": "chapter",
+   "chapter": 7,
+   "num": 8,
+   "title": "Diferenciales",
+   "subtitle": "Lo que sí vemos en Venezuela",
+   "icon": "FaScaleBalanced",
+   "beats": [
+    "Octava parte: los diagnósticos diferenciales que sí vemos en Venezuela."
+   ]
+  },
+  {
+   "type": "stats",
+   "chapter": 7,
+   "title": "Chagas oral · Chacao, Caracas, 2007",
+   "items": [
+    {
+     "value": "103",
+     "label": "infectados en una escuela, por jugo de guayaba",
+     "icon": "FaSchool",
+     "at": 1
+    },
+    {
+     "value": "~10",
+     "label": "brotes de Chagas oral desde entonces",
+     "icon": "FaChartLine",
+     "count": false,
+     "at": 2
+    },
+    {
+     "value": "249",
+     "label": "casos en esos brotes",
+     "icon": "FaPeopleGroup",
+     "at": 2
+    }
+   ],
+   "beats": [
+    {
+     "say": "¿Con qué se confundiría más en Venezuela?",
+     "tono": "pregunta"
+    },
+    "Con el **Chagas** agudo de transmisión oral. En diciembre de dos mil siete, en una escuela de Chacao, en Caracas, hubo ciento tres infectados por jugo de guayaba.",
+    "Desde entonces, unos diez brotes y doscientos cuarenta y nueve casos.",
+    "Se parecen: brote por alimentos, fiebre, edema facial y miocarditis."
+   ]
+  },
+  {
+   "type": "table",
+   "chapter": 7,
+   "title": "Triquinosis frente a Chagas oral",
+   "hl": 1,
+   "columns": [
+    "",
+    "Triquinosis",
+    "Chagas oral"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Alimento",
+      "Carne de cerdo o de caza",
+      "Jugos, comida con heces de chipo"
+     ],
+     "at": 0
+    },
+    {
+     "cells": [
+      "Mialgias y CPK",
+      "Intensas, CPK alta",
+      "No predominan"
+     ],
+     "at": 1
+    },
+    {
+     "cells": [
+      "Eosinofilia",
+      "> 20 %",
+      "No típica"
+     ],
+     "at": 1
+    },
+    {
+     "cells": [
+      "Diagnóstico",
+      "ELISA-ES · biopsia",
+      "Tripomastigotes en sangre · PCR"
+     ],
+     "at": 2
+    },
+    {
+     "cells": [
+      "Tratamiento",
+      "Albendazol",
+      "Benznidazol · nifurtimox"
+     ],
+     "at": 2
+    }
+   ],
+   "beats": [
+    "El primer discriminador es el alimento: carne en la triquinosis, jugos en el Chagas.",
+    "Las mialgias con CPK alta y la eosinofilia mayor del veinte por ciento apuntan a triquinosis.",
+    "En el Chagas se ven tripomastigotes en la sangre, y se trata con benznidazol o nifurtimox."
+   ]
+  },
+  {
+   "type": "cards",
+   "chapter": 7,
+   "title": "Otros diferenciales venezolanos",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "FaMosquito",
+     "title": "Dengue",
+     "lines": [
+      "Leucopenia, plaquetas bajas",
+      "Sin eosinofilia"
+     ],
+     "color": "BLUE",
+     "at": 0
+    },
+    {
+     "icon": "GiRat",
+     "title": "Leptospirosis",
+     "lines": [
+      "CPK alta, pero neutrofilia",
+      "Ictericia, falla renal"
+     ],
+     "color": "AMBER",
+     "at": 1
+    },
+    {
+     "icon": "GiPig",
+     "title": "Cisticercosis",
+     "lines": [
+      "Por huevos de *T. solium*",
+      "No por comer carne"
+     ],
+     "color": "P",
+     "at": 2
+    }
+   ],
+   "beats": [
+    "El dengue da fiebre y mialgias, pero con leucopenia y plaquetas bajas, sin eosinofilia.",
+    "La leptospirosis da mialgias en las pantorrillas y CPK alta, pero con neutrofilia, ictericia y falla renal.",
+    "Y la cisticercosis, la otra zoonosis del cerdo, se adquiere por los huevos de Taenia solium, no por comer carne."
+   ]
+  },
+  {
+   "type": "bullets",
+   "chapter": 7,
+   "title": "Otras parasitosis con eosinofilia",
+   "items": [
+    {
+     "icon": "FaDog",
+     "title": "Toxocariasis",
+     "text": "Niños, tierra con heces de perro · hepatomegalia",
+     "at": 0
+    },
+    {
+     "icon": "FaSeedling",
+     "title": "Fascioliasis",
+     "text": "Andes venezolanos, berros · dolor en hipocondrio derecho",
+     "at": 1
+    },
+    {
+     "icon": "FaPersonWalking",
+     "title": "Estrongiloidiasis",
+     "text": "Zonas rurales · hiperinfección con corticoides",
+     "at": 2
+    },
+    {
+     "icon": "FaLungs",
+     "title": "Uncinarias y áscaris",
+     "text": "Fase pulmonar: síndrome de Löffler",
+     "at": 3
+    }
+   ],
+   "beats": [
+    "Otras parasitosis con eosinofilia: la toxocariasis, en niños que juegan en tierra con heces de perro, con hepatomegalia.",
+    "La fascioliasis de los Andes venezolanos, por comer berros, con dolor en el hipocondrio derecho.",
+    "La estrongiloidiasis, peligrosa si el paciente recibe corticoides.",
+    "Y las uncinarias y el áscaris, en su fase pulmonar: el síndrome de Löffler."
+   ]
+  },
+  {
+   "type": "table",
+   "chapter": 7,
+   "title": "Las dos zoonosis del cerdo",
+   "hl": 1,
+   "columns": [
+    "",
+    "Triquinosis",
+    "Teniasis",
+    "Cisticercosis"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Se adquiere por",
+      "Larvas en carne",
+      "Cisticercos en carne",
+      "Huevos (fecal-oral)"
+     ],
+     "at": 0
+    },
+    {
+     "cells": [
+      "El humano es",
+      "Accidental",
+      "Definitivo",
+      "Intermediario accidental"
+     ],
+     "at": 1
+    },
+    {
+     "cells": [
+      "Forma",
+      "Adulto + larva muscular",
+      "Tenia en intestino",
+      "Quistes en SNC, músculo, ojo"
+     ],
+     "at": 1
+    },
+    {
+     "cells": [
+      "En Venezuela",
+      "Sin casos publicados",
+      "Presente",
+      "Presente e importante"
+     ],
+     "at": 2
+    }
+   ],
+   "beats": [
+    "¿Y si las dos vienen del cerdo, en qué se diferencian? La triquinosis y la teniasis se adquieren comiendo carne. La cisticercosis, por los huevos, por vía fecal oral.",
+    "En la triquinosis el humano es accidental. En la teniasis es el hospedero definitivo, y en la cisticercosis, un intermediario accidental.",
+    "Y en Venezuela, la cisticercosis sí es un problema real: es una causa frecuente de epilepsia adquirida en América Latina."
+   ]
+  },
+  {
+   "type": "table",
+   "chapter": 7,
+   "title": "¿Con qué se confunde?",
+   "hl": 2,
+   "columns": [
+    "Diagnóstico",
+    "Lo que comparte",
+    "Discriminador"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Gripe",
+      "Fiebre y mialgias",
+      "Sin edema palpebral ni eosinofilia"
+     ],
+     "at": 0
+    },
+    {
+     "cells": [
+      "Dermatomiositis",
+      "Debilidad y CPK alta",
+      "Sin brote ni eosinofilia; heliotropo y pápulas de Gottron"
+     ],
+     "at": 1
+    },
+    {
+     "cells": [
+      "Glomerulonefritis",
+      "Edema facial",
+      "Hematuria y proteinuria; sin mialgias"
+     ],
+     "at": 2
+    },
+    {
+     "cells": [
+      "Toxocariasis, fasciolosis",
+      "Eosinofilia",
+      "Hepatomegalia o dolor hepático; sin miositis"
+     ],
+     "at": 3
+    }
+   ],
+   "beats": [
+    "La gripe da fiebre y mialgias, pero no edema palpebral ni eosinofilia.",
+    "La dermatomiositis eleva la CPK, pero no aparece en brote ni da eosinofilia.",
+    "La glomerulonefritis hincha la cara, pero con hematuria y proteinuria.",
+    "Y otras helmintiasis dan eosinofilia, pero sin miositis."
+   ]
+  },
+  {
+   "type": "chapter",
+   "chapter": 8,
+   "num": 9,
+   "title": "Preguntas trampa",
+   "subtitle": "Y cultura general",
+   "icon": "FaCircleQuestion",
+   "beats": [
+    "Novena parte: preguntas trampa y de cultura general."
+   ]
+  },
+  {
+   "type": "cards",
+   "chapter": 8,
+   "title": "Preguntas trampa",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "FaHouseChimneyMedical",
+     "title": "¿Hospedero definitivo?",
+     "lines": [
+      "El mismo animal es",
+      "definitivo e intermediario"
+     ],
+     "color": "P",
+     "at": 0
+    },
+    {
+     "icon": "FaPeopleArrows",
+     "title": "¿Persona a persona?",
+     "lines": [
+      "No: solo comiendo carne",
+      "con larvas enquistadas"
+     ],
+     "color": "EM",
+     "at": 1
+    },
+    {
+     "icon": "FaPiggyBank",
+     "title": "¿Cómo se infecta el cerdo?",
+     "lines": [
+      "Ratas, sobras crudas,",
+      "cadáveres y canibalismo"
+     ],
+     "color": "AMBER",
+     "at": 2
+    }
+   ],
+   "beats": [
+    {
+     "say": "¿Cuál es el hospedero definitivo? Trampa: el mismo animal es definitivo e intermediario.",
+     "tono": "revelacion"
+    },
+    "¿Se transmite de persona a persona? No: solo comiendo carne con larvas enquistadas.",
+    "¿Y cómo se infecta un cerdo que no come ratas? Con sobras crudas, cadáveres, y por canibalismo: en corrales hacinados se muerden la cola y las orejas."
+   ]
+  },
+  {
+   "type": "cards",
+   "chapter": 8,
+   "title": "Más trampas",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "FaSnowflake",
+     "title": "Triquinosis de los osos",
+     "lines": [
+      "*T. nativa* en el Ártico",
+      "Congelar no sirve"
+     ],
+     "color": "BLUE",
+     "at": 0
+    },
+    {
+     "icon": "FaHorse",
+     "title": "¿Y el caballo?",
+     "lines": [
+      "Herbívoro, pero con brotes",
+      "en Francia e Italia"
+     ],
+     "color": "P",
+     "at": 1
+    },
+    {
+     "icon": "FaBolt",
+     "title": "¿Microondas?",
+     "lines": [
+      "Calienta desigual:",
+      "quedan zonas frías"
+     ],
+     "color": "EM",
+     "at": 2
+    }
+   ],
+   "beats": [
+    "En Canadá, Alaska y el norte de Rusia, los brotes vienen de carne de oso o de morsa, con Trichinella nativa. Resiste la congelación: congelar no sirve.",
+    "¿Un herbívoro? El caballo: hubo brotes en Francia e Italia porque se alimentó con piensos contaminados con restos de carne.",
+    "¿Y el microondas? No es seguro: calienta de forma desigual y quedan zonas frías donde las larvas sobreviven."
+   ]
+  },
+  {
+   "type": "stats",
+   "chapter": 8,
+   "title": "El brote más famoso de Sudamérica · SMS Dresden",
+   "items": [
+    {
+     "value": "1915",
+     "label": "Isla Quiriquina, Chile · marinos alemanes internados",
+     "icon": "FaShip",
+     "count": false,
+     "at": 0
+    },
+    {
+     "value": "60",
+     "label": "enfermos por embutidos de cerdo",
+     "icon": "FaPeopleGroup",
+     "at": 1
+    },
+    {
+     "value": "1",
+     "label": "muerto",
+     "icon": "FaCross",
+     "at": 1
+    }
+   ],
+   "beats": [
+    "El brote más famoso de Sudamérica: septiembre de mil novecientos quince, en la isla Quiriquina, Chile. Los marinos del crucero alemán Dresden estaban internados allí durante la Primera Guerra Mundial.",
+    "Comieron embutidos de cerdo sin inspección. Enfermaron sesenta, y murió uno. El mismo patrón de hoy: **embutido casero** y cerdo sin control."
+   ]
+  },
+  {
+   "type": "bullets",
+   "chapter": 8,
+   "title": "Cultura general",
+   "items": [
+    {
+     "icon": "FaStarAndCrescent",
+     "title": "Musulmanes y judíos",
+     "text": "Casi sin triquinosis por cerdo; sí por carne de caza",
+     "at": 0
+    },
+    {
+     "icon": "FaCalendarDay",
+     "title": "6 de julio",
+     "text": "Día Mundial de las Zoonosis: vacuna antirrábica de Pasteur, 1885",
+     "at": 1
+    },
+    {
+     "icon": "FaBookMedical",
+     "title": "Comisión Internacional de Triquinelosis",
+     "text": "Publica las recomendaciones de diagnóstico y tratamiento",
+     "at": 2
+    }
+   ],
+   "beats": [
+    "Los musulmanes y los judíos casi no tienen triquinosis por cerdo, porque su religión lo prohíbe. Pero sí pueden infectarse con carne de caza.",
+    "No hay un día mundial de la triquinosis. Sí existe el Día Mundial de las Zoonosis, el seis de julio, que recuerda la primera vacuna antirrábica de Pasteur, en mil ochocientos ochenta y cinco.",
+    "Y la Comisión Internacional de Triquinelosis publica las recomendaciones de diagnóstico y tratamiento."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "historia",
+   "chapter": 8,
+   "zoomTo": [
+    50,
+    40
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "bg": "laboratorio",
+     "label": "Laboratorio",
+     "caption": "Eosinófilos 40 % · CPK alta · ELISA positiva",
+     "push": [
+      1,
+      1.06
+     ],
+     "actors": [
+      {
+       "sex": "f",
+       "bata": true,
+       "shirt": "#7FA7C9",
+       "pants": "#3E5C8A",
+       "hair": "#2A1A12",
+       "skin": "#C98E6A",
+       "x": 860,
+       "hold": "jeringa",
+       "acts": [
+        {
+         "at": 0,
+         "action": "mostrar",
+         "mood": "atento",
+         "look": -0.3
+        },
+        {
+         "at": "0+4",
+         "action": "explicar",
+         "hold": null,
+         "mood": "serio",
+         "look": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "bg": "consultorio",
+     "label": "Diagnóstico",
+     "caption": "Caso importado: albendazol",
+     "push": [
+      1,
+      1.05
+     ],
+     "actors": [
+      {
+       "sex": "f",
+       "bata": true,
+       "shirt": "#7FA7C9",
+       "pants": "#3E5C8A",
+       "hair": "#2A1A12",
+       "skin": "#C98E6A",
+       "x": 1450,
+       "flip": true,
+       "holdL": "carpeta",
+       "acts": [
+        {
+         "at": 1,
+         "action": "senalar",
+         "mood": "atento",
+         "look": 0.5
+        },
+        {
+         "at": "1+4",
+         "action": "explicar",
+         "mood": "feliz"
+        }
+       ]
+      },
+      {
+       "shirt": "#C8102E",
+       "pants": "#2F3A56",
+       "hair": "#1E120C",
+       "skin": "#C68A62",
+       "x": 700,
+       "acts": [
+        {
+         "at": 1,
+         "action": "asentir",
+         "mood": "preocupado",
+         "look": 0.5
+        },
+        {
+         "at": "1+4",
+         "action": "tomar",
+         "hold": "pastillas",
+         "mood": "alivio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "beats": [
+    "Volvamos con José: tétrada completa, eosinófilos al cuarenta por ciento y CPK alta, doce días después de comer salami crudo en Argentina.",
+    "La ELISA de la segunda semana es positiva. Es un caso **importado**: albendazol para él… y aviso a sus amigos de Mendoza."
+   ]
+  },
+  {
+   "type": "bullets",
+   "chapter": 8,
+   "title": "Si no sabes el dato exacto: razona en 4 pasos",
+   "items": [
+    {
+     "icon": "FaBookOpen",
+     "title": "1. Lo que se sabe",
+     "text": "No hay casos publicados en Venezuela",
+     "at": 1
+    },
+    {
+     "icon": "GiCycle",
+     "title": "2. El ciclo",
+     "text": "Carnívoro u omnívoro + carne cruda con larvas",
+     "at": 1
+    },
+    {
+     "icon": "FaLocationDot",
+     "title": "3. El riesgo local",
+     "text": "Cerdo criollo, matanza casera, embutido, carne de monte",
+     "at": 2
+    },
+    {
+     "icon": "FaScaleBalanced",
+     "title": "4. El diferencial venezolano",
+     "text": "Chagas oral, leptospirosis, dengue",
+     "at": 2
+    }
+   ],
+   "beats": [
+    "Último consejo: si el profesor pregunta algo que no está documentado, razona en cuatro pasos.",
+    "Primero, di lo que se sabe. Segundo, razona con el ciclo.",
+    "Tercero, nombra el factor de riesgo local. Y cuarto, cierra con el diferencial venezolano."
+   ]
+  },
+  {
+   "type": "end",
+   "chapter": 8,
+   "title": "Puntos clave",
+   "items": [
+    {
+     "text": "Venezuela: sin estudios → estatus desconocido; caso probable: importado",
+     "at": 0
+    },
+    {
+     "text": "Ciclo directo; célula nodriza en músculo esquelético; mata por corazón y SNC",
+     "at": 1
+    },
+    {
+     "text": "Tétrada + eosinofilia + CPK · ELISA repetida · biopsia definitiva",
+     "at": 2
+    },
+    {
+     "text": "Albendazol precoz · corticoide nunca solo · 71 °C en el centro",
+     "at": 3
+    }
+   ],
+   "sources": [
+    "Ribicich MM et al. Vet Parasitol. 2020;285:109234",
+    "Ortega-Pierres MG et al. Vet Parasitol. 2000;93:201–25",
+    "Pinilla JC et al. Vet World. 2021;14:121–7",
+    "Alarcón de Noya B et al. Mem Inst Oswaldo Cruz. 2015;110:377–86",
+    "Gottstein B, Pozio E, Nöckler K. Clin Microbiol Rev. 2009;22:127–45",
+    "Resumen Grupo 2 · Zoonosis tisulares y alimentarias"
+   ],
+   "sourcesAt": 3,
+   "beats": [
+    "Puntos clave. En Venezuela no hay estudios: el estatus es desconocido, y el caso más probable es importado.",
+    "El ciclo es directo, la larva vive en la célula nodriza, y la enfermedad mata por el corazón y el sistema nervioso.",
+    "Se sospecha con la tétrada, la eosinofilia y la CPK, y se confirma con ELISA, repetida si hace falta.",
+    "Se trata con albendazol cuanto antes, nunca con corticoide solo, y se previene cocinando a setenta y un grados. Y el diferencial venezolano clave es el Chagas oral."
+   ]
+  },
+  {
+   "type": "quiz",
+   "chapter": 8,
+   "title": "Ronda de preguntas",
+   "question": "¿Cuál es el estatus de la triquinosis en Venezuela?",
+   "options": [
+    "País libre, certificado",
+    "Endémica, como en Argentina",
+    "Desconocido: no hay estudios publicados",
+    "Erradicada desde 2007"
+   ],
+   "answer": 2,
+   "qAt": 0,
+   "revealAt": 1,
+   "explain": "La revisión de Ribicich (2020) no encontró trabajos sobre Venezuela. Sin vigilancia no se puede declarar libre.",
+   "beats": [
+    {
+     "say": "Ronda de preguntas. Primera: ¿cuál es el estatus de la triquinosis en Venezuela?",
+     "pause": 5
+    },
+    "Respuesta: **desconocido**. No hay estudios publicados, y sin vigilancia no se puede decir que el país esté libre."
+   ]
+  },
+  {
+   "type": "quiz",
+   "chapter": 8,
+   "title": "Ronda de preguntas",
+   "question": "¿Cuál de estas carnes tiene menos riesgo de transmitir Trichinella?",
+   "options": [
+    "Báquiro",
+    "Cachicamo",
+    "Chigüire",
+    "Cerdo criollo de patio"
+   ],
+   "answer": 2,
+   "qAt": 0,
+   "revealAt": 1,
+   "explain": "El chigüire es herbívoro: no come carne, así que no se infecta por la vía natural del parásito.",
+   "beats": [
+    {
+     "say": "Segunda: ¿cuál de estas carnes tiene menos riesgo de transmitir Trichinella?",
+     "pause": 5
+    },
+    "Respuesta: el **chigüire**. Es herbívoro: no come carne, así que no entra en el ciclo."
+   ]
+  },
+  {
+   "type": "quiz",
+   "chapter": 8,
+   "title": "Ronda de preguntas",
+   "question": "Brote con tétrada y ELISA negativa en la semana 1. ¿Qué haces?",
+   "options": [
+    "Descartas triquinosis",
+    "Repites la serología en 2–3 semanas",
+    "Pides coproparasitológico",
+    "Das prednisona sola"
+   ],
+   "answer": 1,
+   "qAt": 0,
+   "revealAt": 1,
+   "explain": "Los anticuerpos aparecen entre las semanas 2 y 5: una ELISA precoz negativa no descarta.",
+   "beats": [
+    {
+     "say": "Tercera: brote, tétrada completa y ELISA negativa en la primera semana. ¿Qué haces?",
+     "pause": 5
+    },
+    "Respuesta: **repetir la serología** en dos o tres semanas. Los anticuerpos todavía no aparecen."
+   ]
+  },
+  {
+   "type": "quiz",
+   "chapter": 8,
+   "title": "Ronda de preguntas",
+   "question": "¿Cuál de estos métodos NO mata las larvas?",
+   "options": [
+    "Cocinar a 71 °C en el centro",
+    "Congelar cerdo a −15 °C por 20 días",
+    "Ahumar y salar un chorizo casero",
+    "Freír el chicharrón"
+   ],
+   "answer": 2,
+   "qAt": 0,
+   "revealAt": 1,
+   "explain": "Salado, curado, ahumado y microondas no son fiables: por eso los embutidos caseros causan brotes.",
+   "beats": [
+    {
+     "say": "Cuarta: ¿cuál de estos métodos no mata las larvas?",
+     "pause": 5
+    },
+    "Respuesta: **ahumar y salar**. Por eso los embutidos caseros causan brotes."
+   ]
+  },
+  {
+   "type": "quiz",
+   "chapter": 8,
+   "title": "Ronda de preguntas",
+   "question": "Brote por alimentos con fiebre y edema facial. ¿Qué apoya triquinosis sobre Chagas oral?",
+   "options": [
+    "El edema facial",
+    "La miocarditis",
+    "La eosinofilia con CPK alta",
+    "La fiebre"
+   ],
+   "answer": 2,
+   "qAt": 0,
+   "revealAt": 1,
+   "explain": "Fiebre, edema y miocarditis aparecen en ambas. La eosinofilia marcada y la miositis con CPK alta apuntan a triquinosis.",
+   "beats": [
+    {
+     "say": "Quinta y última: un brote por alimentos con fiebre y edema facial. ¿Qué apoya triquinosis sobre Chagas oral?",
+     "pause": 5
+    },
+    "Respuesta: la **eosinofilia** con CPK alta. Lo demás aparece en las dos. Éxito en la ronda de preguntas."
+   ]
+  }
+ ]
+}
