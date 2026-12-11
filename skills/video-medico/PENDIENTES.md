@@ -40,6 +40,8 @@ Estado al 10 dic 2026 (sesión de creación del motor con David). Leer antes de 
 - Regla aprendida: con la voz de Jorge una frase dura ~7 s. Con la prosodia y la respiración (+8-10 %), **15 min ≈ 100-105 frases** en total. Escribir frases cortas desde el principio.
 - La narración de triquinosis con prosodia dura 15:53 (antes 14:34). El spec de triquinosis no se modificó; si David quiere volver a ≤15 min, quitar ~6 frases.
 
+- **Triquinosis · problemario (11 dic)**: `Infectologia/video-triquinosis-problemario/spec.json` (66 escenas, 199 frases, ~29 min). Responde el problemario `Infectologia/Problemario Triquinosis - Preguntas y Respuestas.md` en 9 partes: Venezuela, riesgo local, biología, clínica, diagnóstico, tratamiento, prevención, diferenciales, trampas; cierre con 4 pasos, puntos clave y 5 `quiz`. Decisión de David: **sin caso clínico** en este video (ya está en el video principal); hasta 30 min está bien. Reutiliza escenarios del spec principal (estómago, intestino, cuerpo, fibra, capilar, frotis, elisa, fármaco). Render en `<scratchpad>/vid-prob` (MP4 no va a git).
+
 ## Ejemplos ya aprobados como dirección (en `ejemplos/`)
 - `muestrario-triquinosis.json`: los 12 tipos de escena con contenido real.
 - `ronda2-caso-y-repaso.json`: voz Jorge, karaoke, efectos, caso en tarjeta y pregunta de repaso.
