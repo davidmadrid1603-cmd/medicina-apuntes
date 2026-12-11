@@ -2,10 +2,11 @@
 // medvideo.js — motor de videos médicos animados en 2.5D (spec JSON → voz → escenas → fotogramas → MP4)
 //
 // Uso:
-//   node medvideo.js spec.json carpeta_salida [--preview] [--scenes 3,5-7] [--fps 30] [--voice silent|edge|espeak] [--workers 3]
+//   node medvideo.js spec.json carpeta_salida [--preview] [--narracion] [--scenes 3,5-7] [--fps 30] [--voice silent|edge|espeak] [--workers 3]
 //
 //   --preview   no hace video: guarda un PNG al final de cada frase (carpeta_salida/preview/) + control de calidad
 //   --scenes    renderiza solo esas escenas (para revisar cambios rápido)
+//   --narracion solo el audio (voz con prosodia + efectos) en <nombre>-narracion.mp3, sin imagen: para escuchar el tono
 //   --voice     cambia el motor de voz sin tocar el spec (silent = sin red, duración estimada)
 //
 // Salida: <nombre>.mp4 (con subtítulos incrustados y pista .srt), <nombre>.srt, guion.md (narración completa).
@@ -22,11 +23,11 @@ const HERE = __dirname;
 // ------------------------------------------------------------------ argumentos
 const argv = process.argv.slice(2);
 const flag = (k, def) => { const i = argv.indexOf(k); if (i < 0) return def; const v = argv[i + 1]; return v && !v.startsWith('--') ? v : true; };
-if (argv.length < 2) { console.log('Uso: node medvideo.js spec.json carpeta_salida [--preview] [--scenes 1,3-5] [--fps 30] [--voice edge|silent|espeak]'); process.exit(1); }
+if (argv.length < 2) { console.log('Uso: node medvideo.js spec.json carpeta_salida [--preview] [--narracion] [--scenes 1,3-5] [--fps 30] [--voice edge|silent|espeak]'); process.exit(1); }
 const specPath = path.resolve(argv[0]), OUT = path.resolve(argv[1]);
 const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
 const specDir = path.dirname(specPath);
-const PREVIEW = !!flag('--preview', false);
+const PREVIEW = !!flag('--preview', false), NARRACION = !!flag('--narracion', false);
 const FPS = +flag('--fps', spec.fps || 30);
 const WORKERS = +flag('--workers', Math.max(1, Math.min(4, os.cpus().length - 1)));
 const voiceCfg = Object.assign({ engine: 'edge', voice: 'es-MX-JorgeNeural', rate: '+0%', pitch: '+0Hz' }, spec.voice || {});
@@ -120,12 +121,19 @@ function tokenize(say) {
   addPlain(say.slice(last));
   return { toks, spk };
 }
+// prosodia: cada frase recibe su rol (gancho, historia, clave, pregunta…) → velocidad, tono, ganancia y pausa
+const PROS = require('./prosodia.js'); PROS.asignar(scenes, spec.prosodia, spec.gap ?? .45);
 const jobs = [];
 for (const s of scenes) s.beats.forEach((b, k) => {
+  // spec.voice.rate / pitch siguen valiendo como ajuste global: se suman al de la prosodia
+  const sum = (a, g, u) => { const v = (parseInt(a) + parseInt(g || 0)) || 0; return (v >= 0 ? '+' : '') + v + u; };
+  b.rate = sum(b.rate, voiceCfg.rate, '%'); b.pitch = sum(b.pitch, voiceCfg.pitch, 'Hz');
   const tk = tokenize(b.say); b.toks = tk.toks; const txt = tk.spk; b.id = `s${s.idx}_b${k}`;
-  b.file = path.join(OUT, '_tts', crypto.createHash('sha1').update([voiceCfg.engine, voiceCfg.voice, voiceCfg.rate, voiceCfg.pitch, txt].join('|')).digest('hex').slice(0, 16) + '.mp3');
-  b.spk = txt; jobs.push({ id: b.id, text: txt, out: b.file });
+  b.parts = voiceCfg.engine === 'edge' ? PROS.fragmentar(txt, b, spec.prosodia) : null;   // respiración dentro de la frase
+  b.file = path.join(OUT, '_tts', crypto.createHash('sha1').update([voiceCfg.engine, voiceCfg.voice, b.rate, b.pitch, txt, JSON.stringify(b.parts)].join('|')).digest('hex').slice(0, 16) + '.mp3');
+  b.spk = txt; jobs.push({ id: b.id, text: txt, out: b.file, rate: b.rate, pitch: b.pitch, parts: b.parts || undefined });
 });
+fs.writeFileSync(path.join(OUT, '_build', 'prosodia.json'), JSON.stringify(scenes.flatMap(s => s.beats.map(b => ({ id: b.id, tono: b.tono, rate: b.rate, pitch: b.pitch, gain: b.gain, pause: b.pause ?? b.pauseAuto, parts: b.parts, file: b.file }))), null, 1));
 if (neutroLog.size) console.log('Español neutro (reemplazos): ' + [...neutroLog].map(([k, v]) => `${k}${v > 1 ? ' ×' + v : ''}`).join(', '));
 console.log(`Voz (${voiceCfg.engine}, ${voiceCfg.voice}): ${jobs.length} frases…`);
 const tj = path.join(OUT, '_build', 'tts.json');
@@ -140,8 +148,8 @@ const LEAD = spec.lead ?? .7, GAP = spec.gap ?? .45, TAIL = spec.tail ?? 1.0;
 let acc = 0;
 for (const s of scenes) {
   let t = s.lead ?? (s.type === 'chapter' ? .9 : LEAD);
-  s.beats.forEach(b => { b.t0 = t; b.dur = DUR[b.id]; b.t1 = t + b.dur; t = b.t1 + (b.pause ?? GAP); });
-  s.dur = +(t - (s.beats.length ? (s.beats[s.beats.length - 1].pause ?? GAP) : 0) + (s.tail ?? TAIL)).toFixed(3);
+  s.beats.forEach(b => { b.t0 = t; b.dur = DUR[b.id]; b.t1 = t + b.dur; t = b.t1 + (b.pause ?? b.pauseAuto ?? GAP); });
+  s.dur = +(t - (s.beats.length ? (s.beats[s.beats.length - 1].pause ?? s.beats[s.beats.length - 1].pauseAuto ?? GAP) : 0) + (s.tail ?? s.tailAuto ?? TAIL)).toFixed(3);
   if (!s.beats.length) s.dur = s.duration || 4;
   s.offset = acc; acc += s.dur;
 }
@@ -381,9 +389,11 @@ const srtT = (t) => { const ms = Math.round(t * 1000), h = Math.floor(ms / 36000
 let srt = '', k = 1; for (const s of scenes) for (const c of cuesOf(s)) srt += `${k++}\n${srtT(s.offset + c.t0)} --> ${srtT(s.offset + c.t1)}\n${c.text}\n\n`;
 fs.writeFileSync(path.join(OUT, NAME + '.srt'), srt);
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-fs.writeFileSync(path.join(OUT, 'guion.md'), `# ${spec.title || NAME} — guion\n\nDuración total: ${mmss(TOTAL)}\n\n` + scenes.map(s => `## ${s.idx}. [${mmss(s.offset)}] ${plain(s.title || s.type)} (${s.type})\n\n${s.beats.map(b => plain(b.say)).join('\n\n')}\n`).join('\n'));
+fs.writeFileSync(path.join(OUT, 'guion.md'), `# ${spec.title || NAME} — guion\n\nDuración total: ${mmss(TOTAL)}\n\n` + scenes.map(s => `## ${s.idx}. [${mmss(s.offset)}] ${plain(s.title || s.type)} (${s.type})\n\n${s.beats.map(b => `*[${b.tono}${b.tono !== '—' ? ` ${b.rate} ${b.pitch}${b.gain ? ` ${b.gain > 0 ? '+' : ''}${b.gain} dB` : ''}` : ''}]* ${plain(b.say)}`).join('\n\n')}\n`).join('\n'));
 console.log(`Línea de tiempo: ${scenes.length} escenas, ${mmss(TOTAL)} (${Math.round(TOTAL * FPS)} fotogramas a ${FPS} fps)`);
 warns.forEach(w => console.warn('AVISO:', w));
+{ const c = {}; for (const s of scenes) for (const b of s.beats) c[b.tono] = (c[b.tono] || 0) + 1;
+  console.log('Prosodia: ' + Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(' · ') + ' (detalle por frase en guion.md)'); }
 
 // ------------------------------------------------------------------ 5. render
 const { chromium } = req('playwright');
@@ -401,7 +411,7 @@ function sceneAudio(s, out) {   // voz (silencio inicial + frases + pausas + col
   if (!s.beats.length) sil(s.dur); else {
     sil(s.beats[0].t0);
     s.beats.forEach((b, i) => { const segEnd = i < s.beats.length - 1 ? s.beats[i + 1].t0 : s.dur; args.push('-i', b.file);
-      f.push(`[${n}:a]aresample=48000,aformat=channel_layouts=mono,apad=whole_dur=${(segEnd - b.t0).toFixed(3)}[a${n}]`); lab.push(`[a${n}]`); n++; });
+      f.push(`[${n}:a]aresample=48000,aformat=channel_layouts=mono,volume=${b.gain || 0}dB,apad=whole_dur=${(segEnd - b.t0).toFixed(3)}[a${n}]`); lab.push(`[a${n}]`); n++; });
   }
   f.push(`${lab.join('')}concat=n=${lab.length}:v=0:a=1[voz]`);
   const mix = ['[voz]'], vol = spec.sfxVolume ?? -12;
@@ -429,6 +439,16 @@ async function renderScene(browser, s) {
     if (!ff.stdin.write(Buffer.from(data, 'base64'))) await new Promise(r => ff.stdin.once('drain', r));
   }
   ff.stdin.end(); await done; await page.close(); s.mp4 = mp4;
+}
+// --narracion: solo el audio final (voz con prosodia + efectos + ambiente), sin renderizar imagen: para escuchar el tono
+if (NARRACION) {
+  const todo = scenes.filter(s => !only || only.has(s.idx)), list = path.join(OUT, '_build', 'narracion.txt');
+  todo.forEach(s => sceneAudio(s, path.join(OUT, '_build', `n${s.idx}.wav`)));
+  fs.writeFileSync(list, todo.map(s => `file '${path.join(OUT, '_build', `n${s.idx}.wav`)}'`).join('\n'));
+  const outA = path.join(OUT, NAME + '-narracion.mp3');
+  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c:a', 'libmp3lame', '-q:a', '3', outA], { encoding: 'utf8' });
+  if (r.status) throw new Error(r.stderr);
+  console.log('Narración: ' + outA); process.exit(0);
 }
 (async () => {
   const browser = await chromium.launch({ args: ['--disable-web-security', '--allow-file-access-from-files', '--font-render-hinting=none'] });

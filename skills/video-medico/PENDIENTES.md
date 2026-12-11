@@ -9,13 +9,14 @@ Estado al 10 dic 2026 (sesión de creación del motor con David). Leer antes de 
 | Estilo | **2.5D**: ilustración con profundidad (sombras en capas, parallax, cámara). Ni ultrarrealista ni 3D. |
 | Detalle de los escenarios | Como están (esquemático limpio); no agregar texturas. |
 | Personajes de la mini película | **Más expresivos** → PENDIENTE (ver abajo). |
-| Voz | **Jorge (es-MX-JorgeNeural)**, velocidad normal. |
+| Voz | **Jorge (es-MX-JorgeNeural)**, velocidad normal. Le gusta el tono documental, pero **no plano**: debe sonar como una persona que explica, con tiempos de conversación (11 dic). |
+| Prosodia | **Automática** (`prosodia.js`, 11 dic): rol por frase (tono, velocidad, volumen, pausa), párrafos con arranque alto y cierre grave, reenganche cada ~4 min y respiración dentro de la frase. Investigación en `references/prosodia.md`. |
 | Idioma | **Español neutro de doblaje**: sin regionalismos (léxico en `scripts/lexico.json`). |
 | Subtítulos | **Karaoke**: la palabra dicha se ilumina; términos clave en color. |
 | Sonido | **Sin música**. Sí efectos de sonido (ayudan a fijar) y voz. |
 | Cámara | Moderada: zooms puntuales a los detalles + respiración leve. |
 | Transición | **Zoom continuo**: la cámara entra en un detalle y la escena siguiente nace de ahí. |
-| Ritmo | Como en los clips: pausas de ~0,45 s entre frases. |
+| Ritmo | Pausas de ~0,45 s entre frases neutras. Más largas tras la clave, la pregunta y el impacto, y al cerrar capítulo. Respiraciones de 0,25-0,5 s dentro de la frase. **Más pausas, no hablar más lento.** |
 | Formato | Horizontal 16:9, 1920×1080, 30 fps. |
 | Duración (triquinosis) | 12-15 min, 6 partes: generalidades, ciclo biológico, patogenia, clínica (conectada con la patogenia), diagnóstico, tratamiento. |
 | Caso clínico | **Al inicio, como mini película animada** (cotidiano → impacto → síntomas). "Súper importante". Se resuelve al final. |
@@ -29,12 +30,14 @@ Estado al 10 dic 2026 (sesión de creación del motor con David). Leer antes de 
 2. ✅ **Cierre del caso**: fondo `laboratorio`, doctora con bata, utilería (`carpeta`, `pastillas`, `jeringa`), termómetro con escala configurable (`min`, `max`) para los 71 °C.
 3. ✅ Preguntas solo al final: `ask` quitado de los ejemplos; el motor imprime `AVISO` si aparece `ask` o un `quiz` antes del final.
 4. ✅ Escenarios de diagnóstico y tratamiento en `scripts/diagnostico.js`: `frotis` (eosinofilia), `elisa` (placa + Western blot 45/49/55 kDa), `farmaco` (albendazol sobre los adultos). La biopsia usa la figura `triquinoscopia.svg`.
-5. Opcional, cuando se pida: formato vertical 9:16.
+5. ✅ **Prosodia** (11 dic): la voz cambia según el momento (`scripts/prosodia.js`, `--narracion` para escuchar). **Pendiente de aprobación de David al oído**; si suena exagerada o sobria, ajustar `intensidad` por defecto o los valores de `ROLES`.
+6. Opcional, cuando se pida: formato vertical 9:16.
 
 ## Producción
 
 - **Triquinosis**: guion completo en `Infectologia/video-triquinosis/spec.json` (37 escenas, 14:34). Estructura: caso animado → 6 partes → puntos clave → cierre del caso → 4 preguntas. Fuente: `Infectologia/Triquinosis - Resumen Grupo 2.pdf`. Para recortar a 12-15 min se quitaron especies, tamaños, "dónde aparece hoy", gravedad, poblaciones especiales y la línea de tiempo de positivización (están en el PDF si David las quiere de vuelta).
-- Regla aprendida: con la voz de Jorge una frase dura ~7 s; 15 min ≈ 110-115 frases en total. Escribir frases cortas desde el principio.
+- Regla aprendida: con la voz de Jorge una frase dura ~7 s. Con la prosodia y la respiración (+8-10 %), **15 min ≈ 100-105 frases** en total. Escribir frases cortas desde el principio.
+- La narración de triquinosis con prosodia dura 15:53 (antes 14:34). El spec de triquinosis no se modificó; si David quiere volver a ≤15 min, quitar ~6 frases.
 
 ## Ejemplos ya aprobados como dirección (en `ejemplos/`)
 - `muestrario-triquinosis.json`: los 12 tipos de escena con contenido real.

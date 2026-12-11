@@ -5,6 +5,7 @@
   "name": "triquinosis", "title": "Triquinosis", "brand": "Triquinosis · Infectología",
   "theme": "carne-musculo",
   "voice": { "engine": "edge", "voice": "es-MX-JorgeNeural", "rate": "+0%" },
+  "prosodia": { "intensidad": 1, "respiracion": 1, "reenganche": 240 },
   "keywords": ["eosinofilia", "CPK", "Trichinella"],
   "chapters": ["Generalidades", "Ciclo biológico", "Patogenia", "Clínica", "Diagnóstico", "Tratamiento"],
   "transition": "zoom",
@@ -14,7 +15,7 @@
 
 ## Reglas comunes a todas las escenas
 
-- `beats`: frases de narración (string, u objeto `{"say": "...", "pause": 5}` para una pausa más larga después). Cada beat es un audio. 1-2 oraciones por beat.
+- `beats`: frases de narración (string, u objeto `{"say": "...", "pause": 5, "tono": "clave"}`). Cada beat es un audio. 1-2 oraciones por beat. `pause` fija la pausa posterior (si no, la pone la prosodia según el rol). `tono` fuerza el rol prosódico: `narrar`, `gancho`, `apertura`, `historia`, `impacto`, `explicar`, `enumerar`, `clave`, `cifra`, `pregunta`, `revelacion`, `alerta`, `enfasis`, `cierre` (ver `prosodia.md`).
 - `at`: cuándo aparece un elemento. `2` = inicio de la frase 2 (desde 0); `"2+1.5"` = 1,5 s después; `"end-2"` = 2 s antes del fin. Si se omite, el ítem i aparece con la frase i.
 - `until`: cuándo desaparece (mismo formato).
 - `chapter`: índice (desde 0) de `chapters`; lo muestra el HUD arriba a la derecha.

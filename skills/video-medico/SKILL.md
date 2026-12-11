@@ -12,7 +12,8 @@ Motor **independiente** del de infografías (`presentacion-medica`). De aquel so
 ## Cómo funciona (arquitectura)
 
 ```
-spec.json ──► medvideo.js ──► tts.py (voz por frase + tiempos por palabra)
+spec.json ──► medvideo.js ──► prosodia.js (rol de cada frase: tono, velocidad, pausas, respiración)
+                 │             tts.py (voz por frase/fragmento + tiempos por palabra)
                  │             sfx.py (efectos sintetizados, sin archivos externos)
                  │             lexico.json (español neutro + pronunciación de siglas)
                  ├─► una página HTML por escena (estilo.css + historia.js + diagnostico.js + runtime.js)
@@ -22,6 +23,7 @@ spec.json ──► medvideo.js ──► tts.py (voz por frase + tiempos por pa
 
 - **Determinista**: cada fotograma es función del tiempo `t`. No hay animaciones CSS ni `requestAnimationFrame`; por eso el render es exacto y reproducible.
 - **Sincronía con la voz**: cada escena tiene `beats` (frases). La voz se genera frase por frase; las animaciones se anclan a la frase con `"at": k` (inicio de la frase k), `"k+1.5"` o `"end-2"`.
+- **Prosodia** (`scripts/prosodia.js`, detalle e investigación en **`references/prosodia.md`**): la voz no es plana. Cada frase recibe un rol según la escena y el texto (`gancho`, `apertura`, `historia`, `impacto`, `explicar`, `enumerar`, `clave`, `cifra`, `pregunta`, `revelacion`, `alerta`, `cierre`), con su tono, velocidad, volumen y pausa. Los párrafos suenan como párrafos: arrancan alto, bajan y cierran. Cada ~4 min hay un reenganche. Dentro de la frase, la voz respira en `. : ; … —`. Es automático; se ajusta con `"prosodia"` en el spec.
 - **Caché**: la voz se guarda por hash del texto en `<salida>/_tts`; cambiar una escena solo regenera sus frases.
 
 ## Uso
@@ -29,12 +31,13 @@ spec.json ──► medvideo.js ──► tts.py (voz por frase + tiempos por pa
 ```bash
 <skill>/scripts/setup.sh                                   # una vez por sesión
 node <skill>/scripts/medvideo.js spec.json carpeta --preview          # PNG al final de cada frase + control de calidad (segundos)
+node <skill>/scripts/medvideo.js spec.json carpeta --narracion        # solo el audio (voz + efectos): escuchar el tono antes del render
 node <skill>/scripts/medvideo.js spec.json carpeta --scenes 3-5       # render parcial para revisar
 node <skill>/scripts/medvideo.js spec.json carpeta                    # video completo
 #   --voice silent   sin red (duración estimada)    --fps 30    --workers 3
 ```
 
-Salida: `<name>.mp4`, `<name>.srt`, `guion.md` (narración completa con tiempos), `preview/`.
+Salida: `<name>.mp4`, `<name>.srt`, `guion.md` (narración con tiempos y el rol prosódico de cada frase), `preview/`.
 Velocidad medida: ~1,8× el tiempo real con 3 workers (un video de 14 min tarda ~25 min). Siempre `--preview` primero y revisa las hojas de fotogramas antes del render completo.
 
 **Red**: la voz usa Edge TTS (`speech.platform.bing.com`, ya permitido en el entorno `medicina-apuntes`). Si falla, `--voice silent` permite trabajar todo lo visual.
@@ -45,9 +48,10 @@ Velocidad medida: ~1,8× el tiempo real con 3 workers (un video de 14 min tarda 
 2. **Guion por partes** según lo que pida David (típico: generalidades → ciclo/etiología → patogenia → clínica conectada con la patogenia → diagnóstico → tratamiento). La patogenia **explica** la clínica: usa la escena `mechanism`.
 3. **Abrir con el caso clínico animado** (`illus` + `name: "historia"`): vida cotidiana → momento de impacto → síntomas → pregunta. Se resuelve al final.
 4. **Cerrar** con el resumen de puntos clave (`end`) y la ronda de preguntas (`quiz`), todo al final.
-5. Escribir el spec en el scratchpad partiendo de `ejemplos/`. Narración en frases cortas (1-2 oraciones por beat), en segunda persona, español neutro.
-6. `--preview` → revisar fotogramas (hojas de contacto con PIL) → corregir → render completo.
-7. Guardar el spec final junto a los apuntes del tema (p. ej. `Infectologia/video-<tema>/spec.json`). El MP4 no se sube a git (pesa); se entrega por archivo.
+5. Escribir el spec en el scratchpad partiendo de `ejemplos/`. Narración en frases cortas (1-2 oraciones por beat), en segunda persona, español neutro, **escrita para el oído** (`references/prosodia.md` § Escribir para el oído): una idea por oración, dos puntos para el suspenso ("no viene del parásito: viene de la respuesta inmune"), puntos suspensivos para el giro, pregunta retórica que se responde en la frase siguiente para abrir un tema y **un solo término en negrita por escena**.
+6. `--narracion` → escuchar el inicio, una escena de mecanismo y el cierre. Si algo suena forzado, ajusta el rol con `"tono"` en esa frase o baja `prosodia.intensidad`.
+7. `--preview` → revisar fotogramas (hojas de contacto con PIL) → corregir → render completo.
+8. Guardar el spec final junto a los apuntes del tema (p. ej. `Infectologia/video-<tema>/spec.json`). El MP4 no se sube a git (pesa); se entrega por archivo.
 
 ## Formato del spec
 
@@ -67,7 +71,7 @@ Catálogo completo de escenas, escenarios, personajes y campos: **`references/sp
 | `quiz` | Pregunta con 4 opciones, cuenta regresiva y explicación (solo al final) |
 | `end` | Puntos clave + fuentes |
 
-Campos globales: `name`, `title`, `brand`, `theme` (`carne-musculo`, `infecto-gram`, `cardio-rojo`, `neuro-oro`, `nefro-ambar`, `pulmon-cielo`, `gastro-bilis`, `endocrino-sol`) o `colors`, `voice` `{engine, voice, rate}`, `keywords` (se colorean en el subtítulo), `chapters`, `transition` (`zoom` | `fade`), `sfx` (false para silenciar), `sfxVolume`, `ambientVolume`, `lexico` (agregados al léxico).
+Campos globales: `name`, `title`, `brand`, `prosodia` (`{intensidad, respiracion, reenganche, roles}` o `false`), `theme` (`carne-musculo`, `infecto-gram`, `cardio-rojo`, `neuro-oro`, `nefro-ambar`, `pulmon-cielo`, `gastro-bilis`, `endocrino-sol`) o `colors`, `voice` `{engine, voice, rate}`, `keywords` (se colorean en el subtítulo), `chapters`, `transition` (`zoom` | `fade`), `sfx` (false para silenciar), `sfxVolume`, `ambientVolume`, `lexico` (agregados al léxico).
 
 Marcado en la narración: `**término**` (color en subtítulos), `{{visible|hablado}}` (el subtítulo muestra lo primero y la voz lee lo segundo). Las siglas de `lexico.json` se pronuncian solas (CPK → "ce pe ka").
 
@@ -75,5 +79,5 @@ Marcado en la narración: `**término**` (color en subtítulos), `{{visible|habl
 
 - El motor imprime `QA escena N: ...` si un elemento se sale del cuadro, invade la zona de subtítulos o corta texto. Corrige todo aviso.
 - Revisa los fotogramas: textos encimados, etiquetas que tapan lo que señalan, personajes con poses raras, escenas vacías.
-- Escucha al menos una escena: que la voz lea bien las siglas nuevas (si no, agrégalas a `lexico.json`).
+- Escucha la `--narracion`: que la voz lea bien las siglas nuevas (si no, agrégalas a `lexico.json`) y que el tono cambie con el momento. Las preguntas suben, el impacto baja y la clave se detiene. En el resumen del render el motor imprime `Prosodia: explicar 35 · narrar 17 · …`; si casi todo cae en un solo rol, el guion está plano: reescribe.
 - Verifica cifras y dosis contra la fuente; cita las guías en la escena `end`.
