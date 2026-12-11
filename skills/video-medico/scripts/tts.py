@@ -2,11 +2,13 @@
 """tts.py — voz de video-medico. Uso: python3 tts.py trabajos.json
 trabajos.json = {"engine": "edge"|"espeak"|"silent", "voice": "...", "rate": "+0%", "pitch": "+0Hz",
                  "jobs": [{"id": "...", "text": "...", "out": "/ruta/archivo.mp3", "rate": "-5%", "pitch": "+3Hz",
-                          "parts": [{"text", "rate", "pitch", "gap"}]}]  (rate/pitch por frase y fragmentos con silencio: prosodia.js), "result": "/ruta/duraciones.json"}
+                          "parts": [{"text", "rate", "pitch", "gap"}], "enfasis": [{"p0", "p1", "fuerza", "pre"}]}]
+              (rate/pitch por frase, fragmentos con silencio y acento local en palabras: prosodia.js + acento.py), "result": "/ruta/duraciones.json"}
 Escribe un audio por trabajo (salta los que ya existen: caché por hash) y guarda {id: duración_en_segundos}.
 Con edge, junto a cada audio guarda <audio>.words.json = [[inicio_s, fin_s, palabra], ...] para los subtítulos karaoke.
 """
 import asyncio, json, os, subprocess, sys, shutil
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 cfg = json.load(open(sys.argv[1], encoding='utf-8'))
 engine, voice = cfg.get('engine', 'edge'), cfg.get('voice', 'es-MX-JorgeNeural')
@@ -38,7 +40,29 @@ async def edge_all():
         os.replace(tmp, out)
         return words
 
+    def acentuar(j):   # énfasis local (acento.py): j['enfasis'] = [{p0, p1, fuerza, pre}] posiciones en j['text']
+        if not j.get('enfasis') or not shutil.which('rubberband'):
+            return
+        import acento
+        words = json.load(open(j['out'] + '.words.json'))
+        pos, cur = [], 0
+        for w in words:
+            p = j['text'].find(w[2], cur); pos.append((p, p + len(w[2])) if p >= 0 else (-1, -1)); cur = p + len(w[2]) if p >= 0 else cur
+        enf = []
+        for e in j['enfasis']:
+            idx = [i for i, (a, b) in enumerate(pos) if a >= 0 and b > e['p0'] and a < e['p1']]
+            if idx:   # sigla leída en varias palabras ("ce pe ka"): el acento va en la última
+                enf.append({'i': idx[-1], 'fuerza': e.get('fuerza', 1), 'pre': e.get('pre', 0)})
+        if enf:
+            tmp = j['out'] + '.acento.mp3'
+            nw = acento.procesar(j['out'], words, enf, tmp)
+            os.replace(tmp, j['out']); json.dump(nw, open(j['out'] + '.words.json', 'w'), ensure_ascii=False)
+
     async def one(j):
+        await one_voz(j)
+        await asyncio.to_thread(acentuar, j)
+
+    async def one_voz(j):
         if j.get('parts'):   # respiración: fragmentos generados por separado y unidos con silencio real
             files, words, t = [], [], 0.0
             for i, pt in enumerate(j['parts']):

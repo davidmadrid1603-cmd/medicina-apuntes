@@ -10,7 +10,8 @@ Estado al 10 dic 2026 (sesión de creación del motor con David). Leer antes de 
 | Detalle de los escenarios | Como están (esquemático limpio); no agregar texturas. |
 | Personajes de la mini película | **Más expresivos** → PENDIENTE (ver abajo). |
 | Voz | **Jorge (es-MX-JorgeNeural)**, velocidad normal. Le gusta el tono documental, pero **no plano**: debe sonar como una persona que explica, con tiempos de conversación (11 dic). |
-| Prosodia | **Automática** (`prosodia.js`, 11 dic): rol por frase (tono, velocidad, volumen, pausa), párrafos con arranque alto y cierre grave, reenganche cada ~4 min y respiración dentro de la frase. Investigación en `references/prosodia.md`. |
+| Prosodia | **Automática** (`prosodia.js`, 11 dic): rol por frase (velocidad, volumen, pausa), párrafos con arranque alto y cierre grave, reenganche cada ~4 min y respiración dentro de la frase. Investigación en `references/prosodia.md`. |
+| Énfasis | **Local, nunca global** (11 dic): David oyó que subir el tono de toda la frase "suena como otra voz". El énfasis va en 1-2 palabras (`acento.py`): sílaba tónica más larga, algo más aguda con el mismo timbre, más fuerte y, en momentos fuertes, un micro-silencio antes. Palabras funcionales más rápidas. |
 | Idioma | **Español neutro de doblaje**: sin regionalismos (léxico en `scripts/lexico.json`). |
 | Subtítulos | **Karaoke**: la palabra dicha se ilumina; términos clave en color. |
 | Sonido | **Sin música**. Sí efectos de sonido (ayudan a fijar) y voz. |
@@ -30,7 +31,7 @@ Estado al 10 dic 2026 (sesión de creación del motor con David). Leer antes de 
 2. ✅ **Cierre del caso**: fondo `laboratorio`, doctora con bata, utilería (`carpeta`, `pastillas`, `jeringa`), termómetro con escala configurable (`min`, `max`) para los 71 °C.
 3. ✅ Preguntas solo al final: `ask` quitado de los ejemplos; el motor imprime `AVISO` si aparece `ask` o un `quiz` antes del final.
 4. ✅ Escenarios de diagnóstico y tratamiento en `scripts/diagnostico.js`: `frotis` (eosinofilia), `elisa` (placa + Western blot 45/49/55 kDa), `farmaco` (albendazol sobre los adultos). La biopsia usa la figura `triquinoscopia.svg`.
-5. ✅ **Prosodia** (11 dic): la voz cambia según el momento (`scripts/prosodia.js`, `--narracion` para escuchar). **Pendiente de aprobación de David al oído**; si suena exagerada o sobria, ajustar `intensidad` por defecto o los valores de `ROLES`.
+5. ✅ **Prosodia** (11 dic): la voz cambia según el momento (`scripts/prosodia.js`, `--narracion` para escuchar). 1.ª versión (tono global por frase) rechazada: "suena a otra voz". 2.ª versión con acento local (`scripts/acento.py`): **pendiente de aprobación de David al oído**. Si suena exagerada o sobria, ajustar `acentos`/`intensidad` o `estirar`, `semitonos` y `ganancia_db` en `acento.py`.
 6. Opcional, cuando se pida: formato vertical 9:16.
 
 ## Producción

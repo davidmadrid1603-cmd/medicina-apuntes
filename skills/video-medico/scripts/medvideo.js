@@ -104,14 +104,16 @@ function lexWord(vis) {   // → [visible, hablado]
 }
 const normW = (w) => w.toLowerCase().replace(/[^\p{L}\p{N}%-]/gu, '');
 function tokenize(say) {
-  const toks = []; let spk = '', emph = false, last = 0;
+  const toks = []; let spk = '', emph = false, und = false, last = 0;
   const addPlain = (seg) => { for (const m of MULTI) seg = seg.split(m).join(m.replace(/ /g, '\u00A0'));
     for (const raw of seg.split(/[ \t\n]+/).filter(Boolean)) {
     const n = (raw.match(/\*\*/g) || []).length, opens = raw.startsWith('**');
     const vis0 = raw.replace(/\*\*|==|__/g, '').replace(/(^|[^*])\*([^*]+)\*/g, '$1$2').replace(/^\*|\*$/g, '');
     if (opens) emph = true;
+    const nu = (raw.match(/__/g) || []).length, uo = raw.startsWith('__'); if (uo) und = true;   // __palabra__: énfasis hablado sin color
     if (vis0) { const [vis, sp] = lexWord(vis0); const sp0 = spk.length + (spk ? 1 : 0); spk += (spk ? ' ' : '') + sp;
-      toks.push({ vis, k: emph || KEYS.has(normW(vis)), sp0, sp1: spk.length }); }
+      toks.push({ vis, k: emph || KEYS.has(normW(vis)), neg: emph, u: und, sp0, sp1: spk.length }); }
+    if ((nu === 1 && !uo) || (uo && nu === 2)) und = false;
     if (n === 1 && !opens) emph = false; else if (opens && n === 2) emph = false; else if (!vis0 && n === 1 && toks.length && raw === '**' && emph && !opens) emph = false; } };
   const re = /\{\{(.*?)\|(.*?)\}\}/g; let m;
   while ((m = re.exec(say))) { addPlain(say.slice(last, m.index));
@@ -130,10 +132,11 @@ for (const s of scenes) s.beats.forEach((b, k) => {
   b.rate = sum(b.rate, voiceCfg.rate, '%'); b.pitch = sum(b.pitch, voiceCfg.pitch, 'Hz');
   const tk = tokenize(b.say); b.toks = tk.toks; const txt = tk.spk; b.id = `s${s.idx}_b${k}`;
   b.parts = voiceCfg.engine === 'edge' ? PROS.fragmentar(txt, b, spec.prosodia) : null;   // respiración dentro de la frase
-  b.file = path.join(OUT, '_tts', crypto.createHash('sha1').update([voiceCfg.engine, voiceCfg.voice, b.rate, b.pitch, txt, JSON.stringify(b.parts)].join('|')).digest('hex').slice(0, 16) + '.mp3');
-  b.spk = txt; jobs.push({ id: b.id, text: txt, out: b.file, rate: b.rate, pitch: b.pitch, parts: b.parts || undefined });
+  b.enfasis = voiceCfg.engine === 'edge' ? PROS.enfatizar(b, txt, spec.prosodia, KEYS) : [];   // acento local en 1-2 palabras (acento.py)
+  b.file = path.join(OUT, '_tts', crypto.createHash('sha1').update([voiceCfg.engine, voiceCfg.voice, b.rate, b.pitch, txt, JSON.stringify(b.parts), JSON.stringify(b.enfasis)].join('|')).digest('hex').slice(0, 16) + '.mp3');
+  b.spk = txt; jobs.push({ id: b.id, text: txt, out: b.file, rate: b.rate, pitch: b.pitch, parts: b.parts || undefined, enfasis: b.enfasis.length ? b.enfasis : undefined });
 });
-fs.writeFileSync(path.join(OUT, '_build', 'prosodia.json'), JSON.stringify(scenes.flatMap(s => s.beats.map(b => ({ id: b.id, tono: b.tono, rate: b.rate, pitch: b.pitch, gain: b.gain, pause: b.pause ?? b.pauseAuto, parts: b.parts, file: b.file }))), null, 1));
+fs.writeFileSync(path.join(OUT, '_build', 'prosodia.json'), JSON.stringify(scenes.flatMap(s => s.beats.map(b => ({ id: b.id, tono: b.tono, rate: b.rate, pitch: b.pitch, gain: b.gain, pause: b.pause ?? b.pauseAuto, parts: b.parts, enfasis: b.enfasis.map(e => b.spk.slice(e.p0, e.p1) + (e.pre ? ` (pausa ${e.pre})` : '')), file: b.file }))), null, 1));
 if (neutroLog.size) console.log('Español neutro (reemplazos): ' + [...neutroLog].map(([k, v]) => `${k}${v > 1 ? ' ×' + v : ''}`).join(', '));
 console.log(`Voz (${voiceCfg.engine}, ${voiceCfg.voice}): ${jobs.length} frases…`);
 const tj = path.join(OUT, '_build', 'tts.json');
@@ -389,7 +392,7 @@ const srtT = (t) => { const ms = Math.round(t * 1000), h = Math.floor(ms / 36000
 let srt = '', k = 1; for (const s of scenes) for (const c of cuesOf(s)) srt += `${k++}\n${srtT(s.offset + c.t0)} --> ${srtT(s.offset + c.t1)}\n${c.text}\n\n`;
 fs.writeFileSync(path.join(OUT, NAME + '.srt'), srt);
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-fs.writeFileSync(path.join(OUT, 'guion.md'), `# ${spec.title || NAME} — guion\n\nDuración total: ${mmss(TOTAL)}\n\n` + scenes.map(s => `## ${s.idx}. [${mmss(s.offset)}] ${plain(s.title || s.type)} (${s.type})\n\n${s.beats.map(b => `*[${b.tono}${b.tono !== '—' ? ` ${b.rate} ${b.pitch}${b.gain ? ` ${b.gain > 0 ? '+' : ''}${b.gain} dB` : ''}` : ''}]* ${plain(b.say)}`).join('\n\n')}\n`).join('\n'));
+fs.writeFileSync(path.join(OUT, 'guion.md'), `# ${spec.title || NAME} — guion\n\nDuración total: ${mmss(TOTAL)}\n\n` + scenes.map(s => `## ${s.idx}. [${mmss(s.offset)}] ${plain(s.title || s.type)} (${s.type})\n\n${s.beats.map(b => `*[${b.tono}${b.tono !== '—' ? ` ${b.rate} ${b.pitch}${b.gain ? ` ${b.gain > 0 ? '+' : ''}${b.gain} dB` : ''}${b.enfasis && b.enfasis.length ? ` · énfasis: ${b.enfasis.map(e => b.spk.slice(e.p0, e.p1).replace(/[^\p{L}\p{N}]+$/u, '') + (e.pre ? ' (pausa antes)' : '')).join(', ')}` : ''}` : ''}]* ${plain(b.say)}`).join('\n\n')}\n`).join('\n'));
 console.log(`Línea de tiempo: ${scenes.length} escenas, ${mmss(TOTAL)} (${Math.round(TOTAL * FPS)} fotogramas a ${FPS} fps)`);
 warns.forEach(w => console.warn('AVISO:', w));
 { const c = {}; for (const s of scenes) for (const b of s.beats) c[b.tono] = (c[b.tono] || 0) + 1;

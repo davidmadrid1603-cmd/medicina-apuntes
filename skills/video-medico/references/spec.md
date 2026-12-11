@@ -5,7 +5,7 @@
   "name": "triquinosis", "title": "Triquinosis", "brand": "Triquinosis · Infectología",
   "theme": "carne-musculo",
   "voice": { "engine": "edge", "voice": "es-MX-JorgeNeural", "rate": "+0%" },
-  "prosodia": { "intensidad": 1, "respiracion": 1, "reenganche": 240 },
+  "prosodia": { "intensidad": 1, "respiracion": 1, "acentos": 1, "reenganche": 240 },
   "keywords": ["eosinofilia", "CPK", "Trichinella"],
   "chapters": ["Generalidades", "Ciclo biológico", "Patogenia", "Clínica", "Diagnóstico", "Tratamiento"],
   "transition": "zoom",
@@ -24,7 +24,7 @@
 - `zoomTo: [x, y]` (en % de pantalla): punto donde entra la cámara al final de la escena (transición de zoom continuo). Por defecto, el centro.
 - `transition: "fade"` en una escena la cambia a fundido.
 - `sfxExtra: [{"at": 1, "name": "alert", "gain": -3}]`: efectos manuales. `ambient: "flow"` o `null` para cambiar o quitar el ambiente.
-- Texto: `**negrita**` (color), `==resaltado==`, `*cursiva*`, `{{visible|hablado}}`.
+- Texto: `**negrita**` (color + acento hablado), `__palabra__` (solo acento hablado), `==resaltado==`, `*cursiva*`, `{{visible|hablado}}`.
 
 ## Escenas
 
