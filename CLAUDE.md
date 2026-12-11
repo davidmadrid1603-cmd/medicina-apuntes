@@ -25,6 +25,7 @@ Antes de responder cualquier solicitud médica, invocar el skill correspondiente
 | "Imágenes de X", "hallazgos en TC/RMN/eco de X", "signos radiológicos de X" | `imagen-medica` |
 | Libro de texto o resumen bibliográfico | `book-summary` |
 | "Infografía de X", "póster de X", "presentación de X", "láminas de X", "seminario de X", "presentar el caso de X", PPT/slides | `presentacion-medica` |
+| "Video de X", "anima X", "animación de X", "clase en video de X", video explicativo | `video-medico` (motor propio en `skills/video-medico/`; leer primero su `PENDIENTES.md`) |
 
 **Regla:** Si hay >1% de probabilidad de que un skill aplique, debe invocarse. No racionalizar por qué no aplicaría.
 

@@ -1,0 +1,485 @@
+{
+ "name": "muestrario",
+ "title": "Triquinosis",
+ "brand": "Triquinosis · video-medico",
+ "theme": "carne-musculo",
+ "voice": {
+  "engine": "edge",
+  "voice": "es-VE-SebastianNeural"
+ },
+ "chapters": [
+  "Generalidades",
+  "Ciclo biológico",
+  "Patogenia",
+  "Clínica",
+  "Diagnóstico",
+  "Tratamiento"
+ ],
+ "scenes": [
+  {
+   "type": "cover",
+   "kicker": "Zoonosis tisular y alimentaria",
+   "title": "Triquinosis",
+   "subtitle": "*Trichinella spiralis*: del plato de carne a la célula nodriza",
+   "image": "../../../Infectologia/Triquinosis_ilustraciones/larva-cabecera.svg",
+   "authors": "David Madrid",
+   "beats": [
+    "Bienvenido. Hoy vamos a estudiar la triquinosis, una zoonosis tisular y alimentaria causada por el nematodo Trichinella."
+   ]
+  },
+  {
+   "type": "chapter",
+   "chapter": 1,
+   "num": 2,
+   "title": "Ciclo biológico",
+   "subtitle": "Todo ocurre dentro de un mismo hospedero",
+   "icon": "GiCycle",
+   "beats": [
+    "Segunda parte: el ciclo biológico."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "estomago",
+   "chapter": 1,
+   "title": "1 · Estómago: se libera la larva",
+   "stages": [
+    0,
+    1,
+    2
+   ],
+   "labels": [
+    {
+     "at": 0,
+     "text": "Quiste con larva L1",
+     "x": 670,
+     "y": 500,
+     "dx": -260,
+     "dy": -190,
+     "icon": "GiMeat"
+    },
+    {
+     "at": 1,
+     "text": "Pepsina + HCl",
+     "x": 960,
+     "y": 420,
+     "dx": 250,
+     "dy": -160,
+     "color": "OK"
+    },
+    {
+     "at": 2,
+     "text": "Hacia el duodeno",
+     "x": 1800,
+     "y": 520,
+     "dx": -200,
+     "dy": 200
+    }
+   ],
+   "beats": [
+    "El ser humano ingiere carne cruda o mal cocida que contiene larvas L1 enquistadas dentro de la fibra muscular.",
+    "En el estómago, la pepsina y el ácido clorhídrico digieren la carne y la cápsula de colágeno.",
+    "En pocas horas, las larvas quedan libres y pasan al intestino delgado."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "intestino",
+   "chapter": 1,
+   "title": "2 · Intestino delgado: fase entérica",
+   "stages": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "labels": [
+    {
+     "at": 1,
+     "text": "Epitelio (intramulticelular)",
+     "x": 600,
+     "y": 520,
+     "dx": -150,
+     "dy": -260,
+     "until": 3
+    },
+    {
+     "at": 2,
+     "text": "Hembra adulta · 3–4 mm",
+     "x": 1006,
+     "y": 520,
+     "dx": 250,
+     "dy": -270,
+     "until": 4
+    },
+    {
+     "at": 3,
+     "text": "Larvas recién nacidas → vénula",
+     "x": 1300,
+     "y": 980,
+     "dx": 150,
+     "dy": -130,
+     "color": "S"
+    }
+   ],
+   "beats": [
+    "Las larvas llegan al intestino delgado.",
+    "Invaden el epitelio y viven dentro de una hilera de enterocitos.",
+    "En uno a dos días mudan cuatro veces y se convierten en adultos que se aparean.",
+    "Desde el día cinco a siete, cada hembra, que es vivípara, pare cientos a más de mil larvas recién nacidas, que entran a la lámina propia y a los vasos.",
+    "La respuesta Th2, los mastocitos y el moco terminan expulsando a los adultos en pocas semanas."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "capilar",
+   "chapter": 2,
+   "title": "Fase de migración: la vasculitis",
+   "stages": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "notes": [
+    {
+     "at": 2,
+     "title": "Edema periorbitario",
+     "text": "La fuga capilar se nota primero donde el tejido es laxo: los párpados.",
+     "icon": "FaEye",
+     "pos": "br"
+    }
+   ],
+   "beats": [
+    "Las larvas recién nacidas viajan por la sangre y atraviesan los capilares de todo el cuerpo.",
+    "Sus antígenos excretores-secretores activan una respuesta Th2: interleucina cinco y una eosinofilia marcada. Los eosinófilos se adhieren a la pared y la inflaman.",
+    "La pared vascular dañada deja escapar líquido y proteínas. Eso explica el edema periorbitario, las hemorragias en astilla y la hipoalbuminemia.",
+    "Finalmente, la larva sale del capilar buscando su destino: el músculo estriado."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "fibra",
+   "chapter": 2,
+   "title": "Fase muscular: la célula nodriza",
+   "stages": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cam": [
+    {
+     "at": 2,
+     "x": 51,
+     "y": 61,
+     "zoom": 1.5
+    },
+    {
+     "at": 4,
+     "x": 50,
+     "y": 52,
+     "zoom": 1
+    }
+   ],
+   "labels": [
+    {
+     "at": 2,
+     "text": "Larva L1 enrollada",
+     "x": 960,
+     "y": 640,
+     "dx": -330,
+     "dy": -230
+    },
+    {
+     "at": 3,
+     "text": "Cápsula de colágeno",
+     "x": 1150,
+     "y": 640,
+     "dx": 300,
+     "dy": -220,
+     "color": "A"
+    },
+    {
+     "at": 3,
+     "text": "Capilares nuevos (VEGF)",
+     "x": 1260,
+     "y": 820,
+     "dx": 330,
+     "dy": -20,
+     "color": "EM"
+    }
+   ],
+   "beats": [
+    "La larva sale del capilar y se dirige a una fibra de músculo estriado muy irrigado.",
+    "Penetra la fibra muscular.",
+    "Se enrolla en espiral, de ahí el nombre spiralis.",
+    "Y reprograma la fibra: la convierte en una célula nodriza, rodeada de una cápsula de colágeno y una red de capilares nuevos, que la alimentan durante meses o años.",
+    "Con el tiempo, la cápsula se calcifica y la larva muere."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "cuerpo",
+   "chapter": 2,
+   "title": "¿Dónde se enquista?",
+   "route": 0,
+   "hot": [
+    {
+     "organ": "diafragma",
+     "at": 1
+    },
+    {
+     "organ": "maseteros",
+     "at": 1
+    },
+    {
+     "organ": "ojos",
+     "at": 1
+    },
+    {
+     "organ": "deltoides",
+     "at": 1
+    },
+    {
+     "organ": "corazon",
+     "at": 2,
+     "color": "PURPLE"
+    },
+    {
+     "organ": "cerebro",
+     "at": 2,
+     "color": "PURPLE"
+    }
+   ],
+   "labels": [
+    {
+     "organ": "diafragma",
+     "at": 1,
+     "text": "Diafragma",
+     "lx": 1180,
+     "ly": 610
+    },
+    {
+     "organ": "maseteros",
+     "at": 1,
+     "text": "Maseteros y lengua",
+     "lx": 1180,
+     "ly": 370
+    },
+    {
+     "organ": "ojos",
+     "at": 1,
+     "text": "Músculos extraoculares",
+     "lx": 1180,
+     "ly": 250
+    },
+    {
+     "organ": "deltoides",
+     "at": 1,
+     "text": "Deltoides (biopsia)",
+     "lx": 1180,
+     "ly": 490
+    },
+    {
+     "organ": "corazon",
+     "at": 2,
+     "text": "Corazón: pasa, no se enquista",
+     "color": "PURPLE",
+     "lx": 1180,
+     "ly": 760
+    },
+    {
+     "organ": "cerebro",
+     "at": 2,
+     "text": "SNC: pasa, no se enquista",
+     "lx": 1180,
+     "ly": 130,
+     "color": "PURPLE"
+    }
+   ],
+   "beats": [
+    "Desde el intestino, las larvas viajan por la linfa y la sangre: corazón derecho, pulmones, corazón izquierdo y de ahí a todo el organismo.",
+    "Se quedan en los músculos más activos y mejor irrigados: el diafragma, los maseteros, la lengua, los músculos extraoculares y el deltoides.",
+    "Pasan por el corazón y el cerebro, pero no pueden enquistarse ahí. Su paso causa miocarditis y encefalitis, las complicaciones que matan."
+   ]
+  },
+  {
+   "type": "mechanism",
+   "chapter": 3,
+   "title": "La patogenia explica la clínica",
+   "rows": [
+    {
+     "at": 0,
+     "mech": {
+      "icon": "GiBowels",
+      "title": "Adultos en el epitelio",
+      "text": "Inflamación de la mucosa, respuesta Th2"
+     },
+     "clin": {
+      "icon": "FaToilet",
+      "title": "Diarrea, dolor abdominal",
+      "text": "Primera semana"
+     }
+    },
+    {
+     "at": 1,
+     "mech": {
+      "icon": "GiDrop",
+      "title": "Vasculitis por larvas migrantes",
+      "text": "Fuga capilar e hipoalbuminemia"
+     },
+     "clin": {
+      "icon": "FaEye",
+      "title": "Edema periorbitario",
+      "text": "Hemorragias en astilla"
+     }
+    },
+    {
+     "at": 2,
+     "mech": {
+      "icon": "FaVial",
+      "title": "Antígenos ES → IL-5",
+      "text": "Eosinófilos e IgE"
+     },
+     "clin": {
+      "icon": "FaMicroscope",
+      "title": "Eosinofilia > 20 %",
+      "text": "Pico en semanas 2–4"
+     }
+    },
+    {
+     "at": 3,
+     "mech": {
+      "icon": "GiMuscleUp",
+      "title": "Invasión de la fibra",
+      "text": "Miositis: CPK y LDH al suero"
+     },
+     "clin": {
+      "icon": "FaPersonFalling",
+      "title": "Mialgias y debilidad",
+      "text": "Trismus, disfagia, disnea"
+     }
+    }
+   ],
+   "beats": [
+    "Fíjate cómo cada fase del daño explica un grupo de síntomas. Los adultos en el intestino producen la diarrea y el dolor abdominal de la primera semana.",
+    "La vasculitis que causan las larvas migrantes produce el edema periorbitario y las hemorragias en astilla.",
+    "Los antígenos de la larva estimulan interleucina cinco: de ahí la eosinofilia, mayor del veinte por ciento.",
+    "Y la invasión de la fibra muscular produce la miositis: mialgias, debilidad y elevación de CPK."
+   ]
+  },
+  {
+   "type": "timeline",
+   "chapter": 1,
+   "title": "El reloj de la infección",
+   "points": [
+    {
+     "value": "Día 0",
+     "title": "Ingesta",
+     "text": "Carne con larvas L1"
+    },
+    {
+     "value": "1–2 días",
+     "title": "Adultos",
+     "text": "En el intestino"
+    },
+    {
+     "value": "Día 5–7",
+     "title": "Nacen larvas",
+     "text": "Hembra vivípara"
+    },
+    {
+     "value": "Sem 1–4",
+     "title": "Migración",
+     "text": "Linfa y sangre"
+    },
+    {
+     "value": "Día 15–20",
+     "title": "Enquistada",
+     "text": "Célula nodriza"
+    }
+   ],
+   "beats": [
+    "Ingesta el día cero.",
+    "Adultos en uno a dos días.",
+    "Nacen las larvas del día cinco al siete.",
+    "Migran durante las semanas uno a cuatro.",
+    "Y entre el día quince y veinte la larva ya está enquistada e infectiva."
+   ]
+  },
+  {
+   "type": "stats",
+   "chapter": 5,
+   "title": "Albendazol: el tratamiento de elección",
+   "items": [
+    {
+     "value": "400 mg",
+     "label": "por toma, vía oral",
+     "icon": "GiPill",
+     "at": 0
+    },
+    {
+     "value": "c/12 h",
+     "label": "con comida grasa",
+     "icon": "FaClock",
+     "at": 1,
+     "count": false
+    },
+    {
+     "value": "8–14 días",
+     "label": "de tratamiento",
+     "icon": "FaCalendarDays",
+     "at": 2,
+     "count": false
+    }
+   ],
+   "beats": [
+    "El tratamiento de elección es albendazol, cuatrocientos miligramos por vía oral,",
+    "cada doce horas, con una comida grasa para mejorar su absorción,",
+    "durante ocho a catorce días."
+   ]
+  },
+  {
+   "type": "figure",
+   "chapter": 1,
+   "title": "El ciclo completo",
+   "image": "../../../Infectologia/Triquinosis_ilustraciones/ciclo.svg",
+   "cam": [
+    {
+     "at": 0,
+     "x": 20,
+     "y": 45,
+     "zoom": 1.7
+    },
+    {
+     "at": 1,
+     "x": 82,
+     "y": 50,
+     "zoom": 1.5
+    },
+    {
+     "at": 2,
+     "x": 50,
+     "y": 50,
+     "zoom": 1
+    }
+   ],
+   "marks": [
+    {
+     "at": 2,
+     "x": 46,
+     "y": 90,
+     "r": 5
+    }
+   ],
+   "beats": [
+    "El reservorio es el carnivorismo: cerdo y rata se infectan entre sí.",
+    "En el humano, la larva recorre estómago, intestino, sangre y músculo.",
+    "Pero el humano es un callejón sin salida: nadie se come su músculo."
+   ]
+  }
+ ]
+}

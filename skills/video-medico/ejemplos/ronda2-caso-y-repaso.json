@@ -1,0 +1,202 @@
+{
+ "name": "ronda2",
+ "title": "Triquinosis",
+ "brand": "Triquinosis · video-medico",
+ "theme": "carne-musculo",
+ "voice": {
+  "engine": "edge",
+  "voice": "es-MX-JorgeNeural"
+ },
+ "keywords": [
+  "eosinofilia",
+  "CPK",
+  "Trichinella",
+  "miositis",
+  "vasculitis",
+  "albendazol",
+  "nodriza"
+ ],
+ "chapters": [
+  "Generalidades",
+  "Ciclo biológico",
+  "Patogenia",
+  "Clínica",
+  "Diagnóstico",
+  "Tratamiento"
+ ],
+ "scenes": [
+  {
+   "type": "cover",
+   "kicker": "Zoonosis tisular y alimentaria",
+   "title": "Triquinosis",
+   "subtitle": "*Trichinella spiralis*: del plato de carne a la célula nodriza",
+   "image": "../../../Infectologia/Triquinosis_ilustraciones/larva-cabecera.svg",
+   "authors": "David Madrid",
+   "beats": [
+    "Bienvenido. Hoy vamos a estudiar la triquinosis, una zoonosis tisular y alimentaria causada por el nematodo Trichinella."
+   ]
+  },
+  {
+   "type": "case",
+   "chapter": 0,
+   "title": "Un caso para empezar",
+   "patient": {
+    "icon": "FaUser",
+    "title": "Hombre, 34 años",
+    "sub": "Cazador · comió chorizo casero de jabalí hace 10 días",
+    "chips": [
+     "Brote: 4 familiares enfermos"
+    ]
+   },
+   "items": [
+    {
+     "icon": "FaToilet",
+     "title": "Diarrea la primera semana",
+     "text": "Ya resuelta"
+    },
+    {
+     "icon": "FaThermometer",
+     "title": "Fiebre de 39,5 °C",
+     "text": "Desde hace 3 días"
+    },
+    {
+     "icon": "FaEye",
+     "title": "Párpados hinchados",
+     "text": "Edema periorbitario bilateral",
+     "tone": "em"
+    },
+    {
+     "icon": "FaPersonFalling",
+     "title": "Le duele masticar y moverse",
+     "text": "Mialgias intensas"
+    }
+   ],
+   "question": {
+    "text": "¿Qué pedirías primero en el hemograma?"
+   },
+   "beats": [
+    "Un hombre de treinta y cuatro años, cazador, comió chorizo casero de jabalí hace diez días. Cuatro de sus familiares también enfermaron.",
+    "La primera semana tuvo diarrea, que ya se resolvió.",
+    "Ahora tiene fiebre de treinta y nueve coma cinco grados.",
+    "Los párpados están hinchados, a ambos lados.",
+    "Y le duele masticar y mover los músculos.",
+    "¿Qué buscarías primero en el hemograma? Guárdalo en mente: al final de esta parte lo resolvemos."
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "capilar",
+   "chapter": 2,
+   "title": "Fase de migración: la vasculitis",
+   "stages": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "notes": [
+    {
+     "at": 2,
+     "title": "Edema periorbitario",
+     "text": "La fuga capilar se nota primero donde el tejido es laxo: los párpados.",
+     "icon": "FaEye",
+     "pos": "br"
+    }
+   ],
+   "beats": [
+    "Las larvas recién nacidas viajan por la sangre y atraviesan los capilares de todo el cuerpo.",
+    "Sus antígenos excretores-secretores activan una respuesta Th2: {{IL-5|interleucina cinco}} y una **eosinofilia** marcada. Los **eosinófilos** se adhieren a la pared y la inflaman.",
+    "La pared dañada deja escapar líquido y proteínas: eso explica el **edema periorbitario**, las **hemorragias en astilla** y la **hipoalbuminemia**.",
+    "Finalmente, la larva sale del capilar buscando su destino: el músculo estriado."
+   ]
+  },
+  {
+   "type": "mechanism",
+   "chapter": 3,
+   "title": "La patogenia explica la clínica",
+   "rows": [
+    {
+     "at": 0,
+     "mech": {
+      "icon": "GiBowels",
+      "title": "Adultos en el epitelio",
+      "text": "Inflamación de la mucosa, respuesta Th2"
+     },
+     "clin": {
+      "icon": "FaToilet",
+      "title": "Diarrea, dolor abdominal",
+      "text": "Primera semana"
+     }
+    },
+    {
+     "at": 1,
+     "mech": {
+      "icon": "GiDrop",
+      "title": "Vasculitis por larvas migrantes",
+      "text": "Fuga capilar e hipoalbuminemia"
+     },
+     "clin": {
+      "icon": "FaEye",
+      "title": "Edema periorbitario",
+      "text": "Hemorragias en astilla"
+     }
+    },
+    {
+     "at": 2,
+     "mech": {
+      "icon": "FaVial",
+      "title": "Antígenos ES → IL-5",
+      "text": "Eosinófilos e IgE"
+     },
+     "clin": {
+      "icon": "FaMicroscope",
+      "title": "Eosinofilia > 20 %",
+      "text": "Pico en semanas 2–4"
+     }
+    },
+    {
+     "at": 3,
+     "mech": {
+      "icon": "GiMuscleUp",
+      "title": "Invasión de la fibra",
+      "text": "Miositis: CPK y LDH al suero"
+     },
+     "clin": {
+      "icon": "FaPersonFalling",
+      "title": "Mialgias y debilidad",
+      "text": "Trismus, disfagia, disnea"
+     }
+    }
+   ],
+   "beats": [
+    "Fíjate cómo cada fase del daño explica un grupo de síntomas. Los adultos en el intestino producen la diarrea y el dolor abdominal de la primera semana.",
+    "La vasculitis que causan las larvas migrantes produce el edema periorbitario y las hemorragias en astilla.",
+    "Los antígenos de la larva estimulan interleucina cinco: de ahí la eosinofilia, mayor del veinte por ciento.",
+    "Y la invasión de la fibra muscular produce la miositis: mialgias, debilidad y elevación de CPK."
+   ]
+  },
+  {
+   "type": "quiz",
+   "chapter": 2,
+   "title": "Pregunta de repaso",
+   "question": "¿Qué mecanismo explica el edema periorbitario de la triquinosis?",
+   "options": [
+    "Insuficiencia cardíaca por miocarditis",
+    "Vasculitis con fuga capilar por las larvas migrantes",
+    "Obstrucción linfática por los adultos",
+    "Síndrome nefrótico por depósito de inmunocomplejos"
+   ],
+   "answer": 1,
+   "qAt": 0,
+   "revealAt": 1,
+   "explain": "Las larvas migrantes y los eosinófilos dañan el endotelio: sale líquido y albúmina, y se acumula donde el tejido es laxo.",
+   "beats": [
+    {
+     "say": "Pregunta de repaso. ¿Qué mecanismo explica el edema periorbitario de la triquinosis? Piénsalo.",
+     "pause": 5
+    },
+    "Respuesta: la **vasculitis** con fuga capilar que causan las larvas migrantes. El líquido y la albúmina se acumulan donde el tejido es más laxo: los párpados."
+   ]
+  }
+ ]
+}

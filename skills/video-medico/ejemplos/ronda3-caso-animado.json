@@ -1,0 +1,478 @@
+{
+ "name": "ronda3",
+ "title": "Triquinosis",
+ "brand": "Triquinosis · video-medico",
+ "theme": "carne-musculo",
+ "voice": {
+  "engine": "edge",
+  "voice": "es-MX-JorgeNeural"
+ },
+ "keywords": [
+  "Trichinella",
+  "larvas"
+ ],
+ "chapters": [
+  "Generalidades",
+  "Ciclo biológico",
+  "Patogenia",
+  "Clínica",
+  "Diagnóstico",
+  "Tratamiento"
+ ],
+ "scenes": [
+  {
+   "type": "illus",
+   "name": "historia",
+   "chapter": 0,
+   "shots": [
+    {
+     "at": 0,
+     "bg": "bosque",
+     "label": "Sábado, 6 a. m.",
+     "caption": "La cacería",
+     "push": [
+      1,
+      1.08
+     ],
+     "props": [
+      {
+       "type": "icono",
+       "icon": "GiBoar",
+       "x": 1250,
+       "size": 330,
+       "color": "#4A3426"
+      }
+     ],
+     "actors": [
+      {
+       "x": 760,
+       "shirt": "#5C6B3A",
+       "pants": "#4B3B2B",
+       "acts": [
+        {
+         "at": 0,
+         "action": "caderas",
+         "mood": "feliz"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "bg": "patio",
+     "label": "Domingo, 2 p. m.",
+     "caption": "Parrillada con chorizo casero",
+     "push": [
+      1,
+      1.06
+     ],
+     "props": [
+      {
+       "type": "parrilla",
+       "x": 1380
+      },
+      {
+       "type": "mesa",
+       "x": 420,
+       "w": 460
+      }
+     ],
+     "actors": [
+      {
+       "x": 1080,
+       "shirt": "#5C6B3A",
+       "pants": "#4B3B2B",
+       "acts": [
+        {
+         "at": 1,
+         "action": "cocinar",
+         "mood": "feliz"
+        }
+       ]
+      },
+      {
+       "x": 330,
+       "sex": "f",
+       "shirt": "#D9576B",
+       "hair": "#5A2E1A",
+       "acts": [
+        {
+         "at": 1,
+         "action": "saludar",
+         "mood": "risa"
+        }
+       ]
+      },
+      {
+       "x": 560,
+       "kid": true,
+       "shirt": "#F2B705",
+       "acts": [
+        {
+         "at": 1,
+         "action": "reir",
+         "mood": "risa"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "bg": "patio",
+     "caption": "Todos comen… poco cocido",
+     "push": [
+      1.15,
+      1.3
+     ],
+     "focus": [
+      900,
+      560
+     ],
+     "props": [
+      {
+       "type": "mesa",
+       "x": 960,
+       "w": 700
+      }
+     ],
+     "actors": [
+      {
+       "x": 960,
+       "shirt": "#5C6B3A",
+       "pants": "#4B3B2B",
+       "acts": [
+        {
+         "at": 2,
+         "action": "comer",
+         "mood": "feliz"
+        }
+       ]
+      },
+      {
+       "x": 600,
+       "sex": "f",
+       "shirt": "#D9576B",
+       "hair": "#5A2E1A",
+       "acts": [
+        {
+         "at": 2,
+         "action": "comer",
+         "mood": "feliz"
+        }
+       ]
+      },
+      {
+       "x": 1320,
+       "kid": true,
+       "shirt": "#F2B705",
+       "acts": [
+        {
+         "at": 2,
+         "action": "comer",
+         "mood": "feliz"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "bg": "oscuro",
+     "fx": "impacto",
+     "caption": "Larvas L1 de Trichinella",
+     "push": [
+      1,
+      1.12
+     ],
+     "props": [
+      {
+       "type": "corte",
+       "x": 960,
+       "y": 560,
+       "r": 330,
+       "at": 3
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "bg": "cuarto",
+     "label": "Días 2 a 7",
+     "caption": "Diarrea y dolor abdominal",
+     "push": [
+      1,
+      1.06
+     ],
+     "props": [
+      {
+       "type": "calendario",
+       "x": 1500,
+       "y": 380,
+       "from": 2,
+       "to": 7,
+       "label": "DÍA",
+       "at": 4,
+       "dur": 4
+      }
+     ],
+     "actors": [
+      {
+       "x": 700,
+       "shirt": "#5C6B3A",
+       "pants": "#4B3B2B",
+       "acts": [
+        {
+         "at": 4,
+         "action": "abdomen",
+         "mood": "dolor"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "bg": "espejo",
+     "label": "Día 10",
+     "caption": "Los párpados hinchados",
+     "push": [
+      1.35,
+      1.55
+     ],
+     "focus": [
+      960,
+      330
+     ],
+     "actors": [
+      {
+       "x": 960,
+       "y": 1250,
+       "scale": 1.25,
+       "shirt": "#5C6B3A",
+       "acts": [
+        {
+         "at": 5,
+         "action": "idle",
+         "mood": "preocupado"
+        },
+        {
+         "at": "5+1.5",
+         "action": "ojos",
+         "mood": "edema"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "bg": "cuarto",
+     "caption": "Fiebre y dolor muscular",
+     "push": [
+      1,
+      1.08
+     ],
+     "props": [
+      {
+       "type": "termometro",
+       "x": 1450,
+       "y": 240,
+       "from": 36.8,
+       "to": 39.5,
+       "at": 6
+      }
+     ],
+     "actors": [
+      {
+       "x": 720,
+       "shirt": "#5C6B3A",
+       "pants": "#4B3B2B",
+       "acts": [
+        {
+         "at": 6,
+         "action": "escalofrio",
+         "mood": "fiebre"
+        },
+        {
+         "at": "6+3",
+         "action": "mialgia",
+         "mood": "dolor"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 7,
+     "bg": "consultorio",
+     "label": "Urgencias",
+     "caption": "No es el único: toda la familia",
+     "push": [
+      1,
+      1.05
+     ],
+     "actors": [
+      {
+       "x": 420,
+       "shirt": "#5C6B3A",
+       "pants": "#4B3B2B",
+       "acts": [
+        {
+         "at": 7,
+         "action": "mandibula",
+         "mood": "edema"
+        }
+       ]
+      },
+      {
+       "x": 780,
+       "sex": "f",
+       "shirt": "#D9576B",
+       "hair": "#5A2E1A",
+       "acts": [
+        {
+         "at": 7,
+         "action": "mialgia",
+         "mood": "enfermo"
+        }
+       ]
+      },
+      {
+       "x": 1080,
+       "kid": true,
+       "shirt": "#F2B705",
+       "acts": [
+        {
+         "at": 7,
+         "action": "abdomen",
+         "mood": "fiebre"
+        }
+       ]
+      },
+      {
+       "x": 1400,
+       "shirt": "#7A6CA8",
+       "hair": "#9A9A9A",
+       "acts": [
+        {
+         "at": 7,
+         "action": "escalofrio",
+         "mood": "fiebre"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "beats": [
+    "Sábado, seis de la mañana. Carlos, de treinta y cuatro años, vuelve de cazar con un jabalí.",
+    "Al día siguiente prepara chorizo casero con esa carne y hace una parrillada familiar.",
+    "Todos comen. El chorizo quedó jugoso… y un poco crudo por dentro.",
+    "Pero dentro de cada bocado había algo que nadie vio: miles de **larvas** de **Trichinella**, enquistadas en el músculo del jabalí.",
+    "Durante la primera semana, Carlos tiene diarrea y dolor abdominal. Piensa que fue algo que comió.",
+    "Al décimo día, se mira al espejo: tiene los párpados hinchados, a ambos lados.",
+    "Luego aparece la fiebre, de casi cuarenta grados, con escalofríos. Le duelen los músculos al masticar y al moverse.",
+    "En urgencias descubren que no es el único: toda su familia tiene los mismos síntomas. ¿Qué tienen? Vamos a descubrirlo."
+   ],
+   "zoomTo": [
+    50,
+    30
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "capilar",
+   "chapter": 2,
+   "title": "Fase de migración: la vasculitis",
+   "stages": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "notes": [
+    {
+     "at": 2,
+     "title": "Edema periorbitario",
+     "text": "La fuga capilar se nota primero donde el tejido es laxo: los párpados.",
+     "icon": "FaEye",
+     "pos": "br"
+    }
+   ],
+   "beats": [
+    "Las larvas recién nacidas viajan por la sangre y atraviesan los capilares de todo el cuerpo.",
+    "Sus antígenos excretores-secretores activan una respuesta Th2: {{IL-5|interleucina cinco}} y una **eosinofilia** marcada. Los **eosinófilos** se adhieren a la pared y la inflaman.",
+    "¿Por qué se hinchan los párpados? Porque la pared dañada deja escapar líquido y proteínas: eso explica el **edema periorbitario**, las **hemorragias en astilla** y la **hipoalbuminemia**.",
+    "Finalmente, la larva sale del capilar buscando su destino: el músculo estriado."
+   ],
+   "zoomTo": [
+    70,
+    85
+   ]
+  },
+  {
+   "type": "illus",
+   "name": "fibra",
+   "chapter": 2,
+   "title": "Fase muscular: la célula nodriza",
+   "stages": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cam": [
+    {
+     "at": 2,
+     "x": 51,
+     "y": 61,
+     "zoom": 1.5
+    },
+    {
+     "at": 4,
+     "x": 50,
+     "y": 52,
+     "zoom": 1
+    }
+   ],
+   "labels": [
+    {
+     "at": 2,
+     "text": "Larva L1 enrollada",
+     "x": 960,
+     "y": 640,
+     "dx": -330,
+     "dy": -230
+    },
+    {
+     "at": 3,
+     "text": "Cápsula de colágeno",
+     "x": 1150,
+     "y": 640,
+     "dx": 300,
+     "dy": -220,
+     "color": "A"
+    },
+    {
+     "at": 3,
+     "text": "Capilares nuevos (VEGF)",
+     "x": 1260,
+     "y": 820,
+     "dx": 330,
+     "dy": -20,
+     "color": "EM"
+    }
+   ],
+   "beats": [
+    "La larva sale del capilar y se dirige a una fibra de músculo estriado muy irrigado.",
+    "Penetra la fibra muscular.",
+    "Se enrolla en espiral, de ahí el nombre spiralis.",
+    "Y reprograma la fibra: la convierte en una célula nodriza, rodeada de una cápsula de colágeno y una red de capilares nuevos, que la alimentan durante meses o años.",
+    "Con el tiempo, la cápsula se calcifica y la larva muere."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,390 @@
+{
+ "name": "personajes-demo",
+ "title": "Triquinosis",
+ "brand": "Triquinosis · video-medico",
+ "theme": "carne-musculo",
+ "voice": {
+  "engine": "edge",
+  "voice": "es-MX-JorgeNeural"
+ },
+ "keywords": [
+  "Trichinella",
+  "larvas",
+  "edema",
+  "eosinofilia"
+ ],
+ "chapters": [
+  "Generalidades",
+  "Ciclo biológico",
+  "Patogenia",
+  "Clínica",
+  "Diagnóstico",
+  "Tratamiento"
+ ],
+ "scenes": [
+  {
+   "type": "illus",
+   "name": "historia",
+   "chapter": 0,
+   "zoomTo": [
+    50,
+    30
+   ],
+   "beats": [
+    "Domingo al mediodía. Carlos llega al patio con el chorizo casero que preparó con la carne del jabalí.",
+    "Saluda a su familia y pone el chorizo en la parrilla.",
+    "Todos comen. El chorizo quedó jugoso… y un poco crudo por dentro.",
+    "Una semana después, Carlos tiene fiebre, escalofríos y le duelen los músculos.",
+    "Al mirarse al espejo, nota los párpados hinchados.",
+    "En la consulta, la doctora le explica que sus síntomas apuntan a una infección por **larvas** de **Trichinella**."
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "bg": "patio",
+     "label": "Domingo, 1 p. m.",
+     "caption": "Llega la carne del jabalí",
+     "push": [
+      1,
+      1.04
+     ],
+     "props": [
+      {
+       "type": "parrilla",
+       "x": 1500
+      },
+      {
+       "type": "mesa",
+       "x": 420,
+       "w": 440
+      }
+     ],
+     "actors": [
+      {
+       "x": 330,
+       "sex": "f",
+       "shirt": "#D9576B",
+       "hair": "#5A2E1A",
+       "acts": [
+        {
+         "at": 0,
+         "action": "idle",
+         "mood": "neutro",
+         "look": 0.6
+        },
+        {
+         "at": "0+2.5",
+         "action": "saludar",
+         "mood": "risa"
+        },
+        {
+         "at": 1,
+         "action": "idle",
+         "mood": "feliz"
+        }
+       ]
+      },
+      {
+       "x": 560,
+       "kid": true,
+       "shirt": "#F2B705",
+       "acts": [
+        {
+         "at": 0,
+         "action": "idle",
+         "mood": "atento",
+         "look": 0.8
+        },
+        {
+         "at": "0+3",
+         "action": "reir",
+         "mood": "risa"
+        }
+       ]
+      },
+      {
+       "x": -150,
+       "shirt": "#5C6B3A",
+       "pants": "#4B3B2B",
+       "hold": "plato",
+       "acts": [
+        {
+         "at": 0,
+         "action": "mostrar",
+         "mood": "feliz"
+        },
+        {
+         "at": "0+0.3",
+         "x": 1150
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "bg": "patio",
+     "push": [
+      1.04,
+      1.1
+     ],
+     "props": [
+      {
+       "type": "parrilla",
+       "x": 1500
+      },
+      {
+       "type": "mesa",
+       "x": 420,
+       "w": 440
+      }
+     ],
+     "actors": [
+      {
+       "x": 1150,
+       "shirt": "#5C6B3A",
+       "pants": "#4B3B2B",
+       "acts": [
+        {
+         "at": 1,
+         "action": "saludar",
+         "mood": "feliz",
+         "look": -0.8
+        },
+        {
+         "at": "1+1.8",
+         "action": "cocinar",
+         "look": 0.5
+        }
+       ]
+      },
+      {
+       "x": 330,
+       "sex": "f",
+       "shirt": "#D9576B",
+       "hair": "#5A2E1A",
+       "acts": [
+        {
+         "at": 1,
+         "action": "saludar",
+         "mood": "risa",
+         "look": 0.6
+        }
+       ]
+      },
+      {
+       "x": 560,
+       "kid": true,
+       "shirt": "#F2B705",
+       "acts": [
+        {
+         "at": 1,
+         "action": "reir",
+         "mood": "risa",
+         "look": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "bg": "patio",
+     "caption": "Todos comen… poco cocido",
+     "push": [
+      1.15,
+      1.3
+     ],
+     "focus": [
+      900,
+      560
+     ],
+     "props": [
+      {
+       "type": "mesa",
+       "x": 960,
+       "w": 700
+      }
+     ],
+     "actors": [
+      {
+       "x": 960,
+       "shirt": "#5C6B3A",
+       "pants": "#4B3B2B",
+       "acts": [
+        {
+         "at": 2,
+         "action": "comer",
+         "mood": "feliz"
+        }
+       ]
+      },
+      {
+       "x": 600,
+       "sex": "f",
+       "shirt": "#D9576B",
+       "hair": "#5A2E1A",
+       "acts": [
+        {
+         "at": 2,
+         "action": "comer",
+         "mood": "feliz",
+         "look": 0.4
+        }
+       ]
+      },
+      {
+       "x": 1320,
+       "kid": true,
+       "shirt": "#F2B705",
+       "acts": [
+        {
+         "at": 2,
+         "action": "comer",
+         "mood": "feliz",
+         "look": -0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "bg": "cuarto",
+     "label": "Día 9",
+     "caption": "Fiebre y dolor muscular",
+     "push": [
+      1,
+      1.08
+     ],
+     "props": [
+      {
+       "type": "termometro",
+       "x": 1450,
+       "y": 240,
+       "from": 36.8,
+       "to": 39.5,
+       "at": 3
+      }
+     ],
+     "actors": [
+      {
+       "x": 720,
+       "shirt": "#5C6B3A",
+       "pants": "#4B3B2B",
+       "acts": [
+        {
+         "at": 3,
+         "action": "escalofrio",
+         "mood": "fiebre"
+        },
+        {
+         "at": "3+3",
+         "action": "mialgia",
+         "mood": "dolor",
+         "look": -0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "bg": "espejo",
+     "label": "Día 10",
+     "caption": "Los párpados hinchados",
+     "push": [
+      1.35,
+      1.55
+     ],
+     "focus": [
+      960,
+      330
+     ],
+     "actors": [
+      {
+       "x": 960,
+       "y": 1250,
+       "scale": 1.25,
+       "shirt": "#5C6B3A",
+       "acts": [
+        {
+         "at": 4,
+         "action": "idle",
+         "mood": "preocupado"
+        },
+        {
+         "at": "4+1.5",
+         "action": "ojos",
+         "mood": "edema"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "bg": "consultorio",
+     "label": "Consulta",
+     "caption": "Diagnóstico de sospecha",
+     "push": [
+      1,
+      1.05
+     ],
+     "actors": [
+      {
+       "x": 1250,
+       "sex": "f",
+       "bata": true,
+       "shirt": "#7FA7C9",
+       "pants": "#3E5C8A",
+       "hair": "#2A1A12",
+       "skin": "#C98E6A",
+       "holdL": "carpeta",
+       "flip": true,
+       "acts": [
+        {
+         "at": 5,
+         "action": "idle",
+         "mood": "atento",
+         "look": 0.5
+        },
+        {
+         "at": "5+2.2",
+         "action": "explicar",
+         "mood": "serio"
+        },
+        {
+         "at": "5+4.5",
+         "action": "senalar",
+         "mood": "atento"
+        }
+       ]
+      },
+      {
+       "x": -150,
+       "shirt": "#5C6B3A",
+       "pants": "#4B3B2B",
+       "acts": [
+        {
+         "at": 5,
+         "mood": "enfermo"
+        },
+        {
+         "at": "5+0.2",
+         "x": 760
+        },
+        {
+         "at": "5+3.8",
+         "action": "asentir",
+         "look": 0.6,
+         "mood": "preocupado"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
